@@ -83,3 +83,49 @@ const chans=[
 ["الكأس","Al Kass 1","https://www.alkass.net"],
 ["الكأس","Al Kass 2","https://www.alkass.net"],
 ["SSC","SSC 1","https://ssc.sa"],
+["SSC","SSC 2","https://ssc.sa"],
+["أبوظبي","Abu Dhabi Sports","https://www.adtv.ae"],
+["دبي","Dubai Sports","https://www.dubaimedia.ae"],
+["ON","ON Sport",""]
+];
+function enter(){
+if(document.getElementById('code').value=='6'){
+document.getElementById('login').style.display='none';
+document.getElementById('app').style.display='block';
+show('live');
+}else{alert('الكود غلط');}
+}
+function setTab(id){
+document.querySelectorAll('.tabs div').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+function show(k){
+setTab(k=='done'?'t1':k=='live'?'t2':'t3');
+let h='';
+data[k].forEach(m=>{
+h+=`<div class="card"><div class="league">${m[0]}</div>
+<div class="match">
+<div class="team"><img src="${m[2]}"><div class="name">${m[1]}</div></div>
+<div><div class="score">${m[3]}</div><div class="time">${m[6]}</div></div>
+<div class="team"><img src="${m[5]}"><div class="name">${m[4]}</div></div>
+</div>
+<button class="watch" onclick="channels()">شاهد الآن</button></div>`;
+});
+document.getElementById('list').innerHTML=h;
+}
+function channels(){
+setTab('t4');
+let h='<div class="grid">';
+chans.forEach(c=>{
+h+=`<div class="channel" onclick="openCh('${c[2]}')"><div class="logo">${c[0]}</div><div class="cname">${c[1]}</div></div>`;
+});
+h+='</div>';
+document.getElementById('list').innerHTML=h;
+}
+function openCh(u){
+if(u){window.open(u,'_blank');}
+else{alert('هاد القناة غادي تزيد قريبا');}
+}
+</script>
+</body>
+</html>
