@@ -12,7 +12,7 @@ input{font-size:22px;text-align:center;padding:12px;width:180px;border-radius:10
 button{background:#0b3d91;color:white;border:0;padding:12px 28px;border-radius:10px;font-size:18px;margin-top:14px}
 #app{display:none}
 .tabs{display:flex;background:white}
-.tabs div{flex:1;text-align:center;padding:14px;font-weight:bold;cursor:pointer}
+.tabs div{flex:1;text-align:center;padding:13px 2px;font-weight:bold;cursor:pointer;font-size:15px}
 .active{color:#0b3d91;border-bottom:4px solid #0b3d91}
 .card{background:white;margin:12px;border-radius:16px;padding:16px;box-shadow:0 2px 8px #ccc}
 .league{text-align:center;color:#555;margin-bottom:12px}
@@ -23,6 +23,10 @@ button{background:#0b3d91;color:white;border:0;padding:12px 28px;border-radius:1
 .score{font-size:28px;font-weight:bold}
 .time{color:#0b3d91;font-weight:bold}
 .watch{width:100%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.channel{background:white;border-radius:16px;padding:22px 8px;text-align:center;box-shadow:0 2px 8px #ccc;cursor:pointer}
+.channel .logo{font-size:26px;font-weight:bold;color:#0b3d91}
+.channel .cname{margin-top:8px;font-weight:bold}
 </style>
 </head>
 <body>
@@ -40,6 +44,7 @@ button{background:#0b3d91;color:white;border:0;padding:12px 28px;border-radius:1
 <div id="t1" onclick="show('done')">انتهت</div>
 <div id="t2" class="active" onclick="show('live')">جارية الآن</div>
 <div id="t3" onclick="show('soon')">لم تبدأ بعد</div>
+<div id="t4" onclick="channels()">القنوات</div>
 </div>
 <div id="list"></div>
 </div>
@@ -69,28 +74,12 @@ soon:[
 ["الدوري الإسباني","برشلونة",L.bar,"VS","ريال مدريد",L.rma,"الأحد 21:00"],
 ["دوري أبطال أوروبا","بايرن ميونخ",L.bay,"VS","باريس سان جيرمان",L.psg,"الأربعاء 21:00"]
 ]};
-function enter(){
-if(document.getElementById('code').value=='6'){
-document.getElementById('login').style.display='none';
-document.getElementById('app').style.display='block';
-show('live');
-}else{alert('الكود غلط');}
-}
-function show(k){
-document.querySelectorAll('.tabs div').forEach(x=>x.classList.remove('active'));
-document.getElementById(k=='done'?'t1':k=='live'?'t2':'t3').classList.add('active');
-let h='';
-data[k].forEach(m=>{
-h+=`<div class="card"><div class="league">${m[0]}</div>
-<div class="match">
-<div class="team"><img src="${m[2]}"><div class="name">${m[1]}</div></div>
-<div><div class="score">${m[3]}</div><div class="time">${m[6]}</div></div>
-<div class="team"><img src="${m[5]}"><div class="name">${m[4]}</div></div>
-</div>
-<button class="watch" onclick="alert('البث غادي يبدا قريبا')">شاهد الآن</button></div>`;
-});
-document.getElementById('list').innerHTML=h;
-}
-</script>
-</body>
-</html>
+const chans=[
+["beIN","beIN Sports 1","https://www.bein.com"],
+["beIN","beIN Sports 2","https://www.bein.com"],
+["beIN","beIN Sports 3","https://www.bein.com"],
+["beIN","beIN Sports Premium","https://www.bein.com"],
+["الرياضية","Arryadia","https://arryadia.snrt.ma"],
+["الكأس","Al Kass 1","https://www.alkass.net"],
+["الكأس","Al Kass 2","https://www.alkass.net"],
+["SSC","SSC 1","https://ssc.sa"],
