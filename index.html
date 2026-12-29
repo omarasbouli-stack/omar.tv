@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OMAR TV *6</title>
+<style>
+body{font-family:Arial;background:#07140d;color:#fff;margin:0;padding:20px}
+h1{text-align:center;color:#22c55e}
+input{width:100%;padding:16px;font-size:22px;text-align:center;border-radius:12px;border:0;box-sizing:border-box}
+button{width:100%;padding:16px;margin-top:12px;font-size:20px;border:0;border-radius:12px;background:#22c55e;color:#fff;font-weight:bold}
+.card{background:#10251a;padding:16px;margin:14px 0;border-radius:16px}
+.time{color:#facc15;font-weight:bold}
+#app{display:none}#err{color:#f87171;text-align:center}
+</style></head><body>
+<h1>OMAR TV *6</h1>
+<div id="login">
+<p style="text-align:center">دخل كود الدخول</p>
+<input id="code" type="password" inputmode="numeric" placeholder="••••">
+<button onclick="check()">دخول ✓</button>
+<p id="err"></p>
+</div>
+<div id="app">
+<div class="card"><div class="time">اليوم 20:00</div><h3>المغرب ضد السنغال</h3><button onclick="watch()">شاهد رسمياً</button></div>
+<div class="card"><div class="time">اليوم 22:00</div><h3>ريال مدريد ضد برشلونة</h3><button onclick="watch()">شاهد رسمياً</button></div>
+<div class="card"><div class="time">غداً 19:00</div><h3>الوداد ضد الرجاء</h3><button onclick="watch()">شاهد رسمياً</button></div>
+</div>
+<script>
+const ACCESS_CODE = "1234";
+function check(){
+ if(document.getElementById('code').value===ACCESS_CODE){
+  document.getElementById('login').style.display='none';
+  document.getElementById('app').style.display='block';
+ }else{document.getElementById('err').textContent='الكود غلط';}
+}
+function watch(){window.open('https://www.youtube.com','_blank');}
+</script></body></html>
