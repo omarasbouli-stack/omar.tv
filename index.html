@@ -24,7 +24,7 @@ const leagues=[[4686,'🇲🇦 البطولة'],[4328,'🏴󠁧󠁢󠁥󠁮󠁧�
  let all=[];
  for(const [id,name] of leagues){
   try{
-   const r=await fetch(`https://www.thesportsdb.com/api/v1/json/3/eventsnextleague.php?id=${id}`);
+   const r=await fetch(`https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id=${id}`);
    const j=await r.json();
    (j.events||[]).forEach(e=>all.push({...e,leagueName:name}));
   }catch(e){}
