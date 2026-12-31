@@ -338,3 +338,38 @@ window.closePlayer = function(){
   document.getElementById('bigScreen').style.display = 'none';
 };
 </script>
+<script>
+var good = [
+{name:'DW عربية',url:'https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8'},
+{name:'الجزيرة',url:'https://live-hls-web-aja.getaj.net/AJA/index.m3u8'},
+{name:'الجزيرة مباشر',url:'https://live-hls-web-ajm.getaj.net/AJM/index.m3u8'},
+{name:'الجزيرة English',url:'https://live-hls-web-aje.getaj.net/AJE/index.m3u8'},
+{name:'فرانس 24 عربي',url:'https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_900.m3u8'},
+{name:'France 24 English',url:'https://live.france24.com/hls/live/2037209/F24_EN_HI_HLS/master_900.m3u8'},
+{name:'France 24 Français',url:'https://live.france24.com/hls/live/2037210/F24_FR_HI_HLS/master_900.m3u8'},
+{name:'TRT عربي',url:'https://tv-trtarabi.medya.trt.com.tr/master.m3u8'},
+{name:'TRT World',url:'https://tv-trtworld.medya.trt.com.tr/master.m3u8'},
+{name:'TRT 1',url:'https://tv-trt1.medya.trt.com.tr/master.m3u8'},
+{name:'DW English',url:'https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8'},
+{name:'الكأس 1',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass1mhu/master.m3u8'},
+{name:'الكأس 2',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass2hef/master.m3u8'},
+{name:'الكأس 3',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass3vak/master.m3u8'},
+{name:'الكأس 4',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass4cn/master.m3u8'},
+{name:'الكأس 5',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass5nnha/master.m3u8'},
+{name:'الكأس 6',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass6buzat/master.m3u8'},
+{name:'الرياضية',url:'https://cdn.live.easybroadcast.io/abr_corp/73_arryadia_k2tgcj0/corp/73_arryadia_k2tgcj0_480p/chunks_dvr.m3u8'},
+{name:'الأولى',url:'https://cdn.live.easybroadcast.io/abr_corp/73_aloula_w1dqfwm/corp/73_aloula_w1dqfwm_480p/chunks_dvr.m3u8'},
+{name:'2M Monde',url:'https://cdn-globecast.akamaized.net/live/eds/2m_monde/hls_video_ts_tuhawxpiemz257adfc/2m_monde.m3u8'},
+{name:'المغربية',url:'https://cdn.live.easybroadcast.io/abr_corp/73_almaghribia_83tz85q/corp/73_almaghribia_83tz85q_480p/chunks_dvr.m3u8'},
+{name:'الفجر الجزائرية',url:'https://stream.wsla.top/play/1.m3u8'}
+];
+all = good;
+window.draw = function(){
+  document.getElementById('msg').innerText = '✅ ' + good.length + ' قناة خدامة';
+  document.getElementById('grid').innerHTML = good.map(function(c,i){
+    return '<div class="channel" onclick="play('+i+')"><div class="logoBox">'+c.name+'</div><b>'+c.name+'</b></div>';
+  }).join('');
+};
+setTimeout(draw, 500);
+setInterval(function(){ if(all.length !== good.length){ all = good; draw(); } }, 3000);
+</script>
