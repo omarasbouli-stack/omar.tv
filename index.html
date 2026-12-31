@@ -18,8 +18,7 @@ header p{margin:4px 0 0;font-size:12px;letter-spacing:4px;color:#dff4ff}
 .league{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid #2b5f94}
 .league img{width:34px;height:34px;border-radius:8px;background:#fff}
 .teams{display:flex;justify-content:space-between;align-items:center;padding:16px 12px;text-align:center}
-.team{width:34%}
-.logo{background:#fff;border-radius:20px;padding:10px;margin-bottom:8px}
+.team{width:34%}.logo{background:#fff;border-radius:20px;padding:10px;margin-bottom:8px}
 .logo img{width:60px;height:60px;object-fit:contain}
 .status{background:linear-gradient(135deg,#00b4ff,#0057ff);padding:11px 24px;border-radius:10px;font-weight:bold}
 .live{background:linear-gradient(135deg,#ff3b30,#b00020)}
@@ -27,20 +26,20 @@ header p{margin:4px 0 0;font-size:12px;letter-spacing:4px;color:#dff4ff}
 .footer{display:flex;border-top:1px solid #2b5f94;text-align:center}
 .footer div{flex:1;padding:12px 5px}
 #channels{display:none}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding:12px}
-.channel{background:#102a47;border:1px solid #0057ff;border-radius:16px;padding:12px 6px;text-align:center;cursor:pointer}
-.logoBox{background:#fff;border-radius:14px;height:74px;display:flex;align-items:center;justify-content:center;padding:8px}
-.logoBox img{max-width:100%;max-height:100%;object-fit:contain}
-.channel b{display:block;margin-top:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.channel{background:#102a47;border:1px solid #0057ff;border-radius:16px;padding:12px;text-align:center;cursor:pointer}
+.logoBox{height:86px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+.logoBox .big{font-size:30px;font-weight:bold;line-height:1}
+.logoBox .small{font-size:12px;letter-spacing:3px;margin-top:5px}
+.channel b{display:block;margin-top:9px}
 .channel span{color:#00ff9d;font-size:12px}
 #bigScreen{display:none;position:fixed;inset:0;background:#000;z-index:999}
-#bigScreen video{width:100%;height:100%;object-fit:contain;background:#000}
+#bigScreen video{width:100%;height:100%;object-fit:contain}
 #closeBtn{position:absolute;top:14px;right:14px;z-index:1000;background:linear-gradient(135deg,#00b4ff,#0057ff);color:#fff;border:0;padding:12px 18px;border-radius:12px;font-size:17px;font-weight:bold}
 #channelName{position:absolute;top:16px;left:14px;z-index:1000;background:#0009;padding:10px 14px;border-radius:12px;color:#00d4ff;font-weight:bold}
 </style>
 </head>
 <body>
-
 <header><h1>OMAR LIVE</h1><p>SPORTS • MOVIES • MORE</p></header>
 
 <div class="tabs">
@@ -97,14 +96,14 @@ header p{margin:4px 0 0;font-size:12px;letter-spacing:4px;color:#dff4ff}
 
 <script>
 const list=[
-['الرياضية','https://raw.githubusercontent.com/3nakib/IPTV/master/icons/Arryadia.ma.png','https://streaming.snrtlive.ma/live/slaarryadia/slaarryadia.m3u8'],
-['الأولى','https://raw.githubusercontent.com/3nakib/IPTV/master/icons/AlAoula.ma.png','https://streaming.snrtlive.ma/live/slaalaoula/slaalaoula.m3u8'],
-['2M','https://m.2m.ma/static/images/2m-logo-thumbnail.png','https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/2m/2m.m3u8'],
-['المغربية','https://raw.githubusercontent.com/3nakib/IPTV/master/icons/AlMaghribia.ma.png','https://streaming.snrtlive.ma/live/slamaghribia/slamaghribia.m3u8'],
-['الجزيرة','https://thumb.wikimedia.org/wikipedia/en/thumb/7/71/Aljazeera.svg/250px-Aljazeera.svg.png','https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8']
+['الرياضية','الرياضية','ARRYADIA','linear-gradient(135deg,#00c853,#00695c)','https://streaming.snrtlive.ma/live/slaarryadia/slaarryadia.m3u8'],
+['الأولى','الأولى','AL AOULA','linear-gradient(135deg,#00b4ff,#0033aa)','https://streaming.snrtlive.ma/live/slaalaoula/slaalaoula.m3u8'],
+['2M','2M','MAROC','linear-gradient(135deg,#aa00ff,#4a148c)','https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/2m/2m.m3u8'],
+['المغربية','المغربية','AL MAGHRIBIA','linear-gradient(135deg,#d50000,#006400)','https://streaming.snrtlive.ma/live/slamaghribia/slamaghribia.m3u8'],
+['الجزيرة','الجزيرة','ALJAZEERA','linear-gradient(135deg,#ffb300,#8d6e00)','https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8']
 ];
 list.forEach(c=>{
-grid.innerHTML+=`<div class="channel" onclick="play('${c[0]}','${c[2]}')"><div class="logoBox"><img src="${c[1]}"></div><b>${c[0]}</b><span>خدامة ✓</span></div>`;
+grid.innerHTML+=`<div class="channel" onclick="play('${c[0]}','${c[4]}')"><div class="logoBox" style="background:${c[3]}"><div class="big">${c[1]}</div><div class="small">${c[2]}</div></div><b>${c[0]}</b><span>خدامة ✓</span></div>`;
 });
 let hls;
 function play(name,url){
@@ -116,11 +115,7 @@ else{player.src=url;}
 player.play();
 if(bigScreen.requestFullscreen)bigScreen.requestFullscreen().catch(()=>{});
 }
-function closePlayer(){
-player.pause();
-bigScreen.style.display='none';
-if(document.fullscreenElement)document.exitFullscreen();
-}
+function closePlayer(){player.pause();bigScreen.style.display='none';if(document.fullscreenElement)document.exitFullscreen();}
 function showPage(x){
 matches.style.display=x=='matches'?'block':'none';
 channels.style.display=x=='channels'?'block':'none';
