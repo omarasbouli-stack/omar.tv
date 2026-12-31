@@ -382,3 +382,21 @@ setInterval(function(){ if(all.length !== good.length){ all = good; draw(); } },
   background:#000;
 }
 </style>
+<script>
+setInterval(function(){
+  var v = document.getElementById('player');
+  if(v){
+    v.style.setProperty('object-fit','contain','important');
+    v.style.setProperty('width','100%','important');
+    v.style.setProperty('height','100%','important');
+    v.style.setProperty('background','#000','important');
+  }
+}, 500);
+</script><script>
+window.closePlayer = function(){
+  var v = document.getElementById('player');
+  if(v){ v.pause(); v.removeAttribute('src'); v.load(); }
+  if(window._hls){ window._hls.destroy(); window._hls = null; }
+  document.getElementById('bigScreen').style.display = 'none';
+};
+</script>
