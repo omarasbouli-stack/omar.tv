@@ -1,592 +1,160 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071b38">
 <title>OMAR LIVE</title>
-
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#06152c;
- color:#fff;
- font-family:Arial,Tahoma,sans-serif;
-}
-header{
- background:linear-gradient(135deg,#087cf0,#073a85);
- padding:20px 15px;
- text-align:center;
- border-bottom:2px solid #168dff;
-}
-.logo{
- font-size:30px;
- font-weight:900;
- letter-spacing:2px;
-}
-.logo span{color:#8bd5ff}
-header p{margin:7px 0 0;color:#d5eaff;font-size:13px}
-nav{
- display:flex;
- gap:8px;
- padding:12px;
- background:#0b2242;
- position:sticky;
- top:0;
- z-index:10;
-}
-nav button,.filter button{
- flex:1;
- border:0;
- border-radius:9px;
- padding:12px 5px;
- background:#16375e;
- color:white;
- font-weight:bold;
- cursor:pointer;
-}
-nav button.active,.filter button.active{
- background:#087cf0;
-}
-.container{padding:12px;max-width:850px;margin:auto}
-.section-title{
- font-size:19px;
- font-weight:bold;
- margin:12px 0;
- border-right:4px solid #168dff;
- padding-right:10px;
-}
-.player-box{
- background:#020b18;
- border:1px solid #174c80;
- border-radius:14px;
- overflow:hidden;
- margin-bottom:16px;
-}
-.player-title{
- background:#102c50;
- padding:12px;
- font-weight:bold;
-}
-video{
- width:100%;
- display:block;
- background:#000;
- aspect-ratio:16/9;
-}
-.player-controls{
- padding:12px;
- display:flex;
- gap:8px;
- flex-wrap:wrap;
-}
-select,.control-btn{
- background:#16375e;
- color:white;
- border:1px solid #28639b;
- padding:10px;
- border-radius:8px;
-}
-.status{
- font-size:12px;
- color:#9bcaff;
- padding:0 12px 12px;
-}
-.channel-grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:10px;
-}
-.channel{
- background:#10294a;
- border:1px solid #1d4773;
- padding:13px 10px;
- border-radius:12px;
- text-align:center;
- cursor:pointer;
- min-height:90px;
-}
-.channel:active{background:#14569b}
-.channel .icon{font-size:25px;margin-bottom:7px}
-.channel .name{font-weight:bold;font-size:14px}
-.channel small{display:block;margin-top:7px;color:#a5c7e9;font-size:11px}
-.channel.disabled{opacity:.65;cursor:not-allowed}
-.badge{
- display:inline-block;
- background:#263b53;
- color:#ffcf7d;
- padding:4px 7px;
- border-radius:6px;
- font-size:10px;
- margin-top:7px;
-}
-.filter{
- display:flex;
- gap:6px;
- margin:12px 0;
- flex-wrap:wrap;
-}
-.filter button{font-size:11px}
-.match{
- background:#10294a;
- border:1px solid #1d4773;
- border-radius:12px;
- padding:15px;
- margin-bottom:10px;
- text-align:center;
-}
-.teams{
- display:flex;
- justify-content:space-around;
- align-items:center;
- font-weight:bold;
- gap:8px;
-}
-.teams span{flex:1}
-.vs{color:#54b7ff}
-.match small{display:block;color:#9dc4eb;margin-top:10px}
-.empty{
- text-align:center;
- padding:25px 10px;
- background:#10294a;
- border-radius:12px;
- color:#a8c6e6;
- font-size:13px;
-}
-.hidden{display:none}
-footer{
- text-align:center;
- padding:25px;
- color:#7396bb;
- font-size:12px;
-}
+body{margin:0;font-family:Arial;background:#000;color:#fff}
+header{background:linear-gradient(135deg,#00b4ff,#0057ff);padding:14px;text-align:center;border-radius:0 0 18px 18px}
+header h1{margin:0;font-size:26px;letter-spacing:2px}
+header p{margin:4px 0 0;font-size:12px;letter-spacing:4px;color:#dff4ff}
+.tabs,.filters{display:flex;justify-content:center;gap:8px;margin:12px 8px;flex-wrap:wrap}
+.tab,.filter{background:#222;padding:11px 18px;border-radius:14px;cursor:pointer}
+.tab.active,.filter.active{background:linear-gradient(135deg,#00b4ff,#0057ff);font-weight:bold}
+.card{background:#102a47;margin:12px;border-radius:16px;overflow:hidden;border:1px solid #0057ff}
+.league{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid #2b5f94}
+.league img{width:34px;height:34px;border-radius:8px;background:#fff}
+.teams{display:flex;justify-content:space-between;align-items:center;padding:16px 12px;text-align:center}
+.team{width:34%}.logo{background:#fff;border-radius:20px;padding:10px;margin-bottom:8px}
+.logo img{width:60px;height:60px;object-fit:contain}
+.status{background:linear-gradient(135deg,#00b4ff,#0057ff);padding:11px 24px;border-radius:10px;font-weight:bold}
+.live{background:linear-gradient(135deg,#ff3b30,#b00020)}
+.score{margin-top:9px;color:#cfeaff}
+.footer{display:flex;border-top:1px solid #2b5f94;text-align:center}
+.footer div{flex:1;padding:12px 5px}
+#channels{display:none}
+#search{width:calc(100% - 24px);margin:12px;padding:14px;border-radius:14px;border:2px solid #0057ff;background:#102a47;color:#fff;font-size:17px}
+#msg{text-align:center;color:#00d4ff;padding:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:12px}
+.channel{background:#102a47;border:1px solid #0057ff;border-radius:16px;padding:10px 5px;text-align:center;cursor:pointer}
+.logoBox{background:#fff;border-radius:12px;height:64px;display:flex;align-items:center;justify-content:center;padding:6px;color:#0057ff;font-weight:bold;font-size:13px;overflow:hidden}
+.logoBox img{max-width:100%;max-height:100%;object-fit:contain}
+.channel b{display:block;margin-top:7px;font-size:13px}
+#bigScreen{display:none;position:fixed;inset:0;background:#000;z-index:999}
+#bigScreen video{width:100%;height:100%;object-fit:contain}
+#closeBtn{position:absolute;top:60px;right:14px;z-index:1000;background:linear-gradient(135deg,#00b4ff,#0057ff);color:#fff;border:0;padding:12px 18px;border-radius:12px;font-size:17px;font-weight:bold}
+#channelName{position:absolute;top:60px;left:14px;z-index:1000;background:#0009;padding:10px 14px;border-radius:12px;color:#00d4ff;font-weight:bold}
 </style>
 </head>
-
 <body>
+<header><h1>OMAR LIVE</h1><p>SPORTS • MOVIES • MORE</p></header>
 
-<header>
- <div class="logo">OMAR <span>LIVE</span></div>
- <p>منصتك لمتابعة القنوات والمباريات</p>
-</header>
-
-<nav>
- <button class="active" onclick="showTab('channels',this)">📺 القنوات</button>
- <button onclick="showTab('matches',this)">⚽ المباريات</button>
-</nav>
-
-<div class="container">
-
-<!-- PLAYER -->
-
-<div class="player-box">
- <div class="player-title" id="playerTitle">
- 📺 مشغل OMAR LIVE
- </div>
-
- <video id="video" controls playsinline
- webkit-playsinline preload="none"></video>
-
- <div class="player-controls">
-  <select id="quality" onchange="changeQuality()">
-   <option value="auto">الجودة التلقائية</option>
-   <option value="360">360p كحد أقصى</option>
-   <option value="240">240p كحد أقصى</option>
-  </select>
-
-  <button class="control-btn" onclick="stopPlayer()">
-   إيقاف البث
-  </button>
- </div>
-
- <div class="status" id="playerStatus">
- اختر قناة لتشغيلها داخل التطبيق.
- </div>
+<div class="tabs">
+<div class="tab active" id="tabMatches" onclick="showPage('matches')">قائمة المباريات</div>
+<div class="tab" id="tabChannels" onclick="showPage('channels')">قائمة القنوات</div>
 </div>
 
-<!-- CHANNELS -->
+<div id="matches">
+<div class="filters">
+<div class="filter" onclick="filterMatches('upcoming',this)">لم تبدأ بعد</div>
+<div class="filter" onclick="filterMatches('live',this)">جارية الآن 🔴</div>
+<div class="filter active" onclick="filterMatches('ended',this)">انتهت</div>
+<div class="filter" onclick="filterMatches('all',this)">الكل</div>
+</div>
+
+<div class="card" data-status="ended">
+<div class="league"><span>الدوري الإنجليزي</span><img src="https://media.api-sports.io/football/leagues/39.png"></div>
+<div class="teams">
+<div class="team"><div class="logo"><img src="https://media.api-sports.io/football/teams/66.png"></div>أستون فيلا</div>
+<div><div class="status">إنتهت</div><div class="score">0 - 2</div></div>
+<div class="team"><div class="logo"><img src="https://media.api-sports.io/football/teams/63.png"></div>ليدز يونايتد</div>
+</div>
+<div class="footer"><div>🎙️ أحمد البلوشي</div><div>📺 الرياضية</div></div>
+</div>
+
+<div class="card" data-status="live">
+<div class="league"><span>الدوري الإنجليزي</span><img src="https://media.api-sports.io/football/leagues/39.png"></div>
+<div class="teams">
+<div class="team"><div class="logo"><img src="https://media.api-sports.io/football/teams/42.png"></div>أرسنال</div>
+<div><div class="status live">● 78'</div><div class="score">4 - 1</div></div>
+<div class="team"><div class="logo"><img src="https://media.api-sports.io/football/teams/40.png"></div>ليفربول</div>
+</div>
+<div class="footer"><div>🎙️ عصام الشوالي</div><div>📺 الرياضية</div></div>
+</div>
+
+<div class="card" data-status="upcoming">
+<div class="league"><span>الدوري الإسباني</span><img src="https://media.api-sports.io/football/leagues/140.png"></div>
+<div class="teams">
+<div class="team"><div class="logo"><img src="https://media.api-sports.io/football/teams/541.png"></div>ريال مدريد</div>
+<div><div class="status">21:00</div><div class="score">اليوم</div></div>
+<div class="team"><div class="logo"><img src="https://media.api-sports.io/football/teams/529.png"></div>برشلونة</div>
+</div>
+<div class="footer"><div>🎙️ حفيظ دراجي</div><div>📺 الرياضية</div></div>
+</div>
+</div>
 
 <div id="channels">
-
- <div class="section-title">🇲🇦 القنوات المغربية</div>
- <div class="channel-grid" id="morocco"></div>
-
- <div class="section-title">🌍 القنوات الرياضية</div>
- <div class="channel-grid" id="sports"></div>
-
- <div class="section-title">🇸🇦 قنوات السعودية</div>
- <div class="channel-grid" id="saudi"></div>
-
- <div class="section-title">📡 قنوات MBC</div>
- <div class="channel-grid" id="mbc"></div>
-
- <div class="section-title">🇩🇿 قنوات الجزائر</div>
- <div class="channel-grid" id="algeria"></div>
-
- <div class="section-title">🧪 اختبار المشغل</div>
- <div class="channel-grid">
-  <div class="channel" onclick="playTest()">
-   <div class="icon">▶️</div>
-   <div class="name">TEST STREAM</div>
-   <small>رابط تجريبي معروف</small>
-   <span class="badge">اختبار فقط</span>
-  </div>
- </div>
-
+<input id="search" placeholder="🔍 قلب على قناة... MBC, Arryadia, Alkass" oninput="draw()">
+<div id="msg">⏳ كنحمل القنوات...</div>
+<div class="grid" id="grid"></div>
 </div>
 
-<!-- MATCHES -->
-
-<div id="matches" class="hidden">
-
- <div class="section-title">⚽ قائمة المباريات</div>
-
- <div class="filter">
-  <button class="active" onclick="filterMatches('all',this)">الكل</button>
-  <button onclick="filterMatches('upcoming',this)">لم تبدأ</button>
-  <button onclick="filterMatches('live',this)">جارية الآن</button>
-  <button onclick="filterMatches('finished',this)">انتهت</button>
- </div>
-
- <div id="matchList">
-  <div class="empty">
-   لا توجد مباريات مضافة حالياً.<br><br>
-   يمكن ربط هذا القسم لاحقاً بواجهة API للمباريات.
-  </div>
- </div>
-
+<div id="bigScreen">
+<button id="closeBtn" onclick="closePlayer()">✕ رجوع</button>
+<div id="channelName"></div>
+<video id="player" controls autoplay playsinline></video>
 </div>
-
-</div>
-
-<footer>
- OMAR LIVE © 2026<br>
- جميع الحقوق محفوظة
-</footer>
 
 <script>
+let all=[];
+fetch('https://iptv-org.github.io/iptv/languages/ara.m3u')
+.then(r=>r.text()).then(t=>{
+let lines=t.split('\n'),name='',logo='';
+lines.forEach(line=>{
+line=line.trim();
+if(line.startsWith('#EXTINF')){
+name=line.split(',').pop();
+let m=line.match(/tvg-logo="([^"]*)"/);logo=m?m[1]:'';
+}else if(line.startsWith('https://')&&name){
+all.push({name,logo,url:line});name='';
+}
+});
+msg.innerText='✅ لقينا '+all.length+' قناة عربية';
+draw();
+}).catch(()=>msg.innerText='⚠️ ما قدرناش نحملو القنوات، عاود جرب');
 
-// =================================
-// CHANNEL DATABASE
-// لا نضع روابط غير موثوقة
-// =================================
-
-const channels = {
-
- morocco:[
-  "الرياضية المغربية",
-  "الأولى المغربية",
-  "2M",
-  "المغربية",
-  "تمازيغت",
-  "السادسة",
-  "Medi1 TV"
- ],
-
- sports:[
-  "beIN المفتوحة",
-  "قنوات الكأس القطرية"
- ],
-
- saudi:[
-  "السعودية الأولى",
-  "السعودية الثانية",
-  "SBC",
-  "الإخبارية السعودية",
-  "قنوات SSC"
- ],
-
- mbc:[
-  "MBC 1",
-  "MBC 2",
-  "MBC 3",
-  "MBC 4",
-  "MBC 5",
-  "MBC Action",
-  "MBC Drama",
-  "MBC مصر",
-  "MBC Bollywood"
- ],
-
- algeria:[
-  "الفجر الجزائرية"
- ]
-
-};
-
-// لا يتم تشغيل قناة حتى يتوفر رابط رسمي
-// وموثوق يسمح بالتضمين وCORS.
-
-function createChannels(){
-
- Object.keys(channels).forEach(group=>{
-
-  const container=document.getElementById(group);
-
-  channels[group].forEach(name=>{
-
-   const card=document.createElement("div");
-   card.className="channel disabled";
-
-   card.innerHTML=`
-    <div class="icon">📺</div>
-    <div class="name"></div>
-    <small>مصدر البث غير متوفر</small>
-    <span class="badge">لم يتم التحقق من رابط HLS</span>
-   `;
-
-   card.querySelector(".name").textContent=name;
-
-   card.onclick=()=>{
-    document.getElementById("playerTitle").textContent=
-    "📺 "+name;
-
-    document.getElementById("playerStatus").textContent=
-    "لا يوجد حالياً رابط HLS رسمي متحقق يسمح بالتشغيل داخل التطبيق لهذه القناة.";
-   };
-
-   container.appendChild(card);
-
-  });
-
- });
-
+function draw(){
+let q=search.value.toLowerCase();
+let list=all.filter(c=>c.name.toLowerCase().includes(q)).slice(0,120);
+grid.innerHTML=list.map(c=>{
+let i=all.indexOf(c);
+return `<div class="channel" onclick="play(${i})"><div class="logoBox">${c.logo?`<img src="${c.logo}" onerror="this.outerHTML='${c.name.replace(/'/g,'')}">`:c.name}</div><b>${c.name}</b></div>`;
+}).join('');
 }
 
-createChannels();
-
-// =================================
-// HLS PLAYER
-// =================================
-
-const video=document.getElementById("video");
-const statusText=document.getElementById("playerStatus");
-
-let hls=null;
-let currentUrl="";
-
-function stopPlayer(){
-
- if(hls){
-  hls.destroy();
-  hls=null;
- }
-
- video.pause();
- video.removeAttribute("src");
- video.load();
-
- currentUrl="";
-
- statusText.textContent="تم إيقاف المشغل.";
- document.getElementById("playerTitle").textContent=
- "📺 مشغل OMAR LIVE";
+let hls;
+function play(i){
+let c=all[i];
+channelName.innerText='⏳ '+c.name;
+bigScreen.style.display='block';
+if(hls)hls.destroy();
+player.src=c.url;player.play().catch(()=>{});
+setTimeout(()=>{
+if(player.readyState<3&&Hls.isSupported()){
+hls=new Hls({startLevel:0,maxBufferLength:8});
+hls.loadSource(c.url);hls.attachMedia(player);
+hls.on(Hls.Events.MANIFEST_PARSED,()=>{hls.currentLevel=0;player.play();channelName.innerText='🔴 '+c.name;});
+hls.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal)channelName.innerText='⚠️ '+c.name+' محبوسة من القناة، جرب أخرى';});
 }
-
-function playStream(url,name){
-
- stopPlayer();
-
- currentUrl=url;
-
- document.getElementById("playerTitle").textContent=
- "📺 "+name;
-
- statusText.textContent="جاري تحميل البث...";
-
- if(Hls.isSupported()){
-
-  hls=new Hls({
-   enableWorker:true,
-   lowLatencyMode:false,
-   maxBufferLength:15,
-   maxMaxBufferLength:25,
-   capLevelToPlayerSize:true
-  });
-
-  hls.loadSource(url);
-  hls.attachMedia(video);
-
-  hls.on(Hls.Events.MANIFEST_PARSED,()=>{
-   changeQuality();
-   statusText.textContent="البث جاهز.";
-   video.play().catch(()=>{
-    statusText.textContent="اضغط على زر التشغيل.";
-   });
-  });
-
-  hls.on(Hls.Events.ERROR,(event,data)=>{
-
-   if(data.fatal){
-    statusText.textContent=
-    "تعذر تشغيل البث. تحقق من الرابط أو CORS أو الاتصال.";
-    hls.destroy();
-    hls=null;
-   }
-
-  });
-
- }else if(video.canPlayType("application/vnd.apple.mpegurl")){
-
-  video.src=url;
-
-  video.addEventListener("loadedmetadata",()=>{
-   statusText.textContent="البث جاهز.";
-   video.play().catch(()=>{});
-  },{once:true});
-
- }else{
-
-  statusText.textContent=
-  "هذا الجهاز لا يدعم تشغيل HLS.";
-
- }
-
+},5000);
+player.onplaying=()=>channelName.innerText='🔴 '+c.name;
 }
-
-// =================================
-// QUALITY CONTROL
-// =================================
-
-function changeQuality(){
-
- if(!hls || !hls.levels.length)return;
-
- const value=document.getElementById("quality").value;
-
- if(value==="auto"){
-  hls.autoLevelCapping=-1;
-  hls.currentLevel=-1;
-  return;
- }
-
- const maxHeight=Number(value);
-
- const levels=hls.levels
-  .map((level,index)=>({index,height:level.height}))
-  .filter(level=>level.height<=maxHeight)
-  .sort((a,b)=>b.height-a.height);
-
- if(levels.length){
-
-  const selected=levels[0].index;
-
-  hls.autoLevelCapping=selected;
-  hls.currentLevel=selected;
-
- }else{
-
-  hls.autoLevelCapping=0;
-  hls.currentLevel=0;
-
- }
-
+function closePlayer(){player.pause();bigScreen.style.display='none';}
+function showPage(x){
+matches.style.display=x=='matches'?'block':'none';
+channels.style.display=x=='channels'?'block':'none';
+tabMatches.className='tab'+(x=='matches'?' active':'');
+tabChannels.className='tab'+(x=='channels'?' active':'');
 }
-
-// =================================
-// TEST STREAM
-// =================================
-
-function playTest(){
-
- playStream(
-  "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
-  "TEST STREAM"
- );
-
+function filterMatches(s,btn){
+document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+document.querySelectorAll('.card').forEach(c=>c.style.display=(s=='all'||c.dataset.status==s)?'block':'none');
 }
-
-// =================================
-// TABS
-// =================================
-
-function showTab(tab,button){
-
- document.getElementById("channels").classList.toggle(
-  "hidden",tab!=="channels"
- );
-
- document.getElementById("matches").classList.toggle(
-  "hidden",tab!=="matches"
- );
-
- document.querySelectorAll("nav button").forEach(btn=>{
-  btn.classList.remove("active");
- });
-
- button.classList.add("active");
-
-}
-
-// =================================
-// MATCH FILTER
-// =================================
-
-let matches=[];
-
-function filterMatches(type,button){
-
- document.querySelectorAll(".filter button").forEach(btn=>{
-  btn.classList.remove("active");
- });
-
- button.classList.add("active");
-
- const list=document.getElementById("matchList");
-
- const filtered=type==="all"
-  ? matches
-  : matches.filter(match=>match.status===type);
-
- if(!filtered.length){
-
-  list.innerHTML=`
-   <div class="empty">
-    لا توجد مباريات في هذا التصنيف حالياً.
-   </div>
-  `;
-
-  return;
-
- }
-
- list.innerHTML="";
-
- filtered.forEach(match=>{
-
-  const card=document.createElement("div");
-  card.className="match";
-
-  const teams=document.createElement("div");
-  teams.className="teams";
-
-  const home=document.createElement("span");
-  home.textContent=match.home;
-
-  const vs=document.createElement("span");
-  vs.className="vs";
-  vs.textContent="VS";
-
-  const away=document.createElement("span");
-  away.textContent=match.away;
-
-  teams.append(home,vs,away);
-
-  const info=document.createElement("small");
-  info.textContent=match.league+" | "+match.time;
-
-  card.append(teams,info);
-  list.appendChild(card);
-
- });
-
-}
-
+filterMatches('ended',document.querySelectorAll('.filter')[2]);
 </script>
-
 </body>
 </html>
