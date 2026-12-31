@@ -703,3 +703,41 @@ setInterval(function(){
 },500);
 })();
 </script>
+<style>
+#fbPages{margin:12px;direction:rtl}
+#fbPages h3{color:#fff;text-align:center;margin:8px}
+#fbPages .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#fbPages a{background:#1877f2;color:#fff;text-decoration:none;text-align:center;padding:14px 6px;border-radius:14px;font-size:15px}
+</style>
+<script>
+(function(){
+var pages=[
+['🇲🇦 الرياضية لايف','ArryadiaTVMaroc'],
+['🇲🇦 SNRT News','snrtnews'],
+['🇲🇦 المنتخب المغربي','FRMF'],
+['🌍 CAF إفريقيا','CAF'],
+['🏴󠁧󠁢󠁥󠁮󠁧󠁿 الدوري الإنجليزي','premierleague'],
+['🇪🇸 الدوري الإسباني','laliga'],
+['⭐ عصبة الأبطال','ChampionsLeague'],
+['🇮🇹 الدوري الإيطالي','SerieA'],
+['🇩🇪 الدوري الألماني','BundesligaOfficial'],
+['🇫🇷 الدوري الفرنسي','Ligue1'],
+['🌍 FIFA كأس العالم','fifa'],
+['📺 beIN SPORTS','beinsports']
+];
+function add(){
+  if(document.getElementById('fbPages'))return;
+  var list=document.getElementById('matchList');
+  if(!list)return;
+  var d=document.createElement('div');
+  d.id='fbPages';
+  d.innerHTML='<h3>📱 صفحات فيسبوك - كتخدم بنجمة 6</h3><div class="grid">'+
+    pages.map(function(p){
+      return '<a href="https://www.facebook.com/'+p[1]+'" target="_blank">'+p[0]+'</a>';
+    }).join('')+'</div>';
+  list.parentNode.insertBefore(d,list);
+}
+add();
+setInterval(add,1000);
+})();
+</script>
