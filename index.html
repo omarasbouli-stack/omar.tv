@@ -425,3 +425,39 @@ setInterval(function(){
   if(s && s.style.display!='block') s.classList.remove('rotated');
 },500);
 </script>
+<script>
+(function(){
+var today=new Date().toISOString().slice(0,10);
+document.getElementById('matchMsg').innerText='⏳ كنحمل مباريات اليوم...';
+fetch('https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d='+today+'&s=Soccer')
+.then(function(r){return r.json();})
+.then(function(d){
+  var ev=(d.events||[]).slice(0,40);
+  if(!ev.length){
+    document.getElementById('matchMsg').innerText='ما كاينة حتى مباراة اليوم';
+    return;
+  }
+  document.getElementById('matchMsg').innerText='⚽ مباريات اليوم '+today;
+  var leagues=[...new Set(ev.map(function(e){return e.strLeague;}))];
+  document.getElementById('matchList').innerHTML=leagues.map(function(lg){
+    var first=ev.find(function(e){return e.strLeague==lg;});
+    return '<div class="leagueCard"><div class="leagueHead">'+
+      (first.strLeagueBadge?'<img src="'+first.strLeagueBadge+'">':'')+
+      '<span>'+lg+'</span></div>'+
+      ev.filter(function(e){return e.strLeague==lg;}).map(function(e){
+        var done=e.intHomeScore!=null;
+        var badge=done?'<div class="badge done">انتهت</div>'
+          :'<div class="badge soon">'+((e.strTime||'VS').slice(0,5))+'</div>';
+        return '<div class="match"><div class="vs">'+
+        '<div class="vteam"><div class="vlogo">'+(e.strHomeTeamBadge?'<img src="'+e.strHomeTeamBadge+'">':'⚽')+'</div><b>'+e.strHomeTeam+'</b></div>'+
+        '<div class="vmid"><div class="vscore"><span>'+(e.intHomeScore??'')+'</span>'+badge+'<span>'+(e.intAwayScore??'')+'</span></div></div>'+
+        '<div class="vteam"><div class="vlogo">'+(e.strAwayTeamBadge?'<img src="'+e.strAwayTeamBadge+'">':'⚽')+'</div><b>'+e.strAwayTeam+'</b></div>'+
+        '</div></div>';
+      }).join('')+'</div>';
+  }).join('');
+})
+.catch(function(){
+  document.getElementById('matchMsg').innerText='⚠️ عاود حل التطبيق';
+});
+})();
+</script>
