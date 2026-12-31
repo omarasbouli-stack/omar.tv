@@ -98,63 +98,56 @@ header p{margin:4px 0 0;font-size:12px;letter-spacing:4px;color:#dff4ff}
 <script>
 const groups=[
 ['🇲🇦 قنوات المغرب',[
-['الرياضية','ARRYADIA','#00c853,#00695c','https://cdn.live.easybroadcast.io/abr_corp/73_arryadia_k2tgcj0/corp/73_arryadia_k2tgcj0_360p/chunks_dvr.m3u8'],
-['الأولى','AL AOULA','#00b4ff,#0033aa','https://cdn.live.easybroadcast.io/abr_corp/73_aloula_w1dqfwm/corp/73_aloula_w1dqfwm_360p/chunks_dvr.m3u8'],
-['2M','MAROC','#aa00ff,#4a148c','https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/2m/2m.m3u8'],
-['المغربية','AL MAGHRIBIA','#d50000,#006400','https://cdn.live.easybroadcast.io/abr_corp/73_almaghribia_83tz85q/corp/73_almaghribia_83tz85q_360p/chunks_dvr.m3u8'],
-['تمازيغت','TAMAZIGHT','#ff9100,#bf360c','https://cdn.live.easybroadcast.io/abr_corp/73_tamazight_tccybxt/corp/73_tamazight_tccybxt_360p/chunks_dvr.m3u8'],
-['الرابعة','ARRABIA','#00bfa5,#004d40','https://cdn.live.easybroadcast.io/abr_corp/73_arrabia_hthcj4p/corp/73_arrabia_hthcj4p_360p/chunks_dvr.m3u8'],
-['السادسة','ASSADISSA','#304ffe,#1a237e','https://cdn.live.easybroadcast.io/abr_corp/73_assadissa_7b7u5n1/corp/73_assadissa_7b7u5n1_360p/chunks_dvr.m3u8'],
-['العيون','LAAYOUNE','#c51162,#4a148c','https://cdn.live.easybroadcast.io/abr_corp/73_laayoune_pgagr52/corp/73_laayoune_pgagr52_360p/chunks_dvr.m3u8'],
-['Medi1 TV','MEDI1','#0091ea,#01579b','https://streaming.medi1tv.com/live/smil:medi1tv.smil/playlist.m3u8']
+['الرياضية','ARRYADIA','#00c853,#00695c',['https://streaming.snrtlive.ma/live/slaarryadia/slaarryadia.m3u8','https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/arriadia/hls_snrt/index.m3u8']],
+['الأولى','AL AOULA','#00b4ff,#0033aa',['https://streaming.snrtlive.ma/live/slaalaoula/slaalaoula.m3u8','https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/al_aoula_inter/hls_snrt/index.m3u8']],
+['2M','MAROC','#aa00ff,#4a148c',['https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/2m/2m.m3u8']],
+['المغربية','AL MAGHRIBIA','#d50000,#006400',['https://streaming.snrtlive.ma/live/slamaghribia/slamaghribia.m3u8','https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/al_maghribia_snrt/hls_snrt/index.m3u8']],
+['تمازيغت','TAMAZIGHT','#ff9100,#bf360c',['https://streaming.snrtlive.ma/live/slataamazight/slataamazight.m3u8']],
+['السادسة','ASSADISSA','#304ffe,#1a237e',['https://streaming.snrtlive.ma/live/slaassadissa/slaassadissa.m3u8']],
+['Medi1 TV','MEDI1','#0091ea,#01579b',['https://streaming.medi1tv.com/live/smil:medi1tv.smil/playlist.m3u8']]
 ]],
-['🏆 beIN والكأس القطرية',[
-['beIN XTRA المفتوحة','beIN SPORTS','#5e35b1,#12005e','https://www.beinsports.com/en-us/xtra'],
-['الكأس 1','ALKASS ONE','#8e24aa,#311b92','https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass1mhu/master.m3u8'],
-['الكأس 4','ALKASS 4','#8e24aa,#311b92','https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass4cn/master.m3u8'],
-['الكأس 5','ALKASS 5','#8e24aa,#311b92','https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass5nnha/master.m3u8'],
-['الجزيرة','ALJAZEERA','#ffb300,#8d6e00','https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8']
-]],
-['🇸🇦 قنوات السعودية و MBC',[
-['MBC 1','MBC 1','#d50000,#4a0000','https://shahid.mbc.net/live'],
-['MBC 2','MBC 2','#d50000,#4a0000','https://shahid.mbc.net/live'],
-['MBC 3','MBC 3','#00c853,#1b5e20','https://shahid.mbc.net/live'],
-['MBC 4','MBC 4','#aa00ff,#4a148c','https://shahid.mbc.net/live'],
-['MBC 5','MBC 5','#00b4ff,#0033aa','https://shahid.mbc.net/live'],
-['MBC Action','MBC ACTION','#212121,#000','https://shahid.mbc.net/live'],
-['MBC Drama','MBC DRAMA','#c51162,#4a148c','https://shahid.mbc.net/live'],
-['السعودية','AL SAUDIYA','#00c853,#003d00','https://live.kwikmotion.com/ksatv/ksatv.smil/playlist.m3u8'],
-['SBC','SBC','#00b4ff,#0033aa','https://live.kwikmotion.com/sbclive/sbclive.smil/playlist.m3u8'],
-['الإخبارية','AL EKHBAREYA','#0091ea,#01579b','https://live.kwikmotion.com/alekhbariya/alekhbariya.smil/playlist.m3u8'],
-['العربية','AL ARABIYA','#d50000,#4a0000','https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8']
+['🏆 الكأس والجزيرة',[
+['الكأس 1','ALKASS ONE','#8e24aa,#311b92',['https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass1mhu/master.m3u8']],
+['الكأس 4','ALKASS 4','#8e24aa,#311b92',['https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass4cn/master.m3u8']],
+['الجزيرة','ALJAZEERA','#ffb300,#8d6e00',['https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8']]
 ]],
 ['🇩🇿 الجزائر',[
-['الفجر','EL FADJR','#00c853,#d50000','https://stream.wsla.top/play/1.m3u8'],
-['AL24 News','AL24','#00b4ff,#0033aa','https://cdn.live.easybroadcast.io/abr_corp/66_al24_u4yga6h/playlist.m3u8']
+['الفجر','EL FADJR','#00c853,#d50000',['https://stream.wsla.top/play/1.m3u8']],
+['AL24 News','AL24','#00b4ff,#0033aa',['https://cdn.live.easybroadcast.io/abr_corp/66_al24_u4yga6h/playlist.m3u8']]
 ]]
 ];
 
-groups.forEach(g=>{
+groups.forEach((g,gi)=>{
 channels.innerHTML+=`<div class="cat">${g[0]}</div><div class="grid">`+
-g[1].map(c=>`<div class="channel" onclick="play('${c[0]}','${c[3]}')"><div class="logoBox" style="background:linear-gradient(135deg,${c[2]})"><div class="big">${c[0]}</div><div class="small">${c[1]}</div></div><b>${c[0]}</b><span>240p • خفيفة ✓</span></div>`).join('')+
+g[1].map((c,ci)=>`<div class="channel" onclick="play(${gi},${ci})"><div class="logoBox" style="background:linear-gradient(135deg,${c[2]})"><div class="big">${c[0]}</div><div class="small">${c[1]}</div></div><b>${c[0]}</b><span>خفيفة ✓</span></div>`).join('')+
 `</div>`;
 });
 
 let hls;
-function play(name,url){
-if(!url.includes('.m3u8')){window.open(url,'_blank');return;}
-channelName.innerText='🔴 '+name+' • 240p';
+function play(gi,ci){
+const c=groups[gi][1][ci];
 bigScreen.style.display='block';
-if(hls)hls.destroy();
-if(Hls.isSupported()){
-hls=new Hls({startLevel:0,capLevelToPlayerSize:true,maxBufferLength:8,maxMaxBufferLength:16});
-hls.loadSource(url);hls.attachMedia(player);
-hls.on(Hls.Events.MANIFEST_PARSED,function(){hls.currentLevel=0;player.play();});
-hls.on(Hls.Events.ERROR,function(e,d){if(d.fatal)channelName.innerText='⚠️ '+name+' ما خدماتش دابا';});
-}else{player.src=url;player.play();}
-if(bigScreen.requestFullscreen)bigScreen.requestFullscreen().catch(()=>{});
+trySource(c,0);
 }
-function closePlayer(){player.pause();bigScreen.style.display='none';if(document.fullscreenElement)document.exitFullscreen();}
+function trySource(c,i){
+channelName.innerText='⏳ '+c[0]+' ... كنقلب على رابط خدام '+(i+1);
+if(hls)hls.destroy();
+if(!Hls.isSupported()){player.src=c[3][i];player.play();return;}
+hls=new Hls({startLevel:0,maxBufferLength:8});
+hls.loadSource(c[3][i]);hls.attachMedia(player);
+hls.on(Hls.Events.MANIFEST_PARSED,function(){
+hls.currentLevel=0;
+channelName.innerText='🔴 '+c[0];
+player.play();
+});
+hls.on(Hls.Events.ERROR,function(e,d){
+if(d.fatal){
+if(i+1<c[3].length)trySource(c,i+1);
+else channelName.innerText='⚠️ '+c[0]+' ما خدماتش: '+d.details;
+}
+});
+}
+function closePlayer(){player.pause();bigScreen.style.display='none';}
 function showPage(x){
 matches.style.display=x=='matches'?'block':'none';
 channels.style.display=x=='channels'?'block':'none';
