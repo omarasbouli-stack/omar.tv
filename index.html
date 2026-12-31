@@ -1,681 +1,234 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0057ff">
-<title>OMAR LIVE</title>
-
-<script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
-
-<style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #050914;
-  color: #fff;
-}
-
-header {
-  background: linear-gradient(135deg,#007bff,#0036a8);
-  padding: 20px 15px;
-  text-align: center;
-  box-shadow: 0 4px 18px #007bff44;
-}
-
-header h1 {
-  margin: 0;
-  font-size: 29px;
-  font-weight: 900;
-  letter-spacing: 2px;
-}
-
-header p {
-  margin: 7px 0 0;
-  font-size: 12px;
-  color: #d8eaff;
-}
-
-.tabs {
-  display: flex;
-  background: #0c1528;
-  padding: 8px;
-  gap: 8px;
-}
-
-.tab {
-  flex: 1;
-  text-align: center;
-  padding: 13px 5px;
-  border-radius: 10px;
-  background: #15243e;
-  color: #aaa;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.tab.active {
-  background: linear-gradient(135deg,#00b4ff,#0057ff);
-  color: white;
-}
-
-.filters {
-  display: flex;
-  overflow-x: auto;
-  gap: 8px;
-  padding: 13px 10px;
-}
-
-.filter {
-  white-space: nowrap;
-  background: #15243e;
-  padding: 10px 15px;
-  border-radius: 20px;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.filter.active {
-  background: #007bff;
-}
-
-.card {
-  margin: 10px;
-  padding: 13px;
-  background: linear-gradient(145deg,#14233c,#0c1425);
-  border: 1px solid #203c65;
-  border-radius: 14px;
-}
-
-.league {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: #00baff;
-  font-size: 13px;
-  font-weight: bold;
-  margin-bottom: 15px;
-}
-
-.league img {
-  width: 27px;
-  height: 27px;
-  object-fit: contain;
-}
-
-.teams {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  text-align: center;
-}
-
-.team {
-  width: 34%;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.logo {
-  width: 48px;
-  height: 48px;
-  margin: auto auto 8px;
-}
-
-.logo img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.status {
-  color: #00c8ff;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.status.live {
-  color: #ff3030;
-}
-
-.score {
-  font-size: 23px;
-  font-weight: 900;
-  margin-top: 5px;
-}
-
-.footer {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 15px;
-  padding-top: 10px;
-  border-top: 1px solid #263956;
-  font-size: 12px;
-  color: #b5c9e9;
-}
-
-#matches,
-#channels,
-#week {
-  display: none;
-}
-
-#matches {
-  display: block;
-}
-
-#channels input,
-#week input {
-  width: calc(100% - 20px);
-  margin: 12px 10px;
-  padding: 14px;
-  border: 1px solid #24518b;
-  background: #101e35;
-  border-radius: 12px;
-  color: white;
-  outline: none;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 10px;
-  padding: 10px;
-}
-
-.channel {
-  background: linear-gradient(145deg,#172945,#0c1628);
-  border: 1px solid #24436c;
-  border-radius: 12px;
-  text-align: center;
-  padding: 12px 5px;
-  min-width: 0;
-  cursor: pointer;
-  overflow: hidden;
-}
-
-.logoBox {
-  width: 55px;
-  height: 55px;
-  margin: auto auto 9px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: #fff;
-  border-radius: 12px;
-  color: #111;
-  overflow: hidden;
-  font-size: 10px;
-}
-
-.logoBox img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.channel b {
-  display: block;
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-#msg {
-  text-align: center;
-  color: #00c8ff;
-  padding: 15px;
-}
-
-#bigScreen {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: #000;
-  z-index: 999;
-}
-
-#bigScreen video {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-#closeBtn {
-  position: absolute;
-  top: 60px;
-  right: 14px;
-  z-index: 1000;
-  background: linear-gradient(135deg,#00b4ff,#0057ff);
-  color: #fff;
-  border: 0;
-  padding: 12px 18px;
-  border-radius: 12px;
-  font-size: 17px;
-  font-weight: bold;
-}
-
-#channelName {
-  position: absolute;
-  top: 60px;
-  left: 14px;
-  z-index: 1000;
-  background: #0009;
-  padding: 10px;
-  border-radius: 12px;
-  color: #00d4ff;
-  font-weight: bold;
-}</style>
-</head>
-<body>
-
-<header>
-<h1>OMAR LIVE</h1>
-<p>SPORTS • MOVIES • MORE</p>
-</header>
-
-<div class="tabs">
-<div class="tab active" id="tabMatches" onclick="showPage('matches')">⚽ المباريات</div>
-<div class="tab" id="tabChannels" onclick="showPage('channels')">📺 القنوات</div>
-<div class="tab" id="tabWeek" onclick="showPage('week')">🏆 مباريات الأسبوع</div>
-</div>
-
-<div id="matches">
-
-<div class="filters">
-<div class="filter" onclick="filterMatches('upcoming',this)">لم تبدأ بعد</div>
-<div class="filter" onclick="filterMatches('live',this)">جارية الآن 🔴</div>
-<div class="filter active" onclick="filterMatches('ended',this)">انتهت</div>
-<div class="filter" onclick="filterMatches('all',this)">الكل</div>
-</div>
-
-<div class="card" data-status="live">
-<div class="league">
-<span>الدوري الإنجليزي</span>
-<img src="https://media.api-sports.io/football/leagues/39.png">
-</div>
-<div class="teams">
-<div class="team">
-<div class="logo"><img src="https://media.api-sports.io/football/teams/42.png"></div>
-أرسنال
-</div>
-<div>
-<div class="status live">● مباشر</div>
-<div class="score">LIVE</div>
-</div>
-<div class="team">
-<div class="logo"><img src="https://media.api-sports.io/football/teams/40.png"></div>
-ليفربول
-</div>
-</div>
-<div class="footer">
-<div>🎙️ تعليق رياضي</div>
-<div>📺 شاهد القنوات</div>
-</div>
-</div>
-
-<div class="card" data-status="upcoming">
-<div class="league">
-<span>الدوري الإسباني</span>
-<img src="https://media.api-sports.io/football/leagues/140.png">
-</div>
-<div class="teams">
-<div class="team">
-<div class="logo"><img src="https://media.api-sports.io/football/teams/541.png"></div>
-ريال مدريد
-</div>
-<div>
-<div class="status">21:00</div>
-<div class="score">اليوم</div>
-</div>
-<div class="team">
-<div class="logo"><img src="https://media.api-sports.io/football/teams/529.png"></div>
-برشلونة
-</div>
-</div>
-<div class="footer">
-<div>🎙️ تعليق رياضي</div>
-<div>📺 شاهد القنوات</div>
-</div>
-</div>
-
-</div>
-
-<div id="channels">
-
-<input id="search" placeholder="🔍 قلب على قناة..." oninput="draw()">
-
-<div class="filters" id="channelFilters">
-<div class="filter active" onclick="filterChannels('all',this)">الكل</div>
-<div class="filter" onclick="filterChannels('sports',this)">رياضية ⚽</div>
-<div class="filter" onclick="filterChannels('news',this)">إخبارية 🌍</div>
-<div class="filter" onclick="filterChannels('morocco',this)">مغربية 🇲🇦</div>
-</div>
-
-<div id="msg">⏳ كنحمل القنوات...</div>
-<div class="grid" id="grid"></div>
-
-</div>
-
-<div id="week">
-<div id="weekMsg">⏳ كنحمل مباريات الأسبوع...</div>
-<div id="weekGames"></div>
-</div>
-
-<div id="bigScreen">
-<button id="closeBtn" onclick="closePlayer()">✕ رجوع</button>
-<div id="channelName"></div>
-<video id="player" controls autoplay playsinline></video>
-</div>
 
 <script>
-let all = [];
-let selectedCategory = 'all';
-
-const extraChannels = [
-{name:'أبوظبي الرياضية 1',cat:'sports',logo:'',url:''},
-{name:'أبوظبي الرياضية 2',cat:'sports',logo:'',url:''},
-{name:'أبوظبي الرياضية 3',cat:'sports',logo:'',url:''},
-{name:'الكأس 1',cat:'sports',logo:'',url:''},
-{name:'الكأس 2',cat:'sports',logo:'',url:''},
-{name:'الكأس 4',cat:'sports',logo:'',url:''},
-{name:'دبي الرياضية',cat:'sports',logo:'',url:''},
-{name:'الجزيرة الإخبارية',cat:'news',logo:'',url:''},
-{name:'الجزيرة مباشر',cat:'news',logo:'',url:''},
-{name:'الرياضية المغربية',cat:'morocco',logo:'',url:''}
+// مباريات كرة القدم - TheSportsDB
+const leagues = [
+  {name:"Premier League", id:4328},
+  {name:"La Liga", id:4335},
+  {name:"Serie A", id:4332},
+  {name:"Ligue 1", id:4334},
+  {name:"Botola Pro", id:4406},
+  {name:"Saudi Pro League", id:4668},
+  {name:"UEFA Champions League", id:4480}
 ];
 
-function showPage(x){
-['matches','channels','week'].forEach(p=>{
-document.getElementById(p).style.display=p===x?'block':'none';
-});
-['Matches','Channels','Week'].forEach(p=>{
-document.getElementById('tab'+p).classList.toggle('active',p.toLowerCase()===x);
-});
+const matchList = document.getElementById("matchList");
+
+function moroccoTime(date, time) {
+  if (!date) return "التوقيت غير متوفر";
+
+  const d = new Date(date + "T" + (time || "00:00:00") + "Z");
+
+  if (isNaN(d.getTime())) return "التوقيت غير متوفر";
+
+  return new Intl.DateTimeFormat("ar-MA", {
+    timeZone: "Africa/Casablanca",
+    hour: "2-digit",
+    minute: "2-digit"
+  }).format(d);
 }
 
-function filterMatches(s,btn){
-document.querySelectorAll('#matches .filter').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
-document.querySelectorAll('.card').forEach(c=>{
-c.style.display=s==='all'||c.dataset.status===s?'block':'none';
-});
+async function loadMatches() {
+  matchList.innerHTML =
+    '<div class="match">جاري تحميل المباريات...</div>';
+
+  try {
+    const results = await Promise.allSettled(
+      leagues.map(async league => {
+        const url =
+          `https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id=${league.id}`;
+
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("API Error");
+
+        const data = await response.json();
+
+        return (data.events || []).map(event => ({
+          ...event,
+          leagueName: league.name
+        }));
+      })
+    );
+
+    const matches = results
+      .filter(r => r.status === "fulfilled")
+      .flatMap(r => r.value)
+      .filter(m => m.dateEvent)
+      .filter(m => {
+        const today = new Date();
+        const matchDate = new Date(m.dateEvent + "T23:59:59");
+        const limit = new Date();
+        limit.setDate(limit.getDate() + 7);
+        return matchDate >= new Date(today.toDateString()) &&
+               matchDate <= limit;
+      });
+
+    matches.sort((a,b) =>
+      (a.dateEvent + (a.strTime || "00:00"))
+      .localeCompare(b.dateEvent + (b.strTime || "00:00"))
+    );
+
+    if (!matches.length) {
+      matchList.innerHTML =
+        '<div class="match">لا توجد مباريات متاحة حالياً. حاول لاحقاً.</div>';
+      return;
+    }
+
+    matchList.innerHTML = "";
+
+    matches.forEach(match => {
+      const card = document.createElement("div");
+      card.className = "match";
+
+      const date = new Date(match.dateEvent + "T12:00:00");
+
+      const dateText = new Intl.DateTimeFormat("ar-MA", {
+        timeZone: "Africa/Casablanca",
+        weekday: "long",
+        day: "numeric",
+        month: "long"
+      }).format(date);
+
+      const home = match.strHomeTeam || "الفريق الأول";
+      const away = match.strAwayTeam || "الفريق الثاني";
+
+      card.innerHTML = `
+        <small>${match.leagueName}</small>
+        <p>${dateText}</p>
+        <h3>${home} ⚽ ${away}</h3>
+        <p>🕒 ${moroccoTime(match.dateEvent, match.strTime)}</p>
+        <small>موعد المباراة</small>
+      `;
+
+      matchList.appendChild(card);
+    });
+
+  } catch (error) {
+    matchList.innerHTML =
+      '<div class="match">تعذر الاتصال بخدمة المباريات. تحقق من الإنترنت وحاول مجدداً.</div>';
+  }
 }
 
-function filterChannels(cat,btn){
-selectedCategory=cat;
-document.querySelectorAll('#channelFilters .filter').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
-draw();
-}
+loadMatches();
 
-function draw(){
-let q=document.getElementById('search').value.toLowerCase();
-let list=all.filter(c=>
-c.name.toLowerCase().includes(q) &&
-(selectedCategory==='all'||c.cat===selectedCategory)
-).slice(0,150);
+// تحديث المباريات كل 15 دقيقة
+setInterval(loadMatches, 15 * 60 * 1000);
+</script>
+</body>
+</html>
 
-let html=list.map(c=>{
-let i=all.indexOf(c);
-return `<div class="channel" onclick="play(${i})">
-<div class="logoBox">${c.logo?`<img src="${c.logo}" onerror="this.style.display='none'">`:'📺'}</div>
-<b>${c.name}</b>
-</div>`;
-}).join('');
-
-document.getElementById('grid').innerHTML=html||'<p>ما لقينا حتى قناة.</p>';
-}
-
-function loadChannels(){
-fetch('https://iptv-org.github.io/iptv/languages/ara.m3u')
-.then(r=>{
-if(!r.ok)throw new Error('API');
-return r.text();
-})
-.then(t=>{
-let lines=t.split('\n'),name='',logo='',cat='news';
-
-lines.forEach(line=>{
-line=line.trim();
-
-if(line.startsWith('#EXTINF')){
-name=line.split(',').pop().trim();
-let m=line.match(/tvg-logo="([^"]*)"/);
-logo=m?m[1]:'';
-
-let lower=(line+' '+name).toLowerCase();
-cat=/sports|sport|bein|alkass|abu dhabi|dubai sports|arr yadia/.test(lower)?'sports':'news';
-if(/arr yadia|maroc|morocco|snrt/.test(lower))cat='morocco';
-}
-else if(line.startsWith('http')&&name){
-all.push({name,logo,url:line,cat});
-name='';
-}
-});
-
-extraChannels.forEach(c=>{
-if(!all.some(a=>a.name.toLowerCase()===c.name.toLowerCase())){
-all.push(c);
-}
-});
-
-document.getElementById('msg').innerText='✅ تم تحميل '+all.filter(c=>c.url).length+' قناة متاحة للرابط';
-draw();
-})
-.catch(()=>{
-all=extraChannels.slice();
-document.getElementById('msg').innerText='⚠️ تعذر تحميل القائمة. القنوات المضافة تحتاج روابط بث متاحة.';
-draw();
-});
-}
-
-loadChannels();let hls;
-
-function play(i){
-let c=all[i];
-
-if(!c || !c.url){
-alert('⚠️ رابط البث غير متوفر حالياً لهذه القناة.');
-return;
-}
-
-let video=document.getElementById('player');
-let screen=document.getElementById('bigScreen');
-let name=document.getElementById('channelName');
-
-screen.style.display='block';
-name.innerText='⏳ '+c.name;
-
-if(hls){
-hls.destroy();
-hls=null;
-}
-
-video.pause();
-video.removeAttribute('src');
-video.load();
-
-if(Hls.isSupported()){
-hls=new Hls({
-enableWorker:true,
-maxBufferLength:20
-});
-
-hls.loadSource(c.url);
-hls.attachMedia(video);
-
-hls.on(Hls.Events.MANIFEST_PARSED,()=>{
-video.play().catch(()=>{});
-name.innerText='🔴 '+c.name;
-});
-
-hls.on(Hls.Events.ERROR,(event,data)=>{
-if(data.fatal){
-name.innerText='⚠️ تعذر تشغيل '+c.name;
-}
-});
-
-}else if(video.canPlayType('application/vnd.apple.mpegurl')){
-video.src=c.url;
-video.play().catch(()=>{});
-}else{
-name.innerText='⚠️ المتصفح لا يدعم هذا البث';
-}
-}
-
-function closePlayer(){
-let video=document.getElementById('player');
-
-video.pause();
-video.removeAttribute('src');
-video.load();
-
-if(hls){
-hls.destroy();
-hls=null;
-}
-
-document.getElementById('bigScreen').style.display='none';
-}
-
-document.getElementById('player').onplaying=()=>{
-let c=document.getElementById('channelName');
-c.innerText='🔴 '+c.innerText.replace('⏳ ','');
-};
-
-// مباريات الأسبوع
-const leagues=[
-{ id:'4328',name:'الدوري الإنجليزي' },
-{ id:'4335',name:'الدوري الإسباني' },
-{ id:'4332',name:'الدوري الإيطالي' },
-{ id:'4334',name:'الدوري الفرنسي' },
-{ id:'4331',name:'الدوري الألماني' },
-{ id:'4346',name:'الدوري السعودي' },
-{ id:'4480',name:'دوري أبطال أوروبا' },
-{ id:'4481',name:'الدوري المغربي' }
+<script>
+// مباريات كرة القدم - TheSportsDB
+const leagues = [
+  {name:"Premier League", id:4328},
+  {name:"La Liga", id:4335},
+  {name:"Serie A", id:4332},
+  {name:"Ligue 1", id:4334},
+  {name:"Botola Pro", id:4406},
+  {name:"Saudi Pro League", id:4668},
+  {name:"UEFA Champions League", id:4480}
 ];
 
-function getMoroccoDate(date){
-return new Date(date).toLocaleString('ar-MA',{
-timeZone:'Africa/Casablanca',
-dateStyle:'medium',
-timeStyle:'short'
-});
+const matchList = document.getElementById("matchList");
+
+function moroccoTime(date, time) {
+  if (!date) return "التوقيت غير متوفر";
+
+  const d = new Date(date + "T" + (time || "00:00:00") + "Z");
+
+  if (isNaN(d.getTime())) return "التوقيت غير متوفر";
+
+  return new Intl.DateTimeFormat("ar-MA", {
+    timeZone: "Africa/Casablanca",
+    hour: "2-digit",
+    minute: "2-digit"
+  }).format(d);
 }
 
-async function loadWeek(){
-let container=document.getElementById('weekGames');
-let msg=document.getElementById('weekMsg');
+async function loadMatches() {
+  matchList.innerHTML =
+    '<div class="match">جاري تحميل المباريات...</div>';
 
-container.innerHTML='';
-msg.innerText='⏳ كنقلبو على مباريات الأسبوع...';
+  try {
+    const results = await Promise.allSettled(
+      leagues.map(async league => {
+        const url =
+          `https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id=${league.id}`;
 
-let start=new Date();
-let end=new Date();
-end.setDate(end.getDate()+7);
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("API Error");
 
-let found=[];
+        const data = await response.json();
 
-for(let league of leagues){
-try{
-let url='https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id='+league.id;
-let response=await fetch(url);
-let data=await response.json();
+        return (data.events || []).map(event => ({
+          ...event,
+          leagueName: league.name
+        }));
+      })
+    );
 
-if(data.events){
-data.events.forEach(event=>{
-if(!event.dateEvent)return;
+    const matches = results
+      .filter(r => r.status === "fulfilled")
+      .flatMap(r => r.value)
+      .filter(m => m.dateEvent)
+      .filter(m => {
+        const today = new Date();
+        const matchDate = new Date(m.dateEvent + "T23:59:59");
+        const limit = new Date();
+        limit.setDate(limit.getDate() + 7);
+        return matchDate >= new Date(today.toDateString()) &&
+               matchDate <= limit;
+      });
 
-let date=new Date(event.dateEvent+'T12:00:00');
-if(date>=new Date(start.toDateString())&&date<=end){
-found.push({...event,leagueName:league.name});
-}
-});
-}
-}catch(e){
-console.log('League error:',league.name);
-}
-}
+    matches.sort((a,b) =>
+      (a.dateEvent + (a.strTime || "00:00"))
+      .localeCompare(b.dateEvent + (b.strTime || "00:00"))
+    );
 
-found.sort((a,b)=>
-new Date(a.dateEvent)-new Date(b.dateEvent)
-);
+    if (!matches.length) {
+      matchList.innerHTML =
+        '<div class="match">لا توجد مباريات متاحة حالياً. حاول لاحقاً.</div>';
+      return;
+    }
 
-if(!found.length){
-msg.innerText='لا توجد مباريات متاحة حالياً. حاول لاحقاً.';
-return;
-}
+    matchList.innerHTML = "";
 
-msg.innerText='✅ مباريات الأيام السبعة القادمة';
+    matches.forEach(match => {
+      const card = document.createElement("div");
+      card.className = "match";
 
-let groups={};
+      const date = new Date(match.dateEvent + "T12:00:00");
 
-found.forEach(match=>{
-let day=match.dateEvent;
-if(!groups[day])groups[day]=[];
-groups[day].push(match);
-});
+      const dateText = new Intl.DateTimeFormat("ar-MA", {
+        timeZone: "Africa/Casablanca",
+        weekday: "long",
+        day: "numeric",
+        month: "long"
+      }).format(date);
 
-Object.keys(groups).sort().forEach(day=>{
-let title=new Date(day+'T12:00:00').toLocaleDateString('ar-MA',{
-weekday:'long',
-day:'numeric',
-month:'long'
-});
+      const home = match.strHomeTeam || "الفريق الأول";
+      const away = match.strAwayTeam || "الفريق الثاني";
 
-let section=document.createElement('div');
-section.innerHTML='<h3 style="color:#00baff;padding:10px">'+title+'</h3>';
+      card.innerHTML = `
+        <small>${match.leagueName}</small>
+        <p>${dateText}</p>
+        <h3>${home} ⚽ ${away}</h3>
+        <p>🕒 ${moroccoTime(match.dateEvent, match.strTime)}</p>
+        <small>موعد المباراة</small>
+      `;
 
-groups[day].forEach(match=>{
-let time=match.strTime?
-new Date(day+'T'+match.strTime+'Z').toLocaleTimeString('ar-MA',{
-timeZone:'Africa/Casablanca',
-hour:'2-digit',
-minute:'2-digit'
-}):'غير محدد';
+      matchList.appendChild(card);
+    });
 
-let card=document.createElement('div');
-card.className='card';
-
-let league=document.createElement('div');
-league.className='league';
-league.textContent=match.leagueName;
-
-let teams=document.createElement('div');
-teams.className='teams';
-
-let home=document.createElement('div');
-home.className='team';
-home.textContent=match.strHomeTeam||'الفريق الأول';
-
-let center=document.createElement('div');
-center.innerHTML='<div class="status">'+time+'</div><div class="score">VS</div>';
-
-let away=document.createElement('div');
-away.className='team';
-away.textContent=match.strAwayTeam||'الفريق الثاني';
-
-teams.append(home,center,away);
-card.append(league,teams);
-section.append(card);
-});
-
-container.append(section);
-});
+  } catch (error) {
+    matchList.innerHTML =
+      '<div class="match">تعذر الاتصال بخدمة المباريات. تحقق من الإنترنت وحاول مجدداً.</div>';
+  }
 }
 
-loadWeek();
+loadMatches();
 
-// تحديث مباريات الأسبوع كل 15 دقيقة
-setInterval(loadWeek,900000);
-
-filterMatches('ended',
-document.querySelector('#matches .filters .filter:nth-child(3)'));
-
+// تحديث المباريات كل 15 دقيقة
+setInterval(loadMatches, 15 * 60 * 1000);
 </script>
 </body>
 </html>
