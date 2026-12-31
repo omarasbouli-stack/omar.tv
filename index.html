@@ -1,44 +1,61 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>omartv</title>
 <style>
-body{margin:0;font-family:Arial;background:#111;color:#fff}
-header{background:linear-gradient(#38b6d3,#1d7f9e);padding:18px;text-align:center;font-size:28px;font-weight:bold}
-.league{background:#222;margin:15px 10px 0;padding:12px;border-radius:10px;font-weight:bold}
-.match{background:#1c1c1c;margin:10px;padding:15px;border-radius:10px;text-align:center}
-.teams{display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:bold}
-.logo{width:55px;height:55px;border-radius:50%;background:#333;display:flex;align-items:center;justify-content:center;font-size:14px;margin:auto}
-.team{width:35%}
-.score{font-size:24px}
-.live{color:red;font-weight:bold}
-.channel{color:#aaa;margin-top:10px;font-size:14px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#0f0f0f;color:#fff;padding-bottom:70px}
+header{background:linear-gradient(135deg,#38b6d3,#146c84);padding:16px;text-align:center;font-size:26px;font-weight:bold;position:sticky;top:0}
+.league{display:flex;align-items:center;gap:10px;background:#1e1e1e;margin:14px 10px 0;padding:10px 12px;border-radius:12px;font-weight:bold}
+.league img{width:28px;height:28px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
+.match{background:#1a1a1a;margin:8px 10px;padding:14px 10px;border-radius:12px}
+.teams{display:flex;justify-content:space-between;align-items:center;text-align:center}
+.team{width:36%;font-size:15px;font-weight:bold}
+.team img{width:52px;height:52px;object-fit:contain}
+.score{font-size:23px;font-weight:bold}
+.time{font-size:19px;font-weight:bold;color:#38b6d3}
+.live{color:#ff3b30;font-weight:bold;font-size:14px}
+.channel{text-align:center;color:#999;font-size:13px;margin-top:9px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#181818;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #333;font-size:14px}
+nav b{color:#38b6d3}
 </style>
 </head>
 <body>
 <header>omartv ⚽</header>
 
-<div class="league">🏆 Premier League</div>
+<div class="league"><img src="https://media.api-sports.io/football/leagues/39.png"> Premier League</div>
 
 <div class="match">
-  <div class="teams">
-    <div class="team"><div class="logo">ARS</div>Arsenal</div>
-    <div><div class="score">4 - 1</div><div class="live">78'</div></div>
-    <div class="team"><div class="logo">AVL</div>Aston Villa</div>
-  </div>
-  <div class="channel">beIN Sports 2</div>
+<div class="teams">
+<div class="team"><img src="https://media.api-sports.io/football/teams/42.png"><br>Arsenal</div>
+<div><div class="score">4 - 1</div><div class="live">● 78'</div></div>
+<div class="team"><img src="https://media.api-sports.io/football/teams/66.png"><br>Aston Villa</div>
+</div>
+<div class="channel">beIN Sports 2</div>
 </div>
 
 <div class="match">
-  <div class="teams">
-    <div class="team"><div class="logo">MUN</div>Man United</div>
-    <div><div class="score">20:15</div></div>
-    <div class="team"><div class="logo">WOL</div>Wolves</div>
-  </div>
-  <div class="channel">beIN Sports 1</div>
+<div class="teams">
+<div class="team"><img src="https://media.api-sports.io/football/teams/33.png"><br>Man United</div>
+<div class="time">20:15</div>
+<div class="team"><img src="https://media.api-sports.io/football/teams/39.png"><br>Wolves</div>
+</div>
+<div class="channel">beIN Sports 1</div>
 </div>
 
+<div class="league"><img src="https://media.api-sports.io/football/leagues/140.png"> La Liga</div>
+
+<div class="match">
+<div class="teams">
+<div class="team"><img src="https://media.api-sports.io/football/teams/541.png"><br>Real Madrid</div>
+<div class="time">21:00</div>
+<div class="team"><img src="https://media.api-sports.io/football/teams/529.png"><br>Barcelona</div>
+</div>
+<div class="channel">beIN Sports 3</div>
+</div>
+
+<nav><b>⚽ Matches</b><span>📺 Channels</span><span>🏆 Leagues</span></nav>
 </body>
 </html>
