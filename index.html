@@ -512,3 +512,13 @@ fetch('https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d='+today+'&s=S
 })();
 </script>
 <div style="position:fixed;top:0;left:0;right:0;background:red;color:#fff;text-align:center;font-size:24px;z-index:9999;padding:10px">TEST OMAR 123</div>
+<style>
+#matchMsg{display:none !important}
+.leagueHead{padding-right:72px !important;padding-left:12px !important;font-size:15px !important}
+.leagueHead span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+<script>
+document.querySelectorAll('div').forEach(function(d){
+  if(d.innerText=='TEST OMAR 123') d.remove();
+});
+</script>
