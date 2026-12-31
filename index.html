@@ -741,3 +741,65 @@ add();
 setInterval(add,1000);
 })();
 </script>
+<script>
+(function(){
+var cards=[].slice.call(document.querySelectorAll('[onclick]')).filter(function(c){
+  return /https?:\/\//.test(c.getAttribute('onclick')||'');
+});
+if(!cards.length){ alert('ما لقيتش القنوات'); return; }
+
+var toast=document.createElement('div');
+toast.style.cssText='position:fixed;bottom:20px;left:16px;right:16px;background:#0047c7;color:#fff;text-align:center;padding:14px;border-radius:14px;z-index:9999;font-size:16px';
+document.body.appendChild(toast);
+
+var done=0, ok=0, i=0;
+function test(card){
+  return new Promise(function(resolve){
+    var m=(card.getAttribute('onclick')||'').match(/https?:\/\/[^'") ]+/);
+    if(!m) return resolve(false);
+    var url=m[0], finished=false;
+    var hls=null;
+    function end(v){
+      if(finished)return;
+      finished=true;
+      if(hls){try{hls.destroy();}catch(e){}}
+      resolve(v);
+    }
+    setTimeout(function(){end(false);},8000);
+    if(window.Hls && Hls.isSupported() && url.indexOf('.m3u8')>-1){
+      hls=new Hls({maxBufferLength:1});
+      hls.on(Hls.Events.MANIFEST_PARSED,function(){end(true);});
+      hls.on(Hls.Events.ERROR,function(e,d){if(d.fatal)end(false);});
+      hls.loadSource(url);
+    }else{
+      var v=document.createElement('video');
+      v.muted=true; v.preload='metadata';
+      v.onloadedmetadata=function(){end(true);};
+      v.onerror=function(){end(false);};
+      v.src=url;
+    }
+  });
+}
+function next(){
+  if(i>=cards.length){
+    toast.innerText='✅ سالينا: '+ok+' قناة خدامة من '+cards.length;
+    document.querySelectorAll('*').forEach(function(el){
+      if(el.children.length==0 && /قناة خدامة/.test(el.innerText||''))
+        el.innerText='✅ '+ok+' قناة خدامة';
+    });
+    setTimeout(function(){toast.remove();},6000);
+    return;
+  }
+  var batch=cards.slice(i,i+8); i+=8;
+  Promise.all(batch.map(function(card){
+    return test(card).then(function(good){
+      done++;
+      if(good){ok++; card.style.display='';}
+      else card.style.display='none';
+      toast.innerText='⏳ كنقلب القنوات... '+done+'/'+cards.length+' | خدامة: '+ok;
+    });
+  })).then(next);
+}
+next();
+})();
+</script>
