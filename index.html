@@ -400,3 +400,28 @@ window.closePlayer = function(){
   document.getElementById('bigScreen').style.display = 'none';
 };
 </script>
+<style>
+#bigScreen.rotated{
+  width:100vh !important;
+  height:100vw !important;
+  left:50% !important;
+  top:50% !important;
+  right:auto !important;
+  bottom:auto !important;
+  transform:translate(-50%,-50%) rotate(90deg);
+}
+#rotBtn{
+  display:none;position:fixed;bottom:90px;right:16px;z-index:1002;
+  background:linear-gradient(135deg,#00a2ff,#0047c7);color:#fff;border:0;
+  width:58px;height:58px;border-radius:50%;font-size:26px;
+}
+</style>
+<button id="rotBtn" onclick="document.getElementById('bigScreen').classList.toggle('rotated')">🔄</button>
+<script>
+setInterval(function(){
+  var s=document.getElementById('bigScreen');
+  document.getElementById('rotBtn').style.display =
+    (s && s.style.display=='block') ? 'block' : 'none';
+  if(s && s.style.display!='block') s.classList.remove('rotated');
+},500);
+</script>
