@@ -3,80 +3,118 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>omartv</title>
+<title>OMAR LIVE</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial;background:#000;color:#fff}
 header{background:linear-gradient(135deg,#00b4ff,#0057ff);padding:14px;text-align:center;border-radius:0 0 18px 18px}
 header h1{margin:0;font-size:26px;letter-spacing:2px}
 header p{margin:4px 0 0;font-size:12px;letter-spacing:4px;color:#dff4ff}
-.tabs{display:flex;justify-content:center;gap:8px;margin:14px 10px 8px}
-.tab{background:#222;padding:11px 22px;border-radius:14px;font-size:17px}
-.tab.active{background:linear-gradient(135deg,#00b4ff,#0057ff);font-weight:bold}
-.filters{display:flex;justify-content:center;gap:8px;margin:8px 10px 14px}
-.filter{background:#222;padding:10px 20px;border-radius:14px}
-.filter.active{background:#0090ff;font-weight:bold}
+.tabs,.filters{display:flex;justify-content:center;gap:8px;margin:12px 8px;flex-wrap:wrap}
+.tab,.filter{background:#222;padding:11px 18px;border-radius:14px;cursor:pointer}
+.tab.active,.filter.active{background:linear-gradient(135deg,#00b4ff,#0057ff);font-weight:bold}
 .card{background:#102a47;margin:12px;border-radius:16px;overflow:hidden;border:1px solid #0057ff}
-.league{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid #2b5f94;font-size:17px}
+.league{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid #2b5f94}
 .league img{width:34px;height:34px;border-radius:8px;background:#fff}
 .teams{display:flex;justify-content:space-between;align-items:center;padding:16px 12px;text-align:center}
-.team{width:34%;font-size:16px}
+.team{width:34%}
 .logo{background:#fff;border-radius:20px;padding:10px;margin-bottom:8px}
-.logo img{width:62px;height:62px;object-fit:contain}
-.status{background:linear-gradient(135deg,#00b4ff,#0057ff);padding:11px 28px;border-radius:10px;font-size:18px;font-weight:bold}
-.score{margin-top:9px;font-size:18px;color:#cfeaff}
+.logo img{width:60px;height:60px;object-fit:contain}
+.status{background:linear-gradient(135deg,#00b4ff,#0057ff);padding:11px 24px;border-radius:10px;font-weight:bold}
+.live{background:linear-gradient(135deg,#ff3b30,#b00020)}
+.score{margin-top:9px;color:#cfeaff}
 .footer{display:flex;border-top:1px solid #2b5f94;text-align:center}
-.footer div{flex:1;padding:12px 5px;font-size:15px}
-.footer div:first-child{border-left:1px solid #2b5f94}
+.footer div{flex:1;padding:12px 5px}
+#channels{display:none}
+.cat{margin:16px 12px 4px;color:#00d4ff;font-size:19px;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding:12px}
+.channel{background:#102a47;border:1px solid #0057ff;border-radius:16px;padding:16px 4px;text-align:center;cursor:pointer}
+.channel .icon{font-size:34px}
+.channel b{display:block;margin-top:7px;font-size:14px}
+.channel span{color:#00ff9d;font-size:12px}
 </style>
 </head>
 <body>
 
-<header>
-<h1>OMAR LIVE</h1>
-<p>SPORTS • MOVIES • MORE</p>
-</header>
+<header><h1>OMAR LIVE</h1><p>SPORTS • MOVIES • MORE</p></header>
 
 <div class="tabs">
-<div class="tab active">قائمة المباريات</div>
-<div class="tab">قائمة القنوات</div>
+<div class="tab active" id="tabMatches" onclick="showPage('matches')">قائمة المباريات</div>
+<div class="tab" id="tabChannels" onclick="showPage('channels')">قائمة القنوات</div>
 </div>
 
+<div id="matches">
 <div class="filters">
-<div class="filter">لم تبدأ بعد</div>
-<div class="filter">جارية الآن</div>
-<div class="filter active">انتهت</div>
+<div class="filter" onclick="filterMatches('upcoming',this)">لم تبدأ بعد</div>
+<div class="filter" onclick="filterMatches('live',this)">جارية الآن 🔴</div>
+<div class="filter active" onclick="filterMatches('ended',this)">انتهت</div>
+<div class="filter" onclick="filterMatches('all',this)">الكل</div>
 </div>
 
-<div class="card">
-<div class="league"><span>الدوري الإنجليزي - الجولة 17</span><img src="https://media.api-sports.io/football/leagues/39.png"></div>
+<div class="card" data-status="ended">
+<div class="league"><span>الدوري الإنجليزي</span><img src="https://media.api-sports.io/football/leagues/39.png"></div>
 <div class="teams">
 <div class="team"><div class="logo"><img src="https://media.api-sports.io/football/teams/66.png"></div>أستون فيلا</div>
-<div><div class="status">إنتهت</div><div class="score">0-2</div></div>
+<div><div class="status">إنتهت</div><div class="score">0 - 2</div></div>
 <div class="team"><div class="logo"><img src="https://media.api-sports.io/football/teams/63.png"></div>ليدز يونايتد</div>
 </div>
 <div class="footer"><div>🎙️ أحمد البلوشي</div><div>📺 Omar SPORTS 1</div></div>
 </div>
 
-<div class="card">
-<div class="league"><span>الدوري الإنجليزي - الجولة 17</span><img src="https://media.api-sports.io/football/leagues/39.png"></div>
+<div class="card" data-status="live">
+<div class="league"><span>الدوري الإنجليزي</span><img src="https://media.api-sports.io/football/leagues/39.png"></div>
 <div class="teams">
-<div class="team"><div class="logo"><img src="https://media.api-sports.io/football/teams/47.png"></div>توتنهام</div>
-<div><div class="status">إنتهت</div><div class="score">0-1</div></div>
-<div class="team"><div class="logo"><img src="https://media.api-sports.io/football/teams/35.png"></div>بورنموث</div>
+<div class="team"><div class="logo"><img src="https://media.api-sports.io/football/teams/42.png"></div>أرسنال</div>
+<div><div class="status live">● 78'</div><div class="score">4 - 1</div></div>
+<div class="team"><div class="logo"><img src="https://media.api-sports.io/football/teams/40.png"></div>ليفربول</div>
 </div>
-<div class="footer"><div>🎙️ محمد المبروكي</div><div>📺 Omar SPORTS 1</div></div>
+<div class="footer"><div>🎙️ عصام الشوالي</div><div>📺 Omar SPORTS 2</div></div>
 </div>
 
-<div class="card">
-<div class="league"><span>الدوري الإنجليزي - الجولة 17</span><img src="https://media.api-sports.io/football/leagues/39.png"></div>
+<div class="card" data-status="upcoming">
+<div class="league"><span>الدوري الإسباني</span><img src="https://media.api-sports.io/football/leagues/140.png"></div>
 <div class="teams">
-<div class="team"><div class="logo"><img src="https://media.api-sports.io/football/teams/36.png"></div>فولهام</div>
-<div><div class="status">إنتهت</div><div class="score">4-0</div></div>
-<div class="team"><div class="logo"><img src="https://media.api-sports.io/football/teams/51.png"></div>برايتون</div>
+<div class="team"><div class="logo"><img src="https://media.api-sports.io/football/teams/541.png"></div>ريال مدريد</div>
+<div><div class="status">21:00</div><div class="score">اليوم</div></div>
+<div class="team"><div class="logo"><img src="https://media.api-sports.io/football/teams/529.png"></div>برشلونة</div>
 </div>
-<div class="footer"><div>🎙️ باسم الزير</div><div>📺 Omar SPORTS 2</div></div>
+<div class="footer"><div>🎙️ حفيظ دراجي</div><div>📺 Omar SPORTS 3</div></div>
+</div>
 </div>
 
+<div id="channels">
+<div class="cat">⚽ قنوات رياضية - كونكسيون ضعيفة</div>
+<div class="grid" id="sports"></div>
+<div class="cat">🎬 أفلام ومسلسلات</div>
+<div class="grid" id="movies"></div>
+<div class="cat">🧒 أطفال وأخبار</div>
+<div class="grid" id="others"></div>
+</div>
+
+<script>
+function showPage(x){
+matches.style.display=x=='matches'?'block':'none';
+channels.style.display=x=='channels'?'block':'none';
+tabMatches.className='tab'+(x=='matches'?' active':'');
+tabChannels.className='tab'+(x=='channels'?' active':'');
+}
+function filterMatches(s,btn){
+document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+document.querySelectorAll('.card').forEach(c=>{
+c.style.display=(s=='all'||c.dataset.status==s)?'block':'none';
+});
+}
+function makeChannels(id,names,icon){
+names.forEach(n=>{
+document.getElementById(id).innerHTML+=
+`<div class="channel" onclick="alert('${n} - 240p')"><div class="icon">${icon}</div><b>${n}</b><span>240p • ضعيفة ✓</span></div>`;
+});
+}
+makeChannels('sports',['Omar SPORTS 1','Omar SPORTS 2','Omar SPORTS 3','Omar SPORTS 4','beIN Sports 1','beIN Sports 2','beIN Sports 3','SSC Sports 1','SSC Sports 2','Arryadia','Al Kass 1','Dubai Sports'],'⚽');
+makeChannels('movies',['Omar Movies 1','Omar Movies 2','MBC 2','MBC Action','Rotana Cinema','Zee Aflam'],'🎬');
+makeChannels('others',['Spacetoon','MBC 3','CN Arabic','Al Jazeera','Al Arabiya','2M','Al Aoula','Medi1 TV'],'📺');
+filterMatches('ended',document.querySelectorAll('.filter')[2]);
+</script>
 </body>
 </html>
