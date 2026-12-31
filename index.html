@@ -461,3 +461,53 @@ fetch('https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d='+today+'&s=S
 });
 })();
 </script>
+<style>
+#matchesPage{background:#111;border-radius:20px;padding:8px 0 16px}
+.leagueCard{background:#262626;border:1px solid #3a3a3a;border-radius:18px;margin:12px;overflow:hidden;direction:rtl}
+.leagueHead{background:#2e2e2e;color:#fff;justify-content:center;position:relative;padding:15px;font-size:17px;border-bottom:1px solid #444}
+.leagueHead img{position:absolute;right:8px;top:5px;width:48px;height:48px;border-radius:10px;background:#fff;padding:3px}
+.match{background:transparent;border:0;margin:0;padding:18px 12px 12px}
+.vs{display:flex;justify-content:space-between;align-items:flex-start;text-align:center}
+.vteam{width:30%}
+.vlogo{background:#fff;border-radius:24px;height:104px;display:flex;align-items:center;justify-content:center;padding:10px}
+.vlogo img{max-width:100%;max-height:100%;object-fit:contain}
+.vteam b{display:block;color:#fff;margin-top:10px;font-size:16px;font-weight:normal}
+.vmid{width:40%;padding-top:22px}
+.badge{margin:0 10px;padding:13px 4px;border-radius:10px;color:#fff;font-size:18px;font-weight:bold}
+.badge.done{background:linear-gradient(135deg,#00a2ff,#0047c7)}
+.badge.live{background:#35c759}
+.badge.soon{background:#444}
+.vscore{color:#ddd;font-size:19px;margin-top:10px;direction:ltr}
+.mfoot{display:flex;border-top:1px solid #444;margin-top:14px;color:#eee;font-size:15px}
+.mfoot div{flex:1;text-align:center;padding:13px 4px}
+.mfoot div:first-child{border-left:1px solid #444}
+</style>
+<script>
+(function(){
+var ar={'Chelsea':'تشيلسي','Liverpool':'ليفربول','Arsenal':'أرسنال','Manchester United':'مان يونايتد','Manchester City':'مان سيتي','Newcastle United':'نيوكاسل','Aston Villa':'أستون فيلا','Tottenham Hotspur':'توتنهام','Leeds United':'ليدز يونايتد','Bournemouth':'بورنموث','Brighton':'برايتون','Fulham':'فولهام','Sunderland':'سندرلاند','Everton':'إيفرتون','Real Madrid':'ريال مدريد','Barcelona':'برشلونة','English Premier League':'الدوري الإنجليزي','Spanish La Liga':'الدوري الإسباني','Italian Serie A':'الدوري الإيطالي','German Bundesliga':'الدوري الألماني','French Ligue 1':'الدوري الفرنسي'};
+var nm=function(n){return ar[n]||n;};
+var today=new Date().toISOString().slice(0,10);
+fetch('https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d='+today+'&s=Soccer')
+.then(function(r){return r.json();})
+.then(function(d){
+  var ev=(d.events||[]).slice(0,30);
+  if(!ev.length)return;
+  document.getElementById('matchMsg').innerText='⚽ مباريات اليوم';
+  document.getElementById('matchList').innerHTML=ev.map(function(e,i){
+    var done=e.intHomeScore!=null;
+    var badge=done?'<div class="badge done">إنتهت</div>'
+      :'<div class="badge soon">'+((e.strTime||'VS').slice(0,5))+'</div>';
+    var score=done?e.intAwayScore+'-'+e.intHomeScore:'';
+    return '<div class="leagueCard">'+
+    '<div class="leagueHead">'+(e.strLeagueBadge?'<img src="'+e.strLeagueBadge+'">':'')+'<span>'+nm(e.strLeague)+'</span></div>'+
+    '<div class="match"><div class="vs">'+
+    '<div class="vteam"><div class="vlogo">'+(e.strHomeTeamBadge?'<img src="'+e.strHomeTeamBadge+'">':'⚽')+'</div><b>'+nm(e.strHomeTeam)+'</b></div>'+
+    '<div class="vmid">'+badge+'<div class="vscore">'+score+'</div></div>'+
+    '<div class="vteam"><div class="vlogo">'+(e.strAwayTeamBadge?'<img src="'+e.strAwayTeamBadge+'">':'⚽')+'</div><b>'+nm(e.strAwayTeam)+'</b></div>'+
+    '</div>'+
+    '<div class="mfoot"><div>🎙️ المعلق: غير معروف</div><div>📺 OMAR SPORTS '+(1+i%2)+'</div></div>'+
+    '</div></div>';
+  }).join('');
+});
+})();
+</script>
