@@ -580,3 +580,126 @@ setInterval(function(){
 },1000);
 })();
 </script>
+<script>
+for(var i=1;i<10000;i++){ clearInterval(i); }
+(function(){
+var ar={'Chelsea':'تشيلسي','Liverpool':'ليفربول','Arsenal':'أرسنال','Manchester United':'مان يونايتد','Manchester City':'مان سيتي','Newcastle United':'نيوكاسل','Aston Villa':'أستون فيلا','Tottenham Hotspur':'توتنهام','Leeds United':'ليدز يونايتد','Bournemouth':'بورنموث','Brighton':'برايتون','Fulham':'فولهام','Sunderland':'سندرلاند','Everton':'إيفرتون','Real Madrid':'ريال مدريد','Barcelona':'برشلونة','Atletico Madrid':'أتلتيكو مدريد','English Premier League':'الدوري الإنجليزي','Spanish La Liga':'الدوري الإسباني','Italian Serie A':'الدوري الإيطالي','German Bundesliga':'الدوري الألماني','French Ligue 1':'الدوري الفرنسي'};
+var nm=function(n){return ar[n]||n;};
+var leagues=[4328,4335,4332,4331,4334];
+var myHTML='<div style="color:#fff;text-align:center;padding:30px">⏳ كنحمل المباريات الكبار...</div>';
+Promise.all(leagues.map(function(id){
+  return fetch('https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id='+id)
+  .then(function(r){return r.json();})
+  .then(function(d){return d.events||[];})
+  .catch(function(){return [];});
+})).then(function(all){
+  var ev=[].concat.apply([],all);
+  ev.sort(function(a,b){return (a.dateEvent+a.strTime).localeCompare(b.dateEvent+b.strTime);});
+  ev=ev.slice(0,20);
+  if(!ev.length){ myHTML='<div style="color:#fff;text-align:center;padding:30px">⚠️ ما تحملوش، عاود حل التطبيق</div>'; return; }
+  myHTML=ev.map(function(e,i){
+    var day=e.dateEvent.slice(8,10)+'/'+e.dateEvent.slice(5,7);
+    return '<div class="leagueCard">'+
+    '<div class="leagueHead">'+(e.strLeagueBadge?'<img src="'+e.strLeagueBadge+'">':'')+'<span>'+nm(e.strLeague)+' • '+day+'</span></div>'+
+    '<div class="match"><div class="vs">'+
+    '<div class="vteam"><div class="vlogo">'+(e.strHomeTeamBadge?'<img src="'+e.strHomeTeamBadge+'">':'⚽')+'</div><b>'+nm(e.strHomeTeam)+'</b></div>'+
+    '<div class="vmid"><div class="badge soon">'+((e.strTime||'VS').slice(0,5))+'</div></div>'+
+    '<div class="vteam"><div class="vlogo">'+(e.strAwayTeamBadge?'<img src="'+e.strAwayTeamBadge+'">':'⚽')+'</div><b>'+nm(e.strAwayTeam)+'</b></div>'+
+    '</div>'+
+    '<div class="mfoot"><div>🎙️ المعلق: غير معروف</div><div>📺 OMAR SPORTS '+(1+i%2)+'</div></div>'+
+    '</div></div>';
+  }).join('');
+});
+setInterval(function(){
+  var list=document.getElementById('matchList');
+  if(list && list.innerHTML!=myHTML) list.innerHTML=myHTML;
+  var v=document.getElementById('player');
+  if(v) v.style.setProperty('object-fit','contain','important');
+  var s=document.getElementById('bigScreen');
+  var b=document.getElementById('rotBtn');
+  if(b) b.style.display=(s && s.style.display=='block')?'block':'none';
+},500);
+})();
+</script><style>
+#matchTabs{display:flex;gap:8px;justify-content:center;margin:12px;direction:rtl}
+#matchTabs button{flex:1;background:#2b2b2b;color:#fff;border:0;border-radius:22px;padding:13px 4px;font-size:16px}
+#matchTabs button.on{background:#c97b4a}
+.badge.done{background:#c97b4a !important}
+.badge.live{background:#35c759 !important}
+.badge.soon{background:#444 !important}
+</style>
+<script>
+for(var i=1;i<10000;i++){ clearInterval(i); }
+(function(){
+var ar={'Chelsea':'تشيلسي','Liverpool':'ليفربول','Arsenal':'أرسنال','Manchester United':'مان يونايتد','Manchester City':'مان سيتي','Newcastle United':'نيوكاسل','Aston Villa':'أستون فيلا','Tottenham Hotspur':'توتنهام','Leeds United':'ليدز يونايتد','Bournemouth':'بورنموث','Brighton':'برايتون','Fulham':'فولهام','Sunderland':'سندرلاند','Everton':'إيفرتون','Real Madrid':'ريال مدريد','Barcelona':'برشلونة','Atletico Madrid':'أتلتيكو مدريد','English Premier League':'الدوري الإنجليزي','Spanish La Liga':'الدوري الإسباني','Italian Serie A':'الدوري الإيطالي','German Bundesliga':'الدوري الألماني','French Ligue 1':'الدوري الفرنسي'};
+var nm=function(n){return ar[n]||n;};
+var leagues=[4328,4335,4332,4331,4334];
+var data={done:[],live:[],soon:[]};
+var tab='soon';
+var myHTML='<div style="color:#fff;text-align:center;padding:30px">⏳ كنحمل المباريات...</div>';
+
+var list=document.getElementById('matchList');
+var tabs=document.createElement('div');
+tabs.id='matchTabs';
+tabs.innerHTML='<button data-t="done">انتهت</button><button data-t="live">جارية الآن</button><button data-t="soon" class="on">لم تبدأ بعد</button>';
+list.parentNode.insertBefore(tabs,list);
+tabs.querySelectorAll('button').forEach(function(b){
+  b.onclick=function(){
+    tab=b.dataset.t;
+    tabs.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});
+    b.classList.add('on');
+    render();
+  };
+});
+
+function card(e,i){
+  var done=e.intHomeScore!=null && tab=='done';
+  var badge=done?'<div class="badge done">إنتهت</div>'
+    : tab=='live'?'<div class="badge live">مباشر 🔴</div>'
+    :'<div class="badge soon">'+((e.strTime||'VS').slice(0,5))+'</div>';
+  var score=done?e.intAwayScore+'-'+e.intHomeScore:'';
+  var day=e.dateEvent.slice(8,10)+'/'+e.dateEvent.slice(5,7);
+  return '<div class="leagueCard">'+
+  '<div class="leagueHead">'+(e.strLeagueBadge?'<img src="'+e.strLeagueBadge+'">':'')+'<span>'+nm(e.strLeague)+' • '+day+'</span></div>'+
+  '<div class="match"><div class="vs">'+
+  '<div class="vteam"><div class="vlogo">'+(e.strHomeTeamBadge?'<img src="'+e.strHomeTeamBadge+'">':'⚽')+'</div><b>'+nm(e.strHomeTeam)+'</b></div>'+
+  '<div class="vmid">'+badge+'<div class="vscore">'+score+'</div></div>'+
+  '<div class="vteam"><div class="vlogo">'+(e.strAwayTeamBadge?'<img src="'+e.strAwayTeamBadge+'">':'⚽')+'</div><b>'+nm(e.strAwayTeam)+'</b></div>'+
+  '</div>'+
+  '<div class="mfoot"><div>🎙️ المعلق: غير معروف</div><div>📺 OMAR SPORTS '+(1+i%2)+'</div></div>'+
+  '</div></div>';
+}
+function render(){
+  var ev=data[tab];
+  myHTML=ev.length?ev.map(card).join('')
+    :'<div style="color:#fff;text-align:center;padding:30px">ما كاينة حتى مباراة هنا</div>';
+}
+function load(kind){
+  return Promise.all(leagues.map(function(id){
+    return fetch('https://www.thesportsdb.com/api/v1/json/123/events'+kind+'league.php?id='+id)
+    .then(function(r){return r.json();})
+    .then(function(d){return d.events||[];})
+    .catch(function(){return [];});
+  })).then(function(all){return [].concat.apply([],all);});
+}
+load('next').then(function(ev){
+  ev.sort(function(a,b){return (a.dateEvent+a.strTime).localeCompare(b.dateEvent+b.strTime);});
+  data.soon=ev.slice(0,20);
+  render();
+});
+load('past').then(function(ev){
+  ev.sort(function(a,b){return (b.dateEvent+b.strTime).localeCompare(a.dateEvent+a.strTime);});
+  data.done=ev.slice(0,20);
+  if(tab=='done')render();
+});
+setInterval(function(){
+  var l=document.getElementById('matchList');
+  if(l && l.innerHTML!=myHTML) l.innerHTML=myHTML;
+  var v=document.getElementById('player');
+  if(v) v.style.setProperty('object-fit','contain','important');
+  var s=document.getElementById('bigScreen');
+  var b=document.getElementById('rotBtn');
+  if(b) b.style.display=(s && s.style.display=='block')?'block':'none';
+},500);
+})();
+</script>
