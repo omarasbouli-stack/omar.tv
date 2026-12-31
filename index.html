@@ -196,3 +196,23 @@ function draw2(){
 }
 draw2();
 </script>
+<script>
+document.head.insertAdjacentHTML('beforeend','<style>img[src=""]{display:none}</style>');
+(async()=>{
+ for(let i=0;i<40&&!EV2.length;i++)await new Promise(r=>setTimeout(r,500));
+ const cache={};
+ async function getBadge(id,fallback){
+  if(fallback)return fallback;
+  if(id in cache)return cache[id];
+  try{const j=await (await fetch(`https://www.thesportsdb.com/api/v1/json/123/lookupteam.php?id=${id}`)).json();
+  const t=j.teams?.[0]||{};
+  cache[id]=t.strBadge||t.strTeamBadge||t.strLogo||'';}catch(e){cache[id]='';}
+  return cache[id];
+ }
+ for(const e of EV2){
+  e.hb=await getBadge(e.idHomeTeam,e.strHomeTeamBadge);
+  e.ab=await getBadge(e.idAwayTeam,e.strAwayTeamBadge);
+  draw2();
+ }
+})();
+</script>
