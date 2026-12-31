@@ -373,3 +373,12 @@ window.draw = function(){
 setTimeout(draw, 500);
 setInterval(function(){ if(all.length !== good.length){ all = good; draw(); } }, 3000);
 </script>
+<style>
+#bigScreen{background:#000}
+#player{
+  width:100% !important;
+  height:100% !important;
+  object-fit:contain !important;
+  background:#000;
+}
+</style>
