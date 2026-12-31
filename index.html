@@ -156,3 +156,43 @@ function draw2(){
  draw2();
 })();
 </script>
+<script>
+function watchLive(league){
+ const map={'🇲🇦 البطولة':['Arryadia','الرياضية'],'🇸🇦 الدوري السعودي':['SSC']};
+ const keys=map[league]||['beIN Sports','beIN','بين سبورت'];
+ const tab=[...document.querySelectorAll('div,button,a')].find(e=>e.children.length===0&&e.textContent.trim()==='قائمة القنوات');
+ if(tab)tab.click();
+ setTimeout(()=>{
+  for(const k of keys){
+   const el=[...document.querySelectorAll('div,span,p')].find(e=>e.children.length===0&&e.textContent.toLowerCase().includes(k.toLowerCase()));
+   if(el){let p=el;for(let i=0;i<4&&p;i++){p.click();p=p.parentElement;}return;}
+  }
+  alert('القناة ما تلقاتش، قلب عليها في قائمة القنوات');
+ },1200);
+}
+function draw2(){
+ const now=Date.now();
+ let list=EV2.filter(e=>MODE==='live'?(e.ts<=now&&now<e.ts+72e5):MODE==='done'?e.ts+72e5<=now:e.ts>now)
+ .sort((a,b)=>MODE==='done'?b.ts-a.ts:a.ts-b.ts);
+ let h='',ld='',ll='';
+ for(const e of list){
+  const d=new Date(e.ts);
+  const day=d.toLocaleDateString('ar-MA',{weekday:'long',day:'numeric',month:'long',timeZone:'Africa/Casablanca'});
+  const time=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Casablanca'});
+  if(day!==ld){h+=`<h3 style="color:#4ade80;margin:18px 0 6px">${day}</h3>`;ld=day;ll='';}
+  if(e.ln!==ll){h+=`<div style="color:#aaa;font-weight:bold;margin:12px 0 6px">${e.ln}</div>`;ll=e.ln;}
+  const mid=MODE==='up'?time:`${e.intHomeScore??'-'} - ${e.intAwayScore??'-'}`;
+  h+=`<div style="background:#1c1c1e;border-radius:12px;padding:12px;margin:8px 0;color:#fff">
+  <div style="display:flex;align-items:center;justify-content:space-between">
+  <span style="flex:1;text-align:right">${e.strHomeTeam} <img src="${e.hb||''}" width="34" height="34" style="vertical-align:middle;object-fit:contain"></span>
+  <b style="color:#4ade80;padding:0 10px">${mid}</b>
+  <span style="flex:1;text-align:left"><img src="${e.ab||''}" width="34" height="34" style="vertical-align:middle;object-fit:contain"> ${e.strAwayTeam}</span></div>
+  ${MODE==='live'?`<button onclick="watchLive('${e.ln}')" style="width:100%;margin-top:10px;padding:10px;border:0;border-radius:10px;background:#dc2626;color:#fff;font-weight:bold;font-size:16px">🔴 شاهد البث المباشر</button>`:''}
+  </div>`;
+ }
+ [...document.querySelectorAll('div,p,section')].filter(e=>e.children.length===0&&e.textContent.includes('ما كاين والو'))
+ .forEach(e=>{e.style.background='transparent';e.innerHTML=h||'ما كاين والو هنا دابا';});
+ ['omar-matches','omar2'].forEach(i=>{const x=document.getElementById(i);if(x)x.style.display='none';});
+}
+draw2();
+</script>
