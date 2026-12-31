@@ -275,3 +275,14 @@ lockInput.value='';
 lockInput.addEventListener('keydown',e=>{if(e.key=='Enter')unlock();});
 <</body>
 </html>
+<script>
+window.unlock = function(){
+  var v = document.getElementById('lockInput').value.trim()
+    .replace(/[٠-٩]/g, function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);});
+  if(v === '2026'){
+    document.getElementById('lock').style.display = 'none';
+  }else{
+    document.getElementById('lockMsg').innerText = '❌ كتبتي: ' + v;
+  }
+};
+</script>
