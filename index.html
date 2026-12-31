@@ -119,3 +119,40 @@ document.addEventListener('click',e=>{
  draw2();setInterval(draw2,3000);
 })();
 </script>
+<script>
+async function badge(id){
+ try{const j=await (await fetch(`https://www.thesportsdb.com/api/v1/json/123/lookupteam.php?id=${id}`)).json();
+ return j.teams?.[0]?.strBadge||'';}catch(e){return '';}
+}
+function draw2(){
+ const now=Date.now();
+ let list=EV2.filter(e=>MODE==='live'?(e.ts<=now&&now<e.ts+72e5):MODE==='done'?e.ts+72e5<=now:e.ts>now)
+ .sort((a,b)=>MODE==='done'?b.ts-a.ts:a.ts-b.ts);
+ let h='',ld='',ll='';
+ for(const e of list){
+  const d=new Date(e.ts);
+  const day=d.toLocaleDateString('ar-MA',{weekday:'long',day:'numeric',month:'long',timeZone:'Africa/Casablanca'});
+  const time=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Casablanca'});
+  if(day!==ld){h+=`<h3 style="color:#4ade80;margin:18px 0 6px">${day}</h3>`;ld=day;ll='';}
+  if(e.ln!==ll){h+=`<div style="color:#aaa;font-weight:bold;margin:12px 0 6px">${e.ln}</div>`;ll=e.ln;}
+  const mid=MODE==='up'?time:`${e.intHomeScore??'-'} - ${e.intAwayScore??'-'}`;
+  h+=`<div style="background:#1c1c1e;border-radius:12px;padding:12px;margin:8px 0;display:flex;align-items:center;justify-content:space-between;color:#fff">
+  <span style="flex:1;text-align:right">${e.strHomeTeam} <img src="${e.hb||''}" width="34" height="34" style="vertical-align:middle;object-fit:contain"></span>
+  <b style="color:#4ade80;padding:0 10px">${mid}</b>
+  <span style="flex:1;text-align:left"><img src="${e.ab||''}" width="34" height="34" style="vertical-align:middle;object-fit:contain"> ${e.strAwayTeam}</span></div>`;
+ }
+ [...document.querySelectorAll('div,p,section')].filter(e=>e.children.length===0&&e.textContent.includes('ما كاين والو'))
+ .forEach(e=>{e.style.background='transparent';e.innerHTML=h||'ما كاين والو هنا دابا';});
+ ['omar-matches','omar2'].forEach(i=>{const x=document.getElementById(i);if(x)x.style.display='none';});
+}
+(async()=>{
+ for(let i=0;i<40&&!EV2.length;i++)await new Promise(r=>setTimeout(r,500));
+ const cache={};
+ for(const e of EV2){
+  if(!(e.idHomeTeam in cache))cache[e.idHomeTeam]=await badge(e.idHomeTeam);
+  if(!(e.idAwayTeam in cache))cache[e.idAwayTeam]=await badge(e.idAwayTeam);
+  e.hb=cache[e.idHomeTeam];e.ab=cache[e.idAwayTeam];
+ }
+ draw2();
+})();
+</script>
