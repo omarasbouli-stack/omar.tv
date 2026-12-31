@@ -36,8 +36,8 @@ header p{margin:4px 0 0;font-size:12px;letter-spacing:4px;color:#dff4ff}
 .channel span{color:#00ff9d;font-size:12px}
 #bigScreen{display:none;position:fixed;inset:0;background:#000;z-index:999}
 #bigScreen video{width:100%;height:100%;object-fit:contain}
-#closeBtn{position:absolute;top:14px;right:14px;z-index:1000;background:linear-gradient(135deg,#00b4ff,#0057ff);color:#fff;border:0;padding:12px 18px;border-radius:12px;font-size:17px;font-weight:bold}
-#channelName{position:absolute;top:16px;left:14px;z-index:1000;background:#0009;padding:10px 14px;border-radius:12px;color:#00d4ff;font-weight:bold}
+#closeBtn{position:absolute;top:60px;right:14px;z-index:1000;background:linear-gradient(135deg,#00b4ff,#0057ff);color:#fff;border:0;padding:12px 18px;border-radius:12px;font-size:17px;font-weight:bold}
+#channelName{position:absolute;top:60px;left:14px;z-index:1000;background:#0009;padding:10px 14px;border-radius:12px;color:#00d4ff;font-weight:bold}
 </style>
 </head>
 <body>
@@ -97,23 +97,22 @@ header p{margin:4px 0 0;font-size:12px;letter-spacing:4px;color:#dff4ff}
 
 <script>
 const groups=[
+['🧪 جرب هادي الأولى',[
+['TEST','TEST VIDEO','#00c853,#00695c',['https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8']]
+]],
 ['🇲🇦 قنوات المغرب',[
 ['الرياضية','ARRYADIA','#00c853,#00695c',['https://streaming.snrtlive.ma/live/slaarryadia/slaarryadia.m3u8','https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/arriadia/hls_snrt/index.m3u8']],
 ['الأولى','AL AOULA','#00b4ff,#0033aa',['https://streaming.snrtlive.ma/live/slaalaoula/slaalaoula.m3u8','https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/al_aoula_inter/hls_snrt/index.m3u8']],
 ['2M','MAROC','#aa00ff,#4a148c',['https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/2m/2m.m3u8']],
-['المغربية','AL MAGHRIBIA','#d50000,#006400',['https://streaming.snrtlive.ma/live/slamaghribia/slamaghribia.m3u8','https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/al_maghribia_snrt/hls_snrt/index.m3u8']],
-['تمازيغت','TAMAZIGHT','#ff9100,#bf360c',['https://streaming.snrtlive.ma/live/slataamazight/slataamazight.m3u8']],
-['السادسة','ASSADISSA','#304ffe,#1a237e',['https://streaming.snrtlive.ma/live/slaassadissa/slaassadissa.m3u8']],
+['المغربية','AL MAGHRIBIA','#d50000,#006400',['https://streaming.snrtlive.ma/live/slamaghribia/slamaghribia.m3u8']],
 ['Medi1 TV','MEDI1','#0091ea,#01579b',['https://streaming.medi1tv.com/live/smil:medi1tv.smil/playlist.m3u8']]
 ]],
 ['🏆 الكأس والجزيرة',[
 ['الكأس 1','ALKASS ONE','#8e24aa,#311b92',['https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass1mhu/master.m3u8']],
-['الكأس 4','ALKASS 4','#8e24aa,#311b92',['https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass4cn/master.m3u8']],
 ['الجزيرة','ALJAZEERA','#ffb300,#8d6e00',['https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8']]
 ]],
 ['🇩🇿 الجزائر',[
-['الفجر','EL FADJR','#00c853,#d50000',['https://stream.wsla.top/play/1.m3u8']],
-['AL24 News','AL24','#00b4ff,#0033aa',['https://cdn.live.easybroadcast.io/abr_corp/66_al24_u4yga6h/playlist.m3u8']]
+['الفجر','EL FADJR','#00c853,#d50000',['https://stream.wsla.top/play/1.m3u8']]
 ]]
 ];
 
@@ -123,31 +122,36 @@ g[1].map((c,ci)=>`<div class="channel" onclick="play(${gi},${ci})"><div class="l
 `</div>`;
 });
 
-let hls;
+let hls,timer;
 function play(gi,ci){
 const c=groups[gi][1][ci];
 bigScreen.style.display='block';
 trySource(c,0);
 }
 function trySource(c,i){
-channelName.innerText='⏳ '+c[0]+' ... كنقلب على رابط خدام '+(i+1);
-if(hls)hls.destroy();
-if(!Hls.isSupported()){player.src=c[3][i];player.play();return;}
-hls=new Hls({startLevel:0,maxBufferLength:8});
-hls.loadSource(c[3][i]);hls.attachMedia(player);
-hls.on(Hls.Events.MANIFEST_PARSED,function(){
-hls.currentLevel=0;
-channelName.innerText='🔴 '+c[0];
-player.play();
-});
-hls.on(Hls.Events.ERROR,function(e,d){
-if(d.fatal){
+channelName.innerText='⏳ '+c[0]+' ...';
+if(hls){hls.destroy();hls=null;}
+clearTimeout(timer);
+player.removeAttribute('src');player.load();
+player.src=c[3][i];
+player.play().catch(()=>{});
+timer=setTimeout(()=>{
+if(player.readyState<3){
 if(i+1<c[3].length)trySource(c,i+1);
-else channelName.innerText='⚠️ '+c[0]+' ما خدماتش: '+d.details;
+else tryHls(c);
 }
-});
+},7000);
+player.onplaying=function(){clearTimeout(timer);channelName.innerText='🔴 '+c[0];};
 }
-function closePlayer(){player.pause();bigScreen.style.display='none';}
+function tryHls(c){
+channelName.innerText='⏳ '+c[0]+' ... طريقة 2';
+if(!Hls.isSupported()){channelName.innerText='⚠️ '+c[0]+' ما خدماتش';return;}
+hls=new Hls({startLevel:0,maxBufferLength:8});
+hls.loadSource(c[3][0]);hls.attachMedia(player);
+hls.on(Hls.Events.MANIFEST_PARSED,function(){hls.currentLevel=0;player.play();channelName.innerText='🔴 '+c[0];});
+hls.on(Hls.Events.ERROR,function(e,d){if(d.fatal)channelName.innerText='⚠️ '+c[0]+' ما خدماتش: '+d.details;});
+}
+function closePlayer(){player.pause();clearTimeout(timer);bigScreen.style.display='none';}
 function showPage(x){
 matches.style.display=x=='matches'?'block':'none';
 channels.style.display=x=='channels'?'block':'none';
