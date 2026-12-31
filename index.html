@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OMAR LIVE</title>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial;background:#000;color:#fff}
@@ -26,12 +27,16 @@ header p{margin:4px 0 0;font-size:12px;letter-spacing:4px;color:#dff4ff}
 .footer{display:flex;border-top:1px solid #2b5f94;text-align:center}
 .footer div{flex:1;padding:12px 5px}
 #channels{display:none}
-.cat{margin:16px 12px 4px;color:#00d4ff;font-size:19px;font-weight:bold}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding:12px}
-.channel{background:#102a47;border:1px solid #0057ff;border-radius:16px;padding:16px 4px;text-align:center;cursor:pointer}
-.channel .icon{font-size:34px}
-.channel b{display:block;margin-top:7px;font-size:14px}
+.channel{background:#102a47;border:1px solid #0057ff;border-radius:16px;padding:12px 6px;text-align:center;cursor:pointer}
+.logoBox{background:#fff;border-radius:14px;height:74px;display:flex;align-items:center;justify-content:center;padding:8px}
+.logoBox img{max-width:100%;max-height:100%;object-fit:contain}
+.channel b{display:block;margin-top:8px}
 .channel span{color:#00ff9d;font-size:12px}
+#bigScreen{display:none;position:fixed;inset:0;background:#000;z-index:999}
+#bigScreen video{width:100%;height:100%;object-fit:contain;background:#000}
+#closeBtn{position:absolute;top:14px;right:14px;z-index:1000;background:linear-gradient(135deg,#00b4ff,#0057ff);color:#fff;border:0;padding:12px 18px;border-radius:12px;font-size:17px;font-weight:bold}
+#channelName{position:absolute;top:16px;left:14px;z-index:1000;background:#0009;padding:10px 14px;border-radius:12px;color:#00d4ff;font-weight:bold}
 </style>
 </head>
 <body>
@@ -58,7 +63,7 @@ header p{margin:4px 0 0;font-size:12px;letter-spacing:4px;color:#dff4ff}
 <div><div class="status">إنتهت</div><div class="score">0 - 2</div></div>
 <div class="team"><div class="logo"><img src="https://media.api-sports.io/football/teams/63.png"></div>ليدز يونايتد</div>
 </div>
-<div class="footer"><div>🎙️ أحمد البلوشي</div><div>📺 Omar SPORTS 1</div></div>
+<div class="footer"><div>🎙️ أحمد البلوشي</div><div>📺 الرياضية</div></div>
 </div>
 
 <div class="card" data-status="live">
@@ -68,7 +73,7 @@ header p{margin:4px 0 0;font-size:12px;letter-spacing:4px;color:#dff4ff}
 <div><div class="status live">● 78'</div><div class="score">4 - 1</div></div>
 <div class="team"><div class="logo"><img src="https://media.api-sports.io/football/teams/40.png"></div>ليفربول</div>
 </div>
-<div class="footer"><div>🎙️ عصام الشوالي</div><div>📺 Omar SPORTS 2</div></div>
+<div class="footer"><div>🎙️ عصام الشوالي</div><div>📺 الرياضية</div></div>
 </div>
 
 <div class="card" data-status="upcoming">
@@ -78,20 +83,44 @@ header p{margin:4px 0 0;font-size:12px;letter-spacing:4px;color:#dff4ff}
 <div><div class="status">21:00</div><div class="score">اليوم</div></div>
 <div class="team"><div class="logo"><img src="https://media.api-sports.io/football/teams/529.png"></div>برشلونة</div>
 </div>
-<div class="footer"><div>🎙️ حفيظ دراجي</div><div>📺 Omar SPORTS 3</div></div>
+<div class="footer"><div>🎙️ حفيظ دراجي</div><div>📺 الرياضية</div></div>
 </div>
 </div>
 
-<div id="channels">
-<div class="cat">⚽ قنوات رياضية - كونكسيون ضعيفة</div>
-<div class="grid" id="sports"></div>
-<div class="cat">🎬 أفلام ومسلسلات</div>
-<div class="grid" id="movies"></div>
-<div class="cat">🧒 أطفال وأخبار</div>
-<div class="grid" id="others"></div>
+<div id="channels"><div class="grid" id="grid"></div></div>
+
+<div id="bigScreen">
+<button id="closeBtn" onclick="closePlayer()">✕ رجوع</button>
+<div id="channelName"></div>
+<video id="player" controls autoplay playsinline></video>
 </div>
 
 <script>
+const list=[
+['الرياضية','https://raw.githubusercontent.com/3nakib/IPTV/master/icons/Arryadia.ma.png','https://streaming.snrtlive.ma/live/slaarryadia/slaarryadia.m3u8'],
+['الأولى','https://raw.githubusercontent.com/3nakib/IPTV/master/icons/AlAoula.ma.png','https://streaming.snrtlive.ma/live/slaalaoula/slaalaoula.m3u8'],
+['2M','https://m.2m.ma/static/images/2m-logo-thumbnail.png','https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/2m/2m.m3u8'],
+['المغربية','https://raw.githubusercontent.com/3nakib/IPTV/master/icons/AlMaghribia.ma.png','https://streaming.snrtlive.ma/live/slamaghribia/slamaghribia.m3u8'],
+['الجزيرة','https://thumb.wikimedia.org/wikipedia/en/thumb/7/71/Aljazeera.svg/250px-Aljazeera.svg.png','https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8']
+];
+list.forEach(c=>{
+grid.innerHTML+=`<div class="channel" onclick="play('${c[0]}','${c[2]}')"><div class="logoBox"><img src="${c[1]}"></div><b>${c[0]}</b><span>خدامة ✓</span></div>`;
+});
+let hls;
+function play(name,url){
+channelName.innerText='🔴 '+name;
+bigScreen.style.display='block';
+if(hls)hls.destroy();
+if(Hls.isSupported()){hls=new Hls();hls.loadSource(url);hls.attachMedia(player);}
+else{player.src=url;}
+player.play();
+if(bigScreen.requestFullscreen)bigScreen.requestFullscreen().catch(()=>{});
+}
+function closePlayer(){
+player.pause();
+bigScreen.style.display='none';
+if(document.fullscreenElement)document.exitFullscreen();
+}
 function showPage(x){
 matches.style.display=x=='matches'?'block':'none';
 channels.style.display=x=='channels'?'block':'none';
@@ -101,19 +130,8 @@ tabChannels.className='tab'+(x=='channels'?' active':'');
 function filterMatches(s,btn){
 document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
 btn.classList.add('active');
-document.querySelectorAll('.card').forEach(c=>{
-c.style.display=(s=='all'||c.dataset.status==s)?'block':'none';
-});
+document.querySelectorAll('.card').forEach(c=>c.style.display=(s=='all'||c.dataset.status==s)?'block':'none');
 }
-function makeChannels(id,names,icon){
-names.forEach(n=>{
-document.getElementById(id).innerHTML+=
-`<div class="channel" onclick="alert('${n} - 240p')"><div class="icon">${icon}</div><b>${n}</b><span>240p • ضعيفة ✓</span></div>`;
-});
-}
-makeChannels('sports',['Omar SPORTS 1','Omar SPORTS 2','Omar SPORTS 3','Omar SPORTS 4','beIN Sports 1','beIN Sports 2','beIN Sports 3','SSC Sports 1','SSC Sports 2','Arryadia','Al Kass 1','Dubai Sports'],'⚽');
-makeChannels('movies',['Omar Movies 1','Omar Movies 2','MBC 2','MBC Action','Rotana Cinema','Zee Aflam'],'🎬');
-makeChannels('others',['Spacetoon','MBC 3','CN Arabic','Al Jazeera','Al Arabiya','2M','Al Aoula','Medi1 TV'],'📺');
 filterMatches('ended',document.querySelectorAll('.filter')[2]);
 </script>
 </body>
