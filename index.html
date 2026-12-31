@@ -286,3 +286,14 @@ window.unlock = function(){
   }
 };
 </script>
+<script>
+window.unlock = function(){
+  var v = document.getElementById('lockInput').value.trim()
+    .replace(/[٠-٩]/g, function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);});
+  if(v === '2026'){
+    document.querySelectorAll('#lock').forEach(function(el){el.style.display='none';});
+  }else{
+    document.querySelectorAll('#lockMsg').forEach(function(el){el.innerText='❌ كتبتي: '+v;});
+  }
+};
+</script>
