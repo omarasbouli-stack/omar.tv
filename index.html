@@ -42,3 +42,44 @@ const leagues=[[4686,'🇲🇦 البطولة'],[4328,'🏴󠁧󠁢󠁥󠁮󠁧�
  }).join(''):'تعذر تحميل المباريات';
 })();
 </script>
+<script>
+['omar-matches','omar2'].forEach(i=>{const e=document.getElementById(i);if(e)e.style.display='none';});
+const box=[...document.querySelectorAll('div')].find(e=>e.children.length===0&&e.textContent.trim()==='ما كاين والو هنا دابا');
+const L3=[[4686,'🇲🇦 البطولة'],[4328,'Premier League'],[4335,'La Liga'],[4332,'Serie A'],[4334,'Ligue 1'],[4668,'🇸🇦 الدوري السعودي'],[4480,'🏆 دوري الأبطال']];
+let EV=[];
+function render3(type){
+ const now=Date.now();
+ let list=EV.filter(e=>{const t=e.ts;
+  if(type==='live')return t<=now&&now<t+2*3600e3;
+  if(type==='done')return t+2*3600e3<=now;
+  return t>now;}).sort((a,b)=>type==='done'?b.ts-a.ts:a.ts-b.ts);
+ let html='',ld='',ll='';
+ for(const e of list){
+  const d=new Date(e.ts);
+  const day=d.toLocaleDateString('ar-MA',{weekday:'long',day:'numeric',month:'long',timeZone:'Africa/Casablanca'});
+  const time=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Casablanca'});
+  if(day!==ld){html+=`<h3 style="color:#4ade80;margin:18px 0 6px">${day}</h3>`;ld=day;ll='';}
+  if(e.ln!==ll){html+=`<div style="color:#aaa;font-weight:bold;margin:12px 0 6px">${e.ln}</div>`;ll=e.ln;}
+  const mid=(type==='up')?time:`${e.intHomeScore??'-'} - ${e.intAwayScore??'-'}`;
+  html+=`<div style="background:#1c1c1e;border-radius:12px;padding:12px;margin:8px 0;display:flex;align-items:center;justify-content:space-between;color:#fff">
+  <span style="flex:1;text-align:right">${e.strHomeTeam} <img src="${e.strHomeTeamBadge||''}" width="26" style="vertical-align:middle"></span>
+  <b style="color:#4ade80;padding:0 10px">${mid}</b>
+  <span style="flex:1;text-align:left"><img src="${e.strAwayTeamBadge||''}" width="26" style="vertical-align:middle"> ${e.strAwayTeam}</span></div>`;
+ }
+ if(box){box.style.background='transparent';box.innerHTML=html||'ما كاين والو هنا دابا';}
+}
+(async()=>{
+ for(const [id,name] of L3){
+  for(const ep of ['eventsnextleague','eventspastleague']){
+   try{const j=await (await fetch(`https://www.thesportsdb.com/api/v1/json/123/${ep}.php?id=${id}`)).json();
+   (j.events||[]).forEach(e=>EV.push({...e,ln:name,ts:new Date(e.strTimestamp+'Z').getTime()}));}catch(e){}
+  }
+ }
+ EV=[...new Map(EV.map(e=>[e.idEvent,e])).values()];
+ render3('up');
+ const btns=[...document.querySelectorAll('button,div')];
+ const hook=(txt,type)=>{const b=btns.find(e=>e.children.length===0&&e.textContent.trim()===txt);
+  if(b)b.addEventListener('click',()=>setTimeout(()=>render3(type),50));};
+ hook('لم تبدأ بعد','up');hook('جارية الآن','live');hook('انتهت','done');
+})();
+</script>
