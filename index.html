@@ -172,3 +172,213 @@ function closePlayer(){player.pause();if(hls)hls.destroy();bigScreen.style.displ
 </script>
 </body>
 </html>
+<script>
+let oldPlay = play;
+play = function(i){
+  oldPlay(i);
+  player.style.objectFit = 'cover';
+  if(bigScreen.requestFullscreen){
+    bigScreen.requestFullscreen().then(()=>{
+      if(screen.orientation && screen.orientation.lock)
+        screen.orientation.lock('landscape').catch(()=>{});
+    }).catch(()=>{});
+  }
+};
+let oldClose = closePlayer;
+closePlayer = function(){
+  if(screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
+  if(document.fullscreenElement) document.exitFullscreen();
+  oldClose();
+};
+</script><style>
+#channelsPage{background:#1a1a1a;margin:0 -0px;padding-bottom:20px;border-radius:20px}
+.grid{gap:12px;padding:14px}
+.channel{background:#2e2e2e;border:0;border-radius:18px;padding:0;overflow:hidden;box-shadow:0 3px 10px #0008}
+.logoBox{background:#000;height:125px;border-radius:18px 18px 0 0;padding:14px;color:#fff;font-size:16px}
+.logoBox img{max-width:100%;max-height:100%;object-fit:contain}
+.channel b{color:#fff;font-size:14px;padding:12px 4px;margin:0;font-weight:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#msg{color:#00d4ff}
+</style><style>
+#matchesPage{background:#141414;border-radius:20px;padding:10px 0 16px}
+.leagueCard{background:transparent;border:0;box-shadow:none;margin:10px 12px;direction:rtl}
+.leagueHead{background:#2b2b2b;color:#fff;border-radius:14px;justify-content:center;position:relative;padding:14px;font-size:18px}
+.leagueHead img{position:absolute;right:8px;top:6px;width:46px;height:46px;border-radius:10px}
+.leagueHead .date{display:none}
+.match{background:#242424;border:0;border-radius:20px;margin-top:12px;padding:16px 12px}
+.vs{display:flex;justify-content:space-between;align-items:flex-start;text-align:center}
+.vteam{width:30%}
+.vlogo{background:#fff;border-radius:24px;height:104px;display:flex;align-items:center;justify-content:center;padding:10px}
+.vlogo img{max-width:100%;max-height:100%;object-fit:contain}
+.vteam b{display:block;color:#fff;margin-top:10px;font-size:16px;font-weight:normal}
+.vmid{width:40%;padding-top:18px}
+.vscore{display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:24px;padding:0 2px}
+.badge{flex:1;margin:0 8px;padding:12px 4px;border-radius:10px;color:#fff;font-size:17px;font-weight:bold}
+.badge.live{background:#35c759}
+.badge.done{background:#ff1a1a}
+.badge.soon{background:linear-gradient(135deg,#00a2ff,#0047c7)}
+.vtime{color:#ccc;margin-top:10px;font-size:16px}
+.foot{display:none}
+</style>
+<script>
+(function(){
+const ar={'Chelsea':'تشيلسي','Liverpool':'ليفربول','Arsenal':'أرسنال','Manchester United':'مان يونايتد','Manchester City':'مان سيتي','Newcastle United':'نيوكاسل','Aston Villa':'أستون فيلا','Tottenham Hotspur':'توتنهام','Real Madrid':'ريال مدريد','Barcelona':'برشلونة','Atletico Madrid':'أتلتيكو مدريد','Ipswich Town':'إبسويتش تاون','Nottingham Forest':'نوتنغهام فورست','Sunderland':'سندرلاند','Fulham':'فولهام','Everton':'إيفرتون','West Ham United':'وست هام','Brighton':'برايتون','Leeds United':'ليدز يونايتد','Wolverhampton Wanderers':'ولفرهامبتون','Crystal Palace':'كريستال بالاس','Brentford':'برينتفورد','Bournemouth':'بورنموث','Sevilla':'إشبيلية','Valencia':'فالنسيا','Villarreal':'فياريال','Real Betis':'ريال بيتيس','Athletic Bilbao':'أتلتيك بيلباو','Real Sociedad':'ريال سوسيداد'};
+const nm=n=>ar[n]||n;
+let today=new Date().toISOString().<style>
+.match{cursor:pointer}
+#pick{display:none;position:fixed;inset:0;background:#000e;z-index:998;padding:70px 16px;overflow:auto}
+#pick h2{color:#fff;text-align:center}
+.pickBtn{display:block;width:100%;background:linear-gradient(135deg,#00a2ff,#0047c7);color:#fff;border:0;padding:16px;margin:10px 0;border-radius:14px;font-size:17px;font-weight:bold}
+#pickClose{background:#ff1a1a}
+</style>
+<div id="pick">
+<h2>📺 اختار قناة البث المباشر</h2>
+<div id="pickList"></div>
+<button class="pickBtn" id="pickClose" onclick="pick.style.display='none'">✕ إلغاء</button>
+</div>
+<script>
+document.addEventListener('click',function(e){
+let m=e.target.closest('.match');
+if(!m)return;
+let list=all.filter(c=>c.cat=='رياضة ⚽'||c.cat=='الكأس 🏆'||c.cat=='مغربية 🇲🇦').slice(0,25);
+pickList.innerHTML=list.map(c=>{
+let i=all.indexOf(c);
+return `<button class="pickBtn" onclick="pick.style.display='none';play(${i})">🔴 ${c.name}</button>`;
+}).join('')||'<p style="color:#fff;text-align:center">تسنى القنوات يتحملو</p>';
+pick.style.display='block';
+});
+</script><style>
+#lock{position:fixed;inset:0;background:linear-gradient(135deg,#00a2ff,#0047c7);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px}
+#lock h1{letter-spacing:3px;margin:0}
+#lock input{width:220px;padding:16px;border:0;border-radius:14px;font-size:24px;text-align:center;margin:20px 0;letter-spacing:6px}
+#lock button{background:#fff;color:#0057ff;border:0;padding:15px 50px;border-radius:14px;font-size:18px;font-weight:bold}
+#lockMsg{height:24px;color:#ffe1e1;font-weight:bold}
+</style>
+<div id="lock">
+<h1>OMAR LIVE</h1>
+<p>دخل كود الدخول 🔐</p>
+<input id="lockInput" type="password" inputmode="numeric" placeholder="••••">
+<div id="lockMsg"></div>
+<button onclick="unlock()">دخول</button>
+</div>
+<script>
+const APP_CODE='2026';
+if(localStorage.getItem('omarUnlock')==APP_CODE)lock.style.display='none';
+function unlock(){
+if(lockInput.value==APP_CODE){
+localStorage.setItem('omarUnlock',APP_CODE);
+lock.style.display='none';
+}else{
+lockMsg.innerText='❌ الكود غلاط، عاود جرب';
+lockInput.value='';
+}
+}
+lockInput.addEventListener('keydown',e=>{if(e.key=='Enter')unlock();});
+</script><style>
+#lock{position:fixed;inset:0;background:linear-gradient(135deg,#00a2ff,#0047c7);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px}
+#lock h1{letter-spacing:3px;margin:0}
+#lock input{width:220px;padding:16px;border:0;border-radius:14px;font-size:24px;text-align:center;margin:20px 0;letter-spacing:6px}
+#lock button{background:#fff;color:#0057ff;border:0;padding:15px 50px;border-radius:14px;font-size:18px;font-weight:bold}
+#lockMsg{height:24px;color:#ffe1e1;font-weight:bold}
+</style>
+<div id="lock">
+<h1>OMAR LIVE</h1>
+<p>دخل كود الدخول 🔐</p>
+<input id="lockInput" type="password" inputmode="numeric" placeholder="••••">
+<div id="lockMsg"></div>
+<button onclick="unlock()">دخول</button>
+</div>
+<script>
+const APP_CODE='2026';
+if(localStorage.getItem('omarUnlock')==APP_CODE)lock.style.display='none';
+function unlock(){
+if(lockInput.value==APP_CODE){
+localStorage.setItem('omarUnlock',APP_CODE);
+lock.style.display='none';
+}else{
+lockMsg.innerText='❌ الكود غلاط، عاود جرب';
+lockInput.value='';
+}
+}
+lockInput.addEventListener('keydown',e=>{if(e.key=='Enter')unlock();});
+</script><style>
+#lock{position:fixed;inset:0;background:linear-gradient(135deg,#00a2ff,#0047c7);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px}
+#lock h1{letter-spacing:3px;margin:0}
+#lock input{width:220px;padding:16px;border:0;border-radius:14px;font-size:24px;text-align:center;margin:20px 0;letter-spacing:6px}
+#lock button{background:#fff;color:#0057ff;border:0;padding:15px 50px;border-radius:14px;font-size:18px;font-weight:bold}
+#lockMsg{height:24px;color:#ffe1e1;font-weight:bold}
+</style>
+<div id="lock">
+<h1>OMAR LIVE</h1>
+<p>دخل كود الدخول 🔐</p>
+<input id="lockInput" type="password" inputmode="numeric" placeholder="••••">
+<div id="lockMsg"></div>
+<button onclick="unlock()">دخول</button>
+</div>
+<script>
+const APP_CODE='2026';
+if(localStorage.getItem('omarUnlock')==APP_CODE)lock.style.display='none';
+function unlock(){
+if(lockInput.value==APP_CODE){
+localStorage.setItem('omarUnlock',APP_CODE);
+lock.style.display='none';
+}else{
+lockMsg.innerText='❌ الكود غلاط، عاود جرب';
+lockInput.value='';
+}
+}
+lockInput.addEventListener('keydown',e=>{if(e.key=='Enter')unlock();});
+</script><style>
+#lock{position:fixed;inset:0;background:linear-gradient(135deg,#00a2ff,#0047c7);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px}
+#lock h1{letter-spacing:3px;margin:0}
+#lock input{width:220px;padding:16px;border:0;border-radius:14px;font-size:24px;text-align:center;margin:20px 0;letter-spacing:6px}
+#lock button{background:#fff;color:#0057ff;border:0;padding:15px 50px;border-radius:14px;font-size:18px;font-weight:bold}
+#lockMsg{height:24px;color:#ffe1e1;font-weight:bold}
+</style>
+<div id="lock">
+<h1>OMAR LIVE</h1>
+<p>دخل كود الدخول 🔐</p>
+<input id="lockInput" type="password" inputmode="numeric" placeholder="••••">
+<div id="lockMsg"></div>
+<button onclick="unlock()">دخول</button>
+</div>
+<script>
+const APP_CODE='2026';
+if(localStorage.getItem('omarUnlock')==APP_CODE)lock.style.display='none';
+function unlock(){
+if(lockInput.value==APP_CODE){
+localStorage.setItem('omarUnlock',APP_CODE);
+lock.style.display='none';
+}else{
+lockMsg.innerText='❌ الكود غلاط، عاود جرب';
+lockInput.value='';
+}
+}
+lockInput.addEventListener('keydown',e=>{if(e.key=='Enter')unlock();});
+</script><style>
+#lock{position:fixed;inset:0;background:linear-gradient(135deg,#00a2ff,#0047c7);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px}
+#lock h1{letter-spacing:3px;margin:0}
+#lock input{width:220px;padding:16px;border:0;border-radius:14px;font-size:24px;text-align:center;margin:20px 0;letter-spacing:6px}
+#lock button{background:#fff;color:#0057ff;border:0;padding:15px 50px;border-radius:14px;font-size:18px;font-weight:bold}
+#lockMsg{height:24px;color:#ffe1e1;font-weight:bold}
+</style>
+<div id="lock">
+<h1>OMAR LIVE</h1>
+<p>دخل كود الدخول 🔐</p>
+<input id="lockInput" type="password" inputmode="numeric" placeholder="••••">
+<div id="lockMsg"></div>
+<button onclick="unlock()">دخول</button>
+</div>
+<script>
+const APP_CODE='2026';
+if(localStorage.getItem('omarUnlock')==APP_CODE)lock.style.display='none';
+function unlock(){
+if(lockInput.value==APP_CODE){
+localStorage.setItem('omarUnlock',APP_CODE);
+lock.style.display='none';
+}else{
+lockMsg.innerText='❌ الكود غلاط، عاود جرب';
+lockInput.value='';
+}
+}
+lockInput.addEventListener('keydown',e=>{if(e.key=='Enter')unlock();});
+</script>
