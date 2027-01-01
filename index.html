@@ -18,17 +18,17 @@ header .logo span{color:#00d9b5}
 .team{font-weight:bold;margin-top:8px}
 .time{font-weight:bold;line-height:1.9}
 .foot{background:#3fe0c5;color:#111;display:flex;justify-content:space-between;padding:12px 16px;font-weight:bold}
-#grid{display:none;grid-template-columns:repeat(3,1fr);gap:12px;padding:12px}
-.card{background:#1c2033;border-radius:14px;padding:14px 6px;text-align:center;position:relative;cursor:pointer}
-.clogo{height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:20px;font-weight:bold;padding:6px;line-height:1.5}
-.on{position:absolute;top:8px;left:10px;color:#00e676;font-size:12px;font-weight:bold}
-.off{position:absolute;top:8px;left:10px;color:#ff5252;font-size:12px;font-weight:bold}
+#grid{display:none;grid-template-columns:repeat(3,1fr);gap:10px;padding:10px}
+.card{background:#fff;color:#111;border-radius:8px;padding:8px 4px;text-align:center;position:relative;cursor:pointer;min-height:125px}
+.clogo{height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px;font-weight:bold;padding:4px;line-height:1.4;overflow:hidden}
+.card b{font-size:13px}
+.on{position:absolute;top:6px;left:7px;background:#00c853;color:#fff;font-size:10px;font-weight:bold;padding:2px 6px;border-radius:10px}
+.off{position:absolute;top:6px;left:7px;background:#ff5252;color:#fff;font-size:10px;font-weight:bold;padding:2px 6px;border-radius:10px}
 #player{display:none;position:fixed;inset:0;background:#000;z-index:9}
 #player video,#player iframe{width:100%;height:100%;border:0}
-#close{position:absolute;top:14px;right:14px;z-index:10;background:#e91e63;color:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:20px}
-#full{position:absolute;bottom:22px;left:18px;z-index:10;background:#3fe0c5;border:0;border-radius:50%;width:52px;height:52px;font-size:26px}
+#close{position:fixed;top:75px;right:14px;z-index:99;background:#e91e63;color:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:20px}
+#full{position:fixed;top:75px;left:14px;z-index:99;background:#3fe0c5;color:#111;border:0;border-radius:50%;width:52px;height:52px;font-size:26px}
 #player.fakeFull video,#player.fakeFull iframe{position:fixed;top:50%;left:50%;width:100vh;height:100vw;transform:translate(-50%,-50%) rotate(90deg);background:#000}
-#player.fakeFull #full{bottom:auto;top:18px;left:18px}
 nav{position:fixed;bottom:0;left:0;right:0;background:#101322;display:flex;justify-content:space-around;padding:12px;font-weight:bold;text-align:center}
 nav div{cursor:pointer}
 nav .active{color:#00d9b5}
@@ -121,27 +121,19 @@ nav .active{color:#00d9b5}
 
 <script>
 var ACCESS_CODE='2222';
-function bein(n){return '<div><span style="background:#fff;color:#5e2590;padding:3px 9px">beIN</span><span style="background:#5e2590;color:#fff;padding:3px 9px">'+n+'</span></div><div><span style="background:#5e2590;color:#fff;padding:3px 9px">SPORTS</span></div>';}
+function bein(n){return '<div><span style="background:#5e2590;color:#fff;padding:3px 9px">beIN</span><span style="background:#eee;color:#5e2590;padding:3px 9px">'+n+'</span></div><div><span style="background:#5e2590;color:#fff;padding:3px 9px">SPORTS</span></div>';}
+function mbc(n){return '<div style="font-size:34px">mbc<span style="color:#ff9800">'+n+'</span></div>';}
 var matches=[
 {league:'الدوري الإنجليزي - الجولة 19',home:'ليدز يونايتد',away:'إيفرتون',h:'LU',a:'EV',hc:'#f7d117',ac:'#003399',status:'لم تبدأ بعد',time:'20:00',channel:'beIN SPORTS 1',commentator:'علي محمد علي'}
 ];
 var channels=[
-{name:'الأولى',logo:'الأولى',color:'#00e676',link:'https://snrtlive.ma'},
-{name:'الرياضية',logo:'الرياضية',color:'#00b0ff',link:'https://snrtlive.ma'},
-{name:'2M Maroc',logo:'2M',color:'#ffffff',url:'https://cdn-globecast.akamaized.net/live/eds/2m_monde/hls_video_ts_tuhawxpiemz257adfc/2m_monde.m3u8'},
-{name:'المغربية',logo:'المغربية',color:'#ff5252',link:'https://snrtlive.ma'},
-{name:'الثقافية',logo:'الثقافية',color:'#b388ff',link:'https://snrtlive.ma'},
-{name:'السادسة',logo:'السادسة',color:'#69f0ae',link:'https://snrtlive.ma'},
-{name:'تمازيغت',logo:'تمازيغت',color:'#ffea00',link:'https://snrtlive.ma'},
-{name:'العيون',logo:'العيون',color:'#40c4ff',link:'https://snrtlive.ma'},
-{name:'Medi1 TV',logo:'MEDI1 TV',color:'#ffffff',url:'https://streaming.medi1tv.com/live/smil:medi1tv.smil/playlist.m3u8'},
-{name:'Medi1 Afrique',logo:'MEDI1 Afrique',color:'#ff9800',url:'https://streaming.medi1tv.com/live/Medi1tvAfrique.sdp/master.m3u8'},
-{name:'Chada TV',logo:'CHADA TV',color:'#e91e63',link:'https://chadatv.com'},
-{name:'M24',logo:'M24',color:'#ffffff',link:'https://www.m24tv.ma'},
-{name:'beIN CONNECT',logo:'beIN CONNECT',color:'#b388ff',link:'https://www.beinsports.com'},
-{name:'Shahid MBC',logo:'شاهد',color:'#00e5ff',link:'https://shahid.mbc.net'},
-{name:'Netflix',logo:'NETFLIX',color:'#e50914',link:'https://www.netflix.com'},
-{name:'beIN SPORTS NEWS',logo:bein('الإخبارية')},
+{name:'الأولى',logo:'الأولى',color:'#008a4b',link:'https://snrtlive.ma'},
+{name:'الرياضية',logo:'الرياضية',color:'#0277bd',link:'https://snrtlive.ma'},
+{name:'2M Maroc',logo:'<span style="font-size:52px">2M</span>',color:'#111',url:'https://cdn-globecast.akamaized.net/live/eds/2m_monde/hls_video_ts_tuhawxpiemz257adfc/2m_monde.m3u8'},
+{name:'Medi1 TV',logo:'MEDI1<span style="color:#e91e63">TV</span>',color:'#111',url:'https://streaming.medi1tv.com/live/smil:medi1tv.smil/playlist.m3u8'},
+{name:'Chada TV',logo:'CHADA<span style="color:#e91e63">TV</span>',color:'#111',link:'https://chadatv.com'},
+{name:'M24',logo:'<span style="font-size:44px">M24</span>',color:'#111',link:'https://www.m24tv.ma'},
+{name:'beIN CONNECT',logo:'beIN CONNECT',color:'#5e2590',link:'https://www.beinsports.com'},
 {name:'beIN SPORTS 1',logo:bein('1')},
 {name:'beIN SPORTS 2',logo:bein('2')},
 {name:'beIN SPORTS 3',logo:bein('3')},
@@ -151,14 +143,27 @@ var channels=[
 {name:'beIN SPORTS 7',logo:bein('7')},
 {name:'beIN SPORTS 8',logo:bein('8')},
 {name:'beIN SPORTS 9',logo:bein('9')},
-{name:'MBC 1',logo:'mbc1',color:'#ffffff',link:'https://shahid.mbc.net'},
-{name:'MBC Action',logo:'mbc ACTION',color:'#ff9800',link:'https://shahid.mbc.net'},
-{name:'القرآن الكريم',logo:'القرآن الكريم',color:'#f7c948',yt:'UCos52azQNBgW63_9uDJoPDA'},
-{name:'Al Jazeera',logo:'الجزيرة',color:'#f7c948',url:'https://live-hls-web-aja.getaj.net/AJA/index.m3u8'},
-{name:'الجزيرة مباشر',logo:'الجزيرة مباشر',color:'#ff9800',url:'https://live-hls-web-ajm.getaj.net/AJM/index.m3u8'},
-{name:'DW عربية',logo:'DW',color:'#00b0ff',url:'https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8'},
-{name:'فرانس 24',logo:'FRANCE 24',color:'#ffffff',url:'https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_500.m3u8'},
-{name:'TRT عربي',logo:'TRT عربي',color:'#e91e63',url:'https://tv-trtarabi.medya.trt.com.tr/master.m3u8'}
+{name:'beIN XTRA',logo:'beIN<div style="color:#5e2590">XTRA</div>',color:'#111'},
+{name:'beIN دراما',logo:'beIN<div>دراما</div>',color:'#5e2590'},
+{name:'beIN GOURMET',logo:'beIN<div style="font-size:16px">GOURMET</div>',color:'#5e2590'},
+{name:'MBC 1',logo:mbc('1'),link:'https://shahid.mbc.net'},
+{name:'MBC 2',logo:mbc('2'),link:'https://shahid.mbc.net'},
+{name:'MBC 3',logo:mbc('3'),link:'https://shahid.mbc.net'},
+{name:'MBC 4',logo:mbc('4'),link:'https://shahid.mbc.net'},
+{name:'MBC 5',logo:mbc('5'),link:'https://shahid.mbc.net'},
+{name:'MBC Action',logo:'mbc<div style="color:#ff5722">ACTION</div>',color:'#111',link:'https://shahid.mbc.net'},
+{name:'MBC Bollywood',logo:'mbc<div style="color:#e91e63;font-size:17px">BOLLYWOOD</div>',color:'#111',link:'https://shahid.mbc.net'},
+{name:'MBC Drama',logo:'mbc<div style="color:#7b1fa2">DRAMA</div>',color:'#111',link:'https://shahid.mbc.net'},
+{name:'العربية',logo:'العربية',color:'#b71c1c',link:'https://www.alarabiya.net/live'},
+{name:'الجزيرة',logo:'الجزيرة',color:'#111',url:'https://live-hls-web-aja.getaj.net/AJA/index.m3u8'},
+{name:'الجزيرة مباشر',logo:'الجزيرة<div style="color:#ff9800">مباشر</div>',color:'#111',url:'https://live-hls-web-ajm.getaj.net/AJM/index.m3u8'},
+{name:'القرآن الكريم',logo:'القرآن الكريم',color:'#8d6e00',yt:'UCos52azQNBgW63_9uDJoPDA'},
+{name:'Netflix',logo:'<span style="font-size:30px">NETFLIX</span>',color:'#e50914',link:'https://www.netflix.com'},
+{name:'National Geographic',logo:'<span style="background:#ffea00;padding:4px 8px;font-size:15px">NAT GEO</span>',color:'#111'},
+{name:'STAR',logo:'<span style="font-size:38px">STAR</span>',color:'#111'},
+{name:'DW عربية',logo:'DW',color:'#0277bd',url:'https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8'},
+{name:'فرانس 24',logo:'FRANCE 24',color:'#111',url:'https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_500.m3u8'},
+{name:'TRT عربي',logo:'TRT عربي',color:'#c2185b',url:'https://tv-trtarabi.medya.trt.com.tr/master.m3u8'}
 ];
 matches.forEach(function(m){
 document.getElementById('matches').innerHTML+=
@@ -171,8 +176,8 @@ document.getElementById('matches').innerHTML+=
 var grid=document.getElementById('grid'),hls;
 channels.forEach(function(c){
 var d=document.createElement('div');d.className='card';
-var st=(c.url||c.yt||c.link)?'<div class="on">ON ●</div>':'<div class="off">OFF ●</div>';
-d.innerHTML=st+'<div class="clogo" style="color:'+(c.color||'#fff')+'">'+c.logo+'</div><b>'+c.name+'</b>';
+var st=(c.url||c.yt||c.link)?'<div class="on">ON</div>':'<div class="off">OFF</div>';
+d.innerHTML=st+'<div class="clogo" style="color:'+(c.color||'#111')+'">'+c.logo+'</div><b>'+c.name+'</b>';
 d.onclick=function(){play(c)};
 grid.appendChild(d);
 });
