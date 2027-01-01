@@ -20,13 +20,14 @@ header .logo span{color:#00d9b5}
 .foot{background:#3fe0c5;color:#111;display:flex;justify-content:space-between;padding:12px 16px;font-weight:bold}
 #grid{display:none;grid-template-columns:repeat(3,1fr);gap:12px;padding:12px}
 .card{background:#1c2033;border-radius:14px;padding:14px 6px;text-align:center;position:relative;cursor:pointer}
-.clogo{height:90px;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:bold;color:#00d9b5;padding:6px}
+.clogo{height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:20px;font-weight:bold;padding:6px;line-height:1.5}
 .on{position:absolute;top:8px;left:10px;color:#00e676;font-size:12px;font-weight:bold}
+.off{position:absolute;top:8px;left:10px;color:#ff5252;font-size:12px;font-weight:bold}
 #player{display:none;position:fixed;inset:0;background:#000;z-index:9}
-#player video{width:100%;height:100%}
+#player video,#player iframe{width:100%;height:100%;border:0}
 #close{position:absolute;top:14px;right:14px;z-index:10;background:#e91e63;color:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:20px}
 #full{position:absolute;bottom:22px;left:18px;z-index:10;background:#3fe0c5;border:0;border-radius:50%;width:52px;height:52px;font-size:26px}
-#player.fakeFull video{position:fixed;top:50%;left:50%;width:100vh;height:100vw;transform:translate(-50%,-50%) rotate(90deg);object-fit:contain;background:#000}
+#player.fakeFull video,#player.fakeFull iframe{position:fixed;top:50%;left:50%;width:100vh;height:100vw;transform:translate(-50%,-50%) rotate(90deg);background:#000}
 #player.fakeFull #full{bottom:auto;top:18px;left:18px}
 nav{position:fixed;bottom:0;left:0;right:0;background:#101322;display:flex;justify-content:space-around;padding:12px;font-weight:bold;text-align:center}
 nav div{cursor:pointer}
@@ -49,11 +50,12 @@ nav .active{color:#00d9b5}
 .bars i:nth-child(3){animation-delay:.3s}
 .bars i:nth-child(4){animation-delay:.45s}
 @keyframes up{from{transform:scaleY(.4)}to{transform:scaleY(1)}}
-#login{position:fixed;inset:0;background:#101322;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px}
-#login h1 span{color:#00d9b5}
+#login,#bye{position:fixed;inset:0;background:#101322;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+#login h1 span,#bye h1 span{color:#00d9b5}
 #code{width:100%;max-width:300px;padding:16px;border-radius:14px;border:0;text-align:center;font-size:24px;letter-spacing:8px}
-#login button{margin-top:16px;background:#3fe0c5;border:0;border-radius:14px;padding:15px 45px;font-size:19px;font-weight:bold}
+#login button,#bye button{margin-top:16px;background:#3fe0c5;border:0;border-radius:14px;padding:15px 45px;font-size:19px;font-weight:bold}
 #error{color:#ff5252;font-weight:bold;height:24px;margin-top:10px}
+#toast{display:none;position:fixed;bottom:110px;left:50%;transform:translateX(-50%);background:#3fe0c5;color:#111;font-weight:bold;padding:14px 24px;border-radius:30px;z-index:60;text-align:center;max-width:85%}
 </style>
 </head>
 <body>
@@ -74,6 +76,14 @@ nav .active{color:#00d9b5}
 <button onclick="checkCode()">دخول</button>
 </div>
 
+<div id="bye">
+<h1 dir="ltr"><span>Omar</span> TV</h1>
+<p>شكراً لاستعمالك التطبيق 👋</p>
+<button onclick="location.reload()">دخول من جديد</button>
+</div>
+
+<div id="toast"></div>
+
 <header>
 <div class="menu" onclick="openMenu()">☰</div>
 <div class="logo" dir="ltr"><span>Omar</span> TV</div>
@@ -83,11 +93,11 @@ nav .active{color:#00d9b5}
 <div id="menuBox" onclick="if(event.target==this)closeMenu()">
 <div class="menuCard">
 <div class="menuTitle">حول التطبيق</div>
-<div class="item" onclick="alert('الموقع الرسمي قريباً')"><span>‹</span>الموقع الرسمي لتطبيق Omar TV 🌐</div>
-<div class="item" onclick="alert('عمر اسبولي')"><span>‹</span>معلومات جميع مطورين التطبيق 👤</div>
-<div class="item" onclick="alert('الحسابات الرسمية قريباً')"><span>‹</span>الحسابات الرسمية للتطبيق 🔗</div>
+<div class="item" onclick="showMsg('الموقع الرسمي قريباً 🌐')"><span>‹</span>الموقع الرسمي لتطبيق Omar TV 🌐</div>
+<div class="item" onclick="showMsg('المطور: عمر اسبولي 👤')"><span>‹</span>معلومات جميع مطورين التطبيق 👤</div>
+<div class="item" onclick="showMsg('الحسابات الرسمية قريباً 🔗')"><span>‹</span>الحسابات الرسمية للتطبيق 🔗</div>
 <div class="item" onclick="location.reload()"><span>‹</span>إعادة تشغيل التطبيق ↻</div>
-<div class="item" onclick="alert('صيفط لينا المشكل في واتساب')"><span>‹</span>للتواصل أو الإبلاغ عن مشكل 📩</div>
+<div class="item" onclick="showMsg('صيفط لينا المشكل في واتساب 📩')"><span>‹</span>للتواصل أو الإبلاغ عن مشكل 📩</div>
 <div class="item" onclick="shareApp()"><span>‹</span>مشاركة التطبيق مع الآخرين ↗</div>
 <div class="item" onclick="exitApp()"><span>‹</span>خروج من التطبيق 🚪</div>
 <div class="copy">جميع الحقوق محفوظة لـ <b>عمر اسبولي</b></div>
@@ -101,6 +111,7 @@ nav .active{color:#00d9b5}
 <button id="close" onclick="stop()">✕</button>
 <button id="full" onclick="goFull()">⛶</button>
 <video id="v" controls autoplay playsinline></video>
+<iframe id="yt" style="display:none" allow="autoplay;fullscreen" allowfullscreen></iframe>
 </div>
 
 <nav>
@@ -110,19 +121,34 @@ nav .active{color:#00d9b5}
 
 <script>
 var ACCESS_CODE='2222';
+function bein(n){return '<div><span style="background:#fff;color:#5e2590;padding:3px 9px">beIN</span><span style="background:#5e2590;color:#fff;padding:3px 9px">'+n+'</span></div><div><span style="background:#5e2590;color:#fff;padding:3px 9px">SPORTS</span></div>';}
 var matches=[
 {league:'الدوري الإنجليزي - الجولة 19',home:'ليدز يونايتد',away:'إيفرتون',h:'LU',a:'EV',hc:'#f7d117',ac:'#003399',status:'لم تبدأ بعد',time:'20:00',channel:'beIN SPORTS 1',commentator:'علي محمد علي'}
 ];
 var channels=[
-{name:'الجزيرة',url:'https://live-hls-web-aja.getaj.net/AJA/index.m3u8'},
-{name:'الجزيرة مباشر',url:'https://live-hls-web-ajm.getaj.net/AJM/index.m3u8'},
-{name:'الجزيرة English',url:'https://live-hls-web-aje.getaj.net/AJE/index.m3u8'},
-{name:'DW عربية',url:'https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8'},
-{name:'DW English',url:'https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8'},
-{name:'فرانس 24 عربي',url:'https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_500.m3u8'},
-{name:'TRT عربي',url:'https://tv-trtarabi.medya.trt.com.tr/master.m3u8'},
-{name:'TRT World',url:'https://tv-trtworld.medya.trt.com.tr/master.m3u8'},
-{name:'2M Monde',url:'https://cdn-globecast.akamaized.net/live/eds/2m_monde/hls_video_ts_tuhawxpiemz257adfc/2m_monde.m3u8'}
+{name:'beIN SPORTS NEWS',logo:bein('الإخبارية')},
+{name:'beIN SPORTS GLOB',logo:bein('')},
+{name:'beIN SPORTS 1',logo:bein('1')},
+{name:'beIN SPORTS 2',logo:bein('2')},
+{name:'beIN SPORTS 3',logo:bein('3')},
+{name:'beIN SPORTS 4',logo:bein('4')},
+{name:'beIN SPORTS 5',logo:bein('5')},
+{name:'beIN SPORTS 6',logo:bein('6')},
+{name:'beIN SPORTS 7',logo:bein('7')},
+{name:'beIN SPORTS 8',logo:bein('8')},
+{name:'beIN SPORTS 9',logo:bein('9')},
+{name:'beIN MOVIES 1',logo:'<div><span style="background:#fff;color:#d32f2f;padding:3px 9px">beIN</span><span style="background:#d32f2f;color:#fff;padding:3px 9px">1</span></div><div><span style="background:#d32f2f;color:#fff;padding:3px 9px">MOVIES</span></div>'},
+{name:'MBC 1',logo:'mbc1',color:'#ffffff'},
+{name:'MBC 2',logo:'mbc2',color:'#ffffff'},
+{name:'MBC Action',logo:'mbc ACTION',color:'#ff9800'},
+{name:'Netflix',logo:'NETFLIX',color:'#e50914'},
+{name:'القرآن الكريم',logo:'القرآن الكريم',color:'#f7c948',yt:'UCos52azQNBgW63_9uDJoPDA'},
+{name:'Al Jazeera',logo:'الجزيرة',color:'#f7c948',url:'https://live-hls-web-aja.getaj.net/AJA/index.m3u8'},
+{name:'الجزيرة مباشر',logo:'الجزيرة مباشر',color:'#ff9800',url:'https://live-hls-web-ajm.getaj.net/AJM/index.m3u8'},
+{name:'2M Maroc',logo:'2M',color:'#ffffff',url:'https://cdn-globecast.akamaized.net/live/eds/2m_monde/hls_video_ts_tuhawxpiemz257adfc/2m_monde.m3u8'},
+{name:'DW عربية',logo:'DW',color:'#00b0ff',url:'https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8'},
+{name:'فرانس 24',logo:'FRANCE 24',color:'#ffffff',url:'https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_500.m3u8'},
+{name:'TRT عربي',logo:'TRT عربي',color:'#e91e63',url:'https://tv-trtarabi.medya.trt.com.tr/master.m3u8'}
 ];
 matches.forEach(function(m){
 document.getElementById('matches').innerHTML+=
@@ -135,8 +161,9 @@ document.getElementById('matches').innerHTML+=
 var grid=document.getElementById('grid'),hls;
 channels.forEach(function(c){
 var d=document.createElement('div');d.className='card';
-d.innerHTML='<div class="on">ON ●</div><div class="clogo">'+c.name+'</div><b>'+c.name+'</b>';
-d.onclick=function(){play(c.url)};
+var st=(c.url||c.yt)?'<div class="on">ON ●</div>':'<div class="off">OFF ●</div>';
+d.innerHTML=st+'<div class="clogo" style="color:'+(c.color||'#fff')+'">'+c.logo+'</div><b>'+c.name+'</b>';
+d.onclick=function(){play(c)};
 grid.appendChild(d);
 });
 function show(p){
@@ -145,22 +172,29 @@ grid.style.display=p=='channels'?'grid':'none';
 document.getElementById('navMatches').className=p=='matches'?'active':'';
 document.getElementById('navChannels').className=p=='channels'?'active':'';
 }
-function play(url){
+function play(c){
+if(!c.url&&!c.yt){showMsg(c.name+' قناة مدفوعة، خاصها رابط 🔒');return;}
 document.getElementById('player').style.display='block';
-var v=document.getElementById('v');
+var v=document.getElementById('v'),yt=document.getElementById('yt');
 if(hls)hls.destroy();
+if(c.yt){
+v.style.display='none';yt.style.display='block';
+yt.src='https://www.youtube.com/embed/live_stream?channel='+c.yt+'&autoplay=1';
+return;
+}
+yt.style.display='none';yt.src='';
+v.style.display='block';
 if(window.Hls&&Hls.isSupported()){
 hls=new Hls({capLevelToPlayerSize:true,startLevel:1,maxBufferLength:10});
-hls.loadSource(url);hls.attachMedia(v);
+hls.loadSource(c.url);hls.attachMedia(v);
 hls.on(Hls.Events.MANIFEST_PARSED,function(){
 if(hls.levels.length>2)hls.autoLevelCapping=2;
 });
-}else v.src=url;
+}else v.src=c.url;
 v.play();
 }
 function goFull(){
 var p=document.getElementById('player');
-var v=document.getElementById('v');
 if(p.classList.contains('fakeFull')){
 p.classList.remove('fakeFull');
 if(document.exitFullscreen)document.exitFullscreen().catch(function(){});
@@ -168,21 +202,31 @@ return;
 }
 p.classList.add('fakeFull');
 if(p.requestFullscreen)p.requestFullscreen().catch(function(){});
-else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();
 if(screen.orientation&&screen.orientation.lock)
 screen.orientation.lock('landscape').catch(function(){});
 }
 function stop(){
 var v=document.getElementById('v');v.pause();v.removeAttribute('src');
+document.getElementById('yt').src='';
 if(hls)hls.destroy();
 document.getElementById('player').classList.remove('fakeFull');
 document.getElementById('player').style.display='none';
 }
 function openMenu(){document.getElementById('menuBox').style.display='block';}
 function closeMenu(){document.getElementById('menuBox').style.display='none';}
+function exitApp(){
+closeMenu();
+localStorage.removeItem('omarTV');
+document.getElementById('bye').style.display='flex';
+}
+function showMsg(txt){
+var t=document.getElementById('toast');
+t.innerText=txt;t.style.display='block';
+setTimeout(function(){t.style.display='none';},2500);
+}
 function shareApp(){
 if(navigator.share)navigator.share({title:'Omar TV',url:location.href});
-else alert(location.href);
+else showMsg('رابط التطبيق: '+location.href);
 }
 function checkCode(){
 if(document.getElementById('code').value==ACCESS_CODE){
@@ -197,11 +241,6 @@ document.getElementById('splash').style.display='none';
 if(localStorage.getItem('omarTV')!='yes')
 document.getElementById('login').style.display='flex';
 },2500);
-</script>function exitApp(){
-closeMenu();
-localStorage.removeItem('omarTV');
-document.body.innerHTML='<div style="height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#101322;color:#fff;font-family:Arial"><h1 dir="ltr"><span style="color:#00d9b5">Omar</span> TV</h1><p>شكراً لاستعمالك التطبيق 👋</p><button onclick="location.reload()" style="background:#3fe0c5;border:0;border-radius:14px;padding:14px 35px;font-size:18px;font-weight:bold">دخول من جديد</button></div>';
-setTimeout(function(){window.close();},500);
-}
+</script>
 </body>
 </html>
