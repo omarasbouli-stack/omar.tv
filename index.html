@@ -89,60 +89,29 @@ ev.filter(e=>e.strLeague==lg).map(e=>`<div class="match"><div class="teams">
 // القنوات
 let cat='الكل';
 const catNames=['الكل','مغربية 🇲🇦','رياضة ⚽','أخبار 📰','أفلام 🎬','رسوم 🧸','MBC','الكأس 🏆'];
+  
 cats.innerHTML=catNames.map(c=>`<div class="filter ${c=='الكل'?'active':''}" onclick="setCat('${c}',this)">${c}</div>`).join('');
 function setCat(c,btn){cat=c;document.querySelectorAll('#cats .filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');draw();}
 
-let all=[
-{name:'الرياضية Arryadia',cat:'مغربية 🇲🇦',logo:'',url:'https://cdn.live.easybroadcast.io/abr_corp/73_arryadia_k2tgcj0/corp/73_arryadia_k2tgcj0_480p/chunks_dvr.m3u8'},
-{name:'الأولى Al Aoula',cat:'مغربية 🇲🇦',logo:'',url:'https://cdn.live.easybroadcast.io/abr_corp/73_aloula_w1dqfwm/corp/73_aloula_w1dqfwm_480p/chunks_dvr.m3u8'},
-{name:'2M Monde',cat:'مغربية 🇲🇦',logo:'',url:'https://cdn-globecast.akamaized.net/live/eds/2m_monde/hls_video_ts_tuhawxpiemz257adfc/2m_monde.m3u8'},
-{name:'المغربية Al Maghribia',cat:'مغربية 🇲🇦',logo:'',url:'https://cdn.live.easybroadcast.io/abr_corp/73_almaghribia_83tz85q/corp/73_almaghribia_83tz85q_480p/chunks_dvr.m3u8'},
-{name:'الفجر الجزائرية',cat:'أفلام 🎬',logo:'',url:'https://stream.wsla.top/play/1.m3u8'},
-{name:'فرانس 24 عربي',cat:'أخبار 📰',logo:'',url:'https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_900.m3u8'},
-{name:'الجزيرة',cat:'أخبار 📰',logo:'',url:'https://live-hls-web-aja.getaj.net/AJA/index.m3u8'},
-{name:'الكأس 1 Alkass One',cat:'الكأس 🏆',logo:'',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass1mhu/master.m3u8'},
-{name:'الكأس 2 Alkass Two',cat:'الكأس 🏆',logo:'',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass2hef/master.m3u8'},
-{name:'الكأس 3 Alkass Three',cat:'الكأس 🏆',logo:'',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass3vak/master.m3u8'},
-{name:'الكأس 4 Alkass Four',cat:'الكأس 🏆',logo:'',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass4cn/master.m3u8'},
-{name:'الكأس 5 Alkass Five',cat:'الكأس 🏆',logo:'',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass5nnha/master.m3u8'},
-{name:'الكأس 6 Alkass Six',cat:'الكأس 🏆',logo:'',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass6buzat/master.m3u8'}
-];
-draw();
-
-function guessCat(n,g){
-n=(n+' '+g).toLowerCase();
-if(n.includes('mbc'))return 'MBC';
-if(n.includes('alkass')||n.includes('al kass'))return 'الكأس 🏆';
-if(/spacetoon|mbc 3|mbc3|kids|baraem|jeem|majid|cartoon|toon/.test(n))return 'رسوم 🧸';
-if(/cinema|aflam|movies|film|rotana|drama/.test(n))return 'أفلام 🎬';
-if(/sport|arryadia|heddaf/.test(n))return 'رياضة ⚽';
-if(/news|jazeera|arabiya|france 24|sky news|hadath|asharq/.test(n))return 'أخبار 📰';
-return 'أخبار 📰';
-}
-async function loadList(url,forceCat){
-try{
-let t=await (await fetch(url)).text();
-let name='',logo='',group='';
-t.split('\n').forEach(line=>{
-line=line.trim();
-if(line.startsWith('#EXTINF')){
-name=line.split(',').pop();
-logo=(line.match(/tvg-logo="([^"]*)"/)||[])[1]||'';
-group=(line.match(/group-title="([^"]*)"/)||[])[1]||'';
-}else if(line.startsWith('https://')&&name){
-if(!all.find(c=>c.url==line))all.push({name,logo,url:line,cat:forceCat||guessCat(name,group)});
-name='';
-}});
-}catch(e){}
-}
-(async()=>{
-await loadList('https://iptv-org.github.io/iptv/countries/ma.m3u','مغربية 🇲🇦');
-await loadList('https://iptv-org.github.io/iptv/countries/dz.m3u');
-await loadList('https://iptv-org.github.io/iptv/countries/qa.m3u');
-await loadList('https://iptv-org.github.io/iptv/countries/sa.m3u');
-await loadList('https://iptv-org.github.io/iptv/languages/ara.m3u');
-await loadList('https://m3u.codes/playlists/arabic.m3u');
-msg.innerText='✅ '+all.length+' قناة';
+let all=[';{name:'DW عربية',url:'https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8'},
+{name:'الجزيرة',url:'https://live-hls-web-aja.getaj.net/AJA/index.m3u8'},
+{name:'الجزيرة مباشر',url:'https://live-hls-web-ajm.getaj.net/AJM/index.m3u8'},
+{name:'الجزيرة English',url:'https://live-hls-web-aje.getaj.net/AJE/index.m3u8'},
+{name:'فرانس 24 عربي',url:'https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_900.m3u8'},
+{name:'France 24 English',url:'https://live.france24.com/hls/live/2037209/F24_EN_HI_HLS/master_900.m3u8'},
+{name:'France 24 Français',url:'https://live.france24.com/hls/live/2037210/F24_FR_HI_HLS/master_900.m3u8'},
+{name:'TRT عربي',url:'https://tv-trtarabi.medya.trt.com.tr/master.m3u8'},
+{name:'TRT World',url:'https://tv-trtworld.medya.trt.com.tr/master.m3u8'},
+{name:'TRT 1',url:'https://tv-trt1.medya.trt.com.tr/master.m3u8'},
+{name:'DW English',url:'https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8'},
+{name:'الكأس 1',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass1mhu/master.m3u8'},
+{name:'الكأس 2',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass2hef/master.m3u8'},
+{name:'الكأس 4',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass4cn/master.m3u8'},
+{name:'الكأس 5',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass5nnha/master.m3u8'},
+{name:'الرياضية',url:'https://cdn.live.easybroadcast.io/abr_corp/73_arryadia_k2tgcj0/playlist_dvr.m3u8'},
+{name:'الأولى',url:'https://cdn.live.easybroadcast.io/abr_corp/73_aloula_w1dqfwm/playlist_dvr.m3u8'},
+{name:'2M Monde',url:'https://cdn-globecast.akamaized.net/live/eds/2m_monde/hls_video_ts_tuhawxpiemz257adfc/2m_monde.m3u8'},
+{name:'المغربية',url:'https://cdn.live.easybroadcast.io/abr_corp/73_almaghribia_83tz85q/playlist_dvr.m3u8'},
 draw();
 })();
 
@@ -340,29 +309,6 @@ window.closePlayer = function(){
 </script>
 <script>
 var good = [
-{name:'DW عربية',url:'https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8'},
-{name:'الجزيرة',url:'https://live-hls-web-aja.getaj.net/AJA/index.m3u8'},
-{name:'الجزيرة مباشر',url:'https://live-hls-web-ajm.getaj.net/AJM/index.m3u8'},
-{name:'الجزيرة English',url:'https://live-hls-web-aje.getaj.net/AJE/index.m3u8'},
-{name:'فرانس 24 عربي',url:'https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_900.m3u8'},
-{name:'France 24 English',url:'https://live.france24.com/hls/live/2037209/F24_EN_HI_HLS/master_900.m3u8'},
-{name:'France 24 Français',url:'https://live.france24.com/hls/live/2037210/F24_FR_HI_HLS/master_900.m3u8'},
-{name:'TRT عربي',url:'https://tv-trtarabi.medya.trt.com.tr/master.m3u8'},
-{name:'TRT World',url:'https://tv-trtworld.medya.trt.com.tr/master.m3u8'},
-{name:'TRT 1',url:'https://tv-trt1.medya.trt.com.tr/master.m3u8'},
-{name:'DW English',url:'https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8'},
-{name:'الكأس 1',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass1mhu/master.m3u8'},
-{name:'الكأس 2',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass2hef/master.m3u8'},
-{name:'الكأس 3',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass3vak/master.m3u8'},
-{name:'الكأس 4',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass4cn/master.m3u8'},
-{name:'الكأس 5',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass5nnha/master.m3u8'},
-{name:'الكأس 6',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass6buzat/master.m3u8'},
-{name:'الرياضية',url:'https://cdn.live.easybroadcast.io/abr_corp/73_arryadia_k2tgcj0/corp/73_arryadia_k2tgcj0_480p/chunks_dvr.m3u8'},
-{name:'الأولى',url:'https://cdn.live.easybroadcast.io/abr_corp/73_aloula_w1dqfwm/corp/73_aloula_w1dqfwm_480p/chunks_dvr.m3u8'},
-{name:'2M Monde',url:'https://cdn-globecast.akamaized.net/live/eds/2m_monde/hls_video_ts_tuhawxpiemz257adfc/2m_monde.m3u8'},
-{name:'المغربية',url:'https://cdn.live.easybroadcast.io/abr_corp/73_almaghribia_83tz85q/corp/73_almaghribia_83tz85q_480p/chunks_dvr.m3u8'},
-{name:'الفجر الجزائرية',url:'https://stream.wsla.top/play/1.m3u8'}
-];
 all = good;
 window.draw = function(){
   document.getElementById('msg').innerText = '✅ ' + good.length + ' قناة خدامة';
@@ -380,7 +326,25 @@ setInterval(function(){ if(all.length !== good.length){ all = good; draw(); } },
   height:100% !important;
   object-fit:contain !important;
   background:#000;
-}
+}{name:'DW عربية',url:'https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8'},
+{name:'الجزيرة',url:'https://live-hls-web-aja.getaj.net/AJA/index.m3u8'},
+{name:'الجزيرة مباشر',url:'https://live-hls-web-ajm.getaj.net/AJM/index.m3u8'},
+{name:'الجزيرة English',url:'https://live-hls-web-aje.getaj.net/AJE/index.m3u8'},
+{name:'فرانس 24 عربي',url:'https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_900.m3u8'},
+{name:'France 24 English',url:'https://live.france24.com/hls/live/2037209/F24_EN_HI_HLS/master_900.m3u8'},
+{name:'France 24 Français',url:'https://live.france24.com/hls/live/2037210/F24_FR_HI_HLS/master_900.m3u8'},
+{name:'TRT عربي',url:'https://tv-trtarabi.medya.trt.com.tr/master.m3u8'},
+{name:'TRT World',url:'https://tv-trtworld.medya.trt.com.tr/master.m3u8'},
+{name:'TRT 1',url:'https://tv-trt1.medya.trt.com.tr/master.m3u8'},
+{name:'DW English',url:'https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8'},
+{name:'الكأس 1',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass1mhu/master.m3u8'},
+{name:'الكأس 2',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass2hef/master.m3u8'},
+{name:'الكأس 4',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass4cn/master.m3u8'},
+{name:'الكأس 5',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass5nnha/master.m3u8'},
+{name:'الرياضية',url:'https://cdn.live.easybroadcast.io/abr_corp/73_arryadia_k2tgcj0/playlist_dvr.m3u8'},
+{name:'الأولى',url:'https://cdn.live.easybroadcast.io/abr_corp/73_aloula_w1dqfwm/playlist_dvr.m3u8'},
+{name:'2M Monde',url:'https://cdn-globecast.akamaized.net/live/eds/2m_monde/hls_video_ts_tuhawxpiemz257adfc/2m_monde.m3u8'},
+{name:'المغربية',url:'https://cdn.live.easybroadcast.io/abr_corp/73_almaghribia_83tz85q/playlist_dvr.m3u8'},
 </style>
 <script>
 setInterval(function(){
