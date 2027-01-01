@@ -89,7 +89,7 @@ nav .active{color:#00d9b5}
 <div class="item" onclick="location.reload()"><span>‹</span>إعادة تشغيل التطبيق ↻</div>
 <div class="item" onclick="alert('صيفط لينا المشكل في واتساب')"><span>‹</span>للتواصل أو الإبلاغ عن مشكل 📩</div>
 <div class="item" onclick="shareApp()"><span>‹</span>مشاركة التطبيق مع الآخرين ↗</div>
-<div class="item" onclick="closeMenu()"><span>‹</span>خروج من التطبيق ⏻</div>
+<div class="item" onclick="exitApp()"><span>‹</span>خروج من التطبيق 🚪</div>
 <div class="copy">جميع الحقوق محفوظة لـ <b>عمر اسبولي</b></div>
 </div>
 </div>
@@ -197,6 +197,11 @@ document.getElementById('splash').style.display='none';
 if(localStorage.getItem('omarTV')!='yes')
 document.getElementById('login').style.display='flex';
 },2500);
-</script>
+</script>function exitApp(){
+closeMenu();
+localStorage.removeItem('omarTV');
+document.body.innerHTML='<div style="height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#101322;color:#fff;font-family:Arial"><h1 dir="ltr"><span style="color:#00d9b5">Omar</span> TV</h1><p>شكراً لاستعمالك التطبيق 👋</p><button onclick="location.reload()" style="background:#3fe0c5;border:0;border-radius:14px;padding:14px 35px;font-size:18px;font-weight:bold">دخول من جديد</button></div>';
+setTimeout(function(){window.close();},500);
+}
 </body>
 </html>
