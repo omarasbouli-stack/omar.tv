@@ -2,108 +2,80 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OMAR LIVE</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BeOut</title>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#eef6ff;color:#123}
-header{background:linear-gradient(135deg,#00a2ff,#0047c7);color:#fff;padding:22px 10px 18px;text-align:center;border-radius:0 0 24px 24px}
-header h1{margin:0;font-size:34px;letter-spacing:3px}
-header p{margin:5px 0 0;font-size:12px;letter-spacing:5px;color:#dff2ff}
-.tabs,.filters{display:flex;justify-content:center;gap:8px;margin:14px 8px;flex-wrap:wrap}
-.tab,.filter{background:#fff;color:#0057ff;padding:11px 18px;border-radius:14px;cursor:pointer;font-weight:bold;border:2px solid #bfe3ff}
-.tab.active,.filter.active{background:linear-gradient(135deg,#00a2ff,#0047c7);color:#fff}
-.leagueCard{background:#fff;margin:14px;border-radius:20px;overflow:hidden;border:1px solid #cfeaff}
-.leagueHead{padding:12px 16px;background:#e6f4ff;color:#0047c7;font-weight:bold;font-size:17px}
-.match{padding:14px 12px;border-bottom:1px solid #e3f1ff}
-.teams{display:flex;justify-content:space-between;align-items:center;text-align:center}
-.team{width:36%;font-size:14px}
-.logo{background:#f2f9ff;border:1px solid #cfeaff;border-radius:18px;padding:10px;margin-bottom:7px;min-height:74px;display:flex;align-items:center;justify-content:center}
-.logo img{width:54px;height:54px;object-fit:contain}
-.status{background:linear-gradient(135deg,#00a2ff,#0047c7);color:#fff;padding:9px 18px;border-radius:10px;font-weight:bold}
-.score{margin-top:8px;font-weight:bold;color:#0047c7}
-#channelsPage{display:none}
-#search{width:calc(100% - 24px);margin:12px;padding:14px;border-radius:14px;border:2px solid #00a2ff;background:#fff;font-size:17px}
-#msg{text-align:center;color:#0057ff;font-weight:bold}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:12px}
-.channel{background:#fff;border:1px solid #bfe3ff;border-radius:16px;padding:10px 5px;text-align:center;cursor:pointer}
-.logoBox{background:#f2f9ff;border-radius:12px;height:64px;display:flex;align-items:center;justify-content:center;padding:6px;color:#0057ff;font-weight:bold;font-size:13px;overflow:hidden}
-.logoBox img{max-width:100%;max-height:100%;object-fit:contain}
-.channel b{display:block;margin-top:7px;font-size:13px}
-#bigScreen{display:none;position:fixed;inset:0;background:#000;z-index:999}
-#bigScreen video{width:100%;height:100%;object-fit:contain}
-#closeBtn{position:absolute;top:60px;right:14px;z-index:1000;background:linear-gradient(135deg,#00a2ff,#0047c7);color:#fff;border:0;padding:12px 18px;border-radius:12px;font-size:17px;font-weight:bold}
-#channelName{position:absolute;top:60px;left:14px;z-index:1000;background:#0009;padding:10px 14px;border-radius:12px;color:#00d4ff;font-weight:bold}
-</style>
+body{margin:0;background:#101322;color:#fff;font-family:Arial;padding-bottom:95px}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;font-size:30px;font-weight:bold}
+header .logo span{color:#00d9b5}
+.menu{color:#00d9b5;font-size:30px}.refresh{font-size:28px;cursor:pointer}
+.match{background:#fff;color:#111;border-radius:16px;margin:14px;overflow:hidden}
+.league{text-align:center;font-weight:bold;font-size:19px;padding:14px 8px 4px}
+.teams{display:flex;justify-content:space-around;align-items:center;text-align:center;padding:14px 6px}
+.badge{width:82px;height:82px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:bold;color:#fff;margin:auto}
+.team{font-weight:bold;margin-top:8px}
+.time{font-weight:bold;line-height:1.9}
+.foot{background:#3fe0c5;color:#111;display:flex;justify-content:space-between;padding:12px 16px;font-weight:bold}
+#grid{display:none;grid-template-columns:repeat(3,1fr);gap:12px;padding:12px}
+.card{background:#1c2033;border-radius:14px;padding:14px 6px;text-align:center;position:relative;cursor:pointer}
+.clogo{height:90px;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:bold;color:#00d9b5;padding:6px}
+.on{position:absolute;top:8px;left:10px;color:#00e676;font-size:12px;font-weight:bold}
+#player{display:none;position:fixed;inset:0;background:#000;z-index:9}
+#player video{width:100%;height:100%}
+#close{position:absolute;top:14px;right:14px;z-index:10;background:#e91e63;color:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:20px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#101322;display:flex;justify-content:space-around;padding:12px;font-weight:bold;text-align:center}
+nav div{cursor:pointer;color:#fff}
+nav .active{color:#00d9b5}
+</style>#menuBox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:20;padding:90px 22px}
+.menuCard{background:#171b30;border-radius:22px;padding:18px 14px}
+.menuTitle{background:#3fe0c5;color:#111;font-weight:bold;text-align:center;border-radius:30px;padding:9px;width:150px;margin:0 auto 16px}
+.item{background:#232842;border-radius:14px;padding:16px;margin:10px 0;display:flex;justify-content:space-between;font-weight:bold;cursor:pointer}
+.item span{color:#3fe0c5}
+.copy{text-align:center;font-size:13px;margin-top:14px}
+.copy b{color:#3fe0c5}
 </head>
 <body>
-<header><h1>OMAR LIVE</h1><p>SPORTS • MOVIES • MORE</p></header>
-<div class="tabs">
-<div class="tab active" id="tabMatches" onclick="showPage('matches')">قائمة المباريات</div>
-<div class="tab" id="tabChannels" onclick="showPage('channels')">قائمة القنوات</div>
+<header><div id="menuBox" onclick="if(event.target==this)closeMenu()">
+<div class="menuCard">
+<div class="menuTitle">حول التطبيق</div>
+<div class="item" onclick="alert('الموقع الرسمي قريباً')"><span>‹</span>الموقع الرسمي لتطبيق BeOut 🌐</div>
+<div class="item" onclick="alert('novaPro Dev Team')"><span>‹</span>معلومات جميع مطورين التطبيق 👤</div>
+<div class="item" onclick="alert('الحسابات الرسمية قريباً')"><span>‹</span>الحسابات الرسمية للتطبيق 🔗</div>
+<div class="item" onclick="location.reload()"><span>‹</span>إعادة تشغيل التطبيق ↻</div>
+<div class="item" onclick="alert('صيفط لينا المشكل في واتساب')"><span>‹</span>للتواصل أو الإبلاغ عن مشكل 📩</div>
+<div class="item" onclick="shareApp()"><span>‹</span>مشاركة التطبيق مع الآخرين ↗</div>
+<div class="item" onclick="closeMenu()"><span>‹</span>خروج من التطبيق ⏻</div>
+<div class="copy" dir="ltr">All Copyright Saved for "<b>nova</b>Pro Dev Team"</div>
 </div>
+</div>
+<div class="menu" onclick="openMenu()">☰</div>
+<div class="logo" dir="ltr"><span>Be</span>Out</div>
+<div class="refresh" onclick="location.reload()">↻</div>
+</header>
 
-<div id="matchesPage">
-<div id="matchMsg" style="text-align:center;color:#0057ff;font-weight:bold">⏳ كنحمل مباريات اليوم...</div>
-<div id="matchList"></div>
-</div>
+<div id="matches"></div>
+<div id="grid"></div>
 
-<div id="channelsPage">
-<input id="search" placeholder="🔍 قلب: MBC, Alkass, Spacetoon..." oninput="draw()">
-<div class="filters" id="cats"></div>
-<div id="msg">⏳ كنحمل القنوات...</div>
-<div class="grid" id="grid"></div>
-</div>
+<div id="player"><button id="close" onclick="stop()">✕</button><video id="v" controls autoplay></video></div>
 
-<div id="bigScreen">
-<button id="closeBtn" onclick="closePlayer()">✕ رجوع</button>
-<div id="channelName"></div>
-<video id="player" controls autoplay playsinline></video>
-</div>
+<nav>
+<div id="navMatches" class="active" onclick="show('matches')">⚽<br>مباريات</div>
+<div id="navChannels" onclick="show('channels')">📺<br>قنوات</div>
+</nav>
 
 <script>
-function showPage(x){
-matchesPage.style.display=x=='matches'?'block':'none';
-channelsPage.style.display=x=='channels'?'block':'none';
-tabMatches.className='tab'+(x=='matches'?' active':'');
-tabChannels.className='tab'+(x=='channels'?' active':'');
-}
+var matches=[
+{league:'الدوري الإنجليزي - الجولة 19',home:'ليدز يونايتد',away:'إيفرتون',h:'LU',a:'EV',hc:'#f7d117',ac:'#003399',status:'لم تبدأ بعد',time:'20:00',channel:'beIN SPORTS 1',commentator:'علي محمد علي'}
+];
 
-// مباريات اليوم الحقيقية
-let today=new Date().toISOString().slice(0,10);
-fetch(`https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d=${today}&s=Soccer`)
-.then(r=>r.json()).then(d=>{
-let ev=(d.events||[]).slice(0,40);
-if(!ev.length){matchMsg.innerText='ما كاينة حتى مباراة اليوم';return;}
-matchMsg.innerText='⚽ مباريات اليوم '+today;
-let leagues=[...new Set(ev.map(e=>e.strLeague))];
-matchList.innerHTML=leagues.map(lg=>`<div class="leagueCard"><div class="leagueHead">${lg}</div>`+
-ev.filter(e=>e.strLeague==lg).map(e=>`<div class="match"><div class="teams">
-<div class="team"><div class="logo">${e.strHomeTeamBadge?`<img src="${e.strHomeTeamBadge}">`:'⚽'}</div>${e.strHomeTeam}</div>
-<div><div class="status">${(e.strTime||'').slice(0,5)||'VS'}</div><div class="score">${e.intHomeScore??''} ${e.intHomeScore!=null?'-':''} ${e.intAwayScore??''}</div></div>
-<div class="team"><div class="logo">${e.strAwayTeamBadge?`<img src="${e.strAwayTeamBadge}">`:'⚽'}</div>${e.strAwayTeam}</div>
-</div></div>`).join('')+'</div>').join('');
-}).catch(()=>matchMsg.innerText='⚠️ ما قدرناش نحملو المباريات');
-
-// القنوات
-let cat='الكل';
-const catNames=['الكل','مغربية 🇲🇦','رياضة ⚽','أخبار 📰','أفلام 🎬','رسوم 🧸','MBC','الكأس 🏆'];
-  
-cats.innerHTML=catNames.map(c=>`<div class="filter ${c=='الكل'?'active':''}" onclick="setCat('${c}',this)">${c}</div>`).join('');
-function setCat(c,btn){cat=c;document.querySelectorAll('#cats .filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');draw();}
-
-let all=[';{name:'DW عربية',url:'https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8'},
+var channels=[
 {name:'الجزيرة',url:'https://live-hls-web-aja.getaj.net/AJA/index.m3u8'},
 {name:'الجزيرة مباشر',url:'https://live-hls-web-ajm.getaj.net/AJM/index.m3u8'},
-{name:'الجزيرة English',url:'https://live-hls-web-aje.getaj.net/AJE/index.m3u8'},
+{name:'DW عربية',url:'https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8'},
 {name:'فرانس 24 عربي',url:'https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_900.m3u8'},
-{name:'France 24 English',url:'https://live.france24.com/hls/live/2037209/F24_EN_HI_HLS/master_900.m3u8'},
-{name:'France 24 Français',url:'https://live.france24.com/hls/live/2037210/F24_FR_HI_HLS/master_900.m3u8'},
 {name:'TRT عربي',url:'https://tv-trtarabi.medya.trt.com.tr/master.m3u8'},
-{name:'TRT World',url:'https://tv-trtworld.medya.trt.com.tr/master.m3u8'},
 {name:'TRT 1',url:'https://tv-trt1.medya.trt.com.tr/master.m3u8'},
-{name:'DW English',url:'https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8'},
 {name:'الكأس 1',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass1mhu/master.m3u8'},
 {name:'الكأس 2',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass2hef/master.m3u8'},
 {name:'الكأس 4',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass4cn/master.m3u8'},
@@ -111,659 +83,49 @@ let all=[';{name:'DW عربية',url:'https://dwamdstream103.akamaized.net/hls/l
 {name:'الرياضية',url:'https://cdn.live.easybroadcast.io/abr_corp/73_arryadia_k2tgcj0/playlist_dvr.m3u8'},
 {name:'الأولى',url:'https://cdn.live.easybroadcast.io/abr_corp/73_aloula_w1dqfwm/playlist_dvr.m3u8'},
 {name:'2M Monde',url:'https://cdn-globecast.akamaized.net/live/eds/2m_monde/hls_video_ts_tuhawxpiemz257adfc/2m_monde.m3u8'},
-{name:'المغربية',url:'https://cdn.live.easybroadcast.io/abr_corp/73_almaghribia_83tz85q/playlist_dvr.m3u8'},
-draw();
-})();
+{name:'المغربية',url:'https://cdn.live.easybroadcast.io/abr_corp/73_almaghribia_83tz85q/playlist_dvr.m3u8'}
+];
 
-function draw(){
-let q=search.value.toLowerCase();
-let list=all.filter(c=>(cat=='الكل'||c.cat==cat||(cat=='رياضة ⚽'&&c.cat=='الكأس 🏆')||(cat=='رسوم 🧸'&&c.name.toLowerCase().includes('mbc 3'))) && c.name.toLowerCase().includes(q)).slice(0,150);
-grid.innerHTML=list.map(c=>{
-let i=all.indexOf(c);
-return `<div class="channel" onclick="play(${i})"><div class="logoBox">${c.logo?`<img src="${c.logo}" onerror="this.parentNode.innerText='${c.name.replace(/'/g,'')}">`:c.name}</div><b>${c.name}</b></div>`;
-}).join('')||'<p>ما لقينا والو</p>';
-}
+matches.forEach(function(m){
+  document.getElementById('matches').innerHTML+=
+  '<div class="match"><div class="league">'+m.league+'</div>'+
+  '<div class="teams"><div><div class="badge" style="background:'+m.hc+'">'+m.h+'</div><div class="team">'+m.home+'</div></div>'+
+  '<div class="time">'+m.status+'<br>'+m.time+'</div>'+
+  '<div><div class="badge" style="background:'+m.ac+'">'+m.a+'</div><div class="team">'+m.away+'</div></div></div>'+
+  '<div class="foot"><div>🎙️ '+m.commentator+'</div><div dir="ltr">📺 '+m.channel+'</div></div></div>';
+});
 
-let hls;
-function play(i){
-let c=all[i];channelName.innerText='⏳ '+c.name;bigScreen.style.display='block';
-if(hls){hls.destroy();hls=null;}
-player.removeAttribute('src');player.load();
-if(Hls.isSupported()){
-hls=new Hls({startLevel:0,maxBufferLength:10});
-hls.loadSource(c.url);hls.attachMedia(player);
-hls.on(Hls.Events.MANIFEST_PARSED,()=>player.play());
-hls.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal)channelName.innerText='⚠️ '+c.name+' محبوسة، جرب أخرى';});
-}else{player.src=c.url;player.play();}
-player.onplaying=()=>channelName.innerText='🔴 '+c.name;
+var grid=document.getElementById('grid'),hls;
+channels.forEach(function(c){
+  var d=document.createElement('div');d.className='card';
+  d.innerHTML='<div class="on">ON ●</div><div class="clogo">'+c.name+'</div><b>'+c.name+'</b>';
+  d.onclick=function(){play(c.url)};
+  grid.appendChild(d);
+});
+
+function show(p){
+  document.getElementById('matches').style.display=p=='matches'?'block':'none';
+  grid.style.display=p=='channels'?'grid':'none';
+  document.getElementById('navMatches').className=p=='matches'?'active':'';
+  document.getElementById('navChannels').className=p=='channels'?'active':'';
 }
-function closePlayer(){player.pause();if(hls)hls.destroy();bigScreen.style.display='none';}
-</script>
+function play(url){
+  document.getElementById('player').style.display='block';
+  var v=document.getElementById('v');
+  if(window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(url);hls.attachMedia(v);}
+  else v.src=url;
+  v.play();
+}
+function stop(){
+  var v=document.getElementById('v');v.pause();v.removeAttribute('src');
+  if(hls)hls.destroy();
+  document.getElementById('player').style.display='none';
+}
+</script>function openMenu(){document.getElementById('menuBox').style.display='block';}
+function closeMenu(){document.getElementById('menuBox').style.display='none';}
+function shareApp(){
+  if(navigator.share)navigator.share({title:'BeOut',url:location.href});
+  else alert(location.href);
+}
 </body>
 </html>
-<script>
-let oldPlay = play;
-play = function(i){
-  oldPlay(i);
-  player.style.objectFit = 'cover';
-  if(bigScreen.requestFullscreen){
-    bigScreen.requestFullscreen().then(()=>{
-      if(screen.orientation && screen.orientation.lock)
-        screen.orientation.lock('landscape').catch(()=>{});
-    }).catch(()=>{});
-  }
-};
-let oldClose = closePlayer;
-closePlayer = function(){
-  if(screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
-  if(document.fullscreenElement) document.exitFullscreen();
-  oldClose();
-};
-</script><style>
-#channelsPage{background:#1a1a1a;margin:0 -0px;padding-bottom:20px;border-radius:20px}
-.grid{gap:12px;padding:14px}
-.channel{background:#2e2e2e;border:0;border-radius:18px;padding:0;overflow:hidden;box-shadow:0 3px 10px #0008}
-.logoBox{background:#000;height:125px;border-radius:18px 18px 0 0;padding:14px;color:#fff;font-size:16px}
-.logoBox img{max-width:100%;max-height:100%;object-fit:contain}
-.channel b{color:#fff;font-size:14px;padding:12px 4px;margin:0;font-weight:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#msg{color:#00d4ff}
-</style><style>
-#matchesPage{background:#141414;border-radius:20px;padding:10px 0 16px}
-.leagueCard{background:transparent;border:0;box-shadow:none;margin:10px 12px;direction:rtl}
-.leagueHead{background:#2b2b2b;color:#fff;border-radius:14px;justify-content:center;position:relative;padding:14px;font-size:18px}
-.leagueHead img{position:absolute;right:8px;top:6px;width:46px;height:46px;border-radius:10px}
-.leagueHead .date{display:none}
-.match{background:#242424;border:0;border-radius:20px;margin-top:12px;padding:16px 12px}
-.vs{display:flex;justify-content:space-between;align-items:flex-start;text-align:center}
-.vteam{width:30%}
-.vlogo{background:#fff;border-radius:24px;height:104px;display:flex;align-items:center;justify-content:center;padding:10px}
-.vlogo img{max-width:100%;max-height:100%;object-fit:contain}
-.vteam b{display:block;color:#fff;margin-top:10px;font-size:16px;font-weight:normal}
-.vmid{width:40%;padding-top:18px}
-.vscore{display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:24px;padding:0 2px}
-.badge{flex:1;margin:0 8px;padding:12px 4px;border-radius:10px;color:#fff;font-size:17px;font-weight:bold}
-.badge.live{background:#35c759}
-.badge.done{background:#ff1a1a}
-.badge.soon{background:linear-gradient(135deg,#00a2ff,#0047c7)}
-.vtime{color:#ccc;margin-top:10px;font-size:16px}
-.foot{display:none}
-</style>
-<script>
-(function(){
-const ar={'Chelsea':'تشيلسي','Liverpool':'ليفربول','Arsenal':'أرسنال','Manchester United':'مان يونايتد','Manchester City':'مان سيتي','Newcastle United':'نيوكاسل','Aston Villa':'أستون فيلا','Tottenham Hotspur':'توتنهام','Real Madrid':'ريال مدريد','Barcelona':'برشلونة','Atletico Madrid':'أتلتيكو مدريد','Ipswich Town':'إبسويتش تاون','Nottingham Forest':'نوتنغهام فورست','Sunderland':'سندرلاند','Fulham':'فولهام','Everton':'إيفرتون','West Ham United':'وست هام','Brighton':'برايتون','Leeds United':'ليدز يونايتد','Wolverhampton Wanderers':'ولفرهامبتون','Crystal Palace':'كريستال بالاس','Brentford':'برينتفورد','Bournemouth':'بورنموث','Sevilla':'إشبيلية','Valencia':'فالنسيا','Villarreal':'فياريال','Real Betis':'ريال بيتيس','Athletic Bilbao':'أتلتيك بيلباو','Real Sociedad':'ريال سوسيداد'};
-const nm=n=>ar[n]||n;
-let today=new Date().toISOString().<style>
-.match{cursor:pointer}
-#pick{display:none;position:fixed;inset:0;background:#000e;z-index:998;padding:70px 16px;overflow:auto}
-#pick h2{color:#fff;text-align:center}
-.pickBtn{display:block;width:100%;background:linear-gradient(135deg,#00a2ff,#0047c7);color:#fff;border:0;padding:16px;margin:10px 0;border-radius:14px;font-size:17px;font-weight:bold}
-#pickClose{background:#ff1a1a}
-</style>
-<div id="pick">
-<h2>📺 اختار قناة البث المباشر</h2>
-<div id="pickList"></div>
-<button class="pickBtn" id="pickClose" onclick="pick.style.display='none'">✕ إلغاء</button>
-</div>
-<script>
-document.addEventListener('click',function(e){
-let m=e.target.closest('.match');
-if(!m)return;
-let list=all.filter(c=>c.cat=='رياضة ⚽'||c.cat=='الكأس 🏆'||c.cat=='مغربية 🇲🇦').slice(0,25);
-pickList.innerHTML=list.map(c=>{
-let i=all.indexOf(c);
-return `<button class="pickBtn" onclick="pick.style.display='none';play(${i})">🔴 ${c.name}</button>`;
-}).join('')||'<p style="color:#fff;text-align:center">تسنى القنوات يتحملو</p>';
-pick.style.display='block';
-});
-</script><style>
-#lock{position:fixed;inset:0;background:linear-gradient(135deg,#00a2ff,#0047c7);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px}
-#lock h1{letter-spacing:3px;margin:0}
-#lock input{width:220px;padding:16px;border:0;border-radius:14px;font-size:24px;text-align:center;margin:20px 0;letter-spacing:6px}
-#lock button{background:#fff;color:#0057ff;border:0;padding:15px 50px;border-radius:14px;font-size:18px;font-weight:bold}
-#lockMsg{height:24px;color:#ffe1e1;font-weight:bold}
-</style>
-<div id="lock">
-<h1>OMAR LIVE</h1>
-<p>دخل كود الدخول 🔐</p>
-<input id="lockInput" type="password" inputmode="numeric" placeholder="••••">
-<div id="lockMsg"></div>
-<button onclick="unlock()">دخول</button>
-</div>
-<script>
-const APP_CODE='2026';
-if(localStorage.getItem('omarUnlock')==APP_CODE)lock.style.display='none';
-function unlock(){
-if(lockInput.value==APP_CODE){
-localStorage.setItem('omarUnlock',APP_CODE);
-lock.style.display='none';
-}else{
-lockMsg.innerText='❌ الكود غلاط، عاود جرب';
-lockInput.value='';
-}
-}
-lockInput.addEventListener('keydown',e=>{if(e.key=='Enter')unlock();});
-<</body>
-</html>
-<script>
-window.unlock = function(){
-  var v = document.getElementById('lockInput').value.trim()
-    .replace(/[٠-٩]/g, function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);});
-  if(v === '2026'){
-    document.getElementById('lock').style.display = 'none';
-  }else{
-    document.getElementById('lockMsg').innerText = '❌ كتبتي: ' + v;
-  }
-};
-</script>
-<script>
-window.unlock = function(){
-  var v = document.getElementById('lockInput').value.trim()
-    .replace(/[٠-٩]/g, function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);});
-  if(v === '2026'){
-    document.querySelectorAll('#lock').forEach(function(el){el.style.display='none';});
-  }else{
-    document.querySelectorAll('#lockMsg').forEach(function(el){el.innerText='❌ كتبتي: '+v;});
-  }
-};
-</script>
-<script>
-window.play = function(i){
-  var c = all[i];
-  var scr = document.getElementById('bigScreen');
-  var name = document.getElementById('channelName');
-  var old = document.getElementById('player');
-  var v = document.createElement('video');
-  v.id = 'player'; v.controls = true; v.autoplay = true; v.playsInline = true;
-  v.style.cssText = 'width:100%;height:100%;object-fit:cover;background:#000';
-  old.replaceWith(v);
-  name.innerText = '⏳ ' + c.name;
-  scr.style.display = 'block';
-  if(window._hls){ window._hls.destroy(); window._hls = null; }
-  if(window.Hls && Hls.isSupported()){
-    window._hls = new Hls({startLevel:0, maxBufferLength:10});
-    window._hls.loadSource(c.url);
-    window._hls.attachMedia(v);
-    window._hls.on(Hls.Events.MANIFEST_PARSED, function(){ v.play(); });
-    window._hls.on(Hls.Events.ERROR, function(e,d){
-      if(d.fatal) name.innerText = '⚠️ ' + c.name + ' محبوسة، جرب أخرى';
-    });
-  }else{
-    v.src = c.url; v.play();
-  }
-  v.onplaying = function(){ name.innerText = '🔴 ' + c.name; };
-  if(scr.requestFullscreen){
-    scr.requestFullscreen().then(function(){
-      if(screen.orientation && screen.orientation.lock)
-        screen.orientation.lock('landscape').catch(function(){});
-    }).catch(function(){});
-  }
-};
-window.closePlayer = function(){
-  var v = document.getElementById('player');
-  if(v) v.pause();
-  if(window._hls) window._hls.destroy();
-  if(screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
-  if(document.fullscreenElement) document.exitFullscreen();
-  document.getElementById('bigScreen').style.display = 'none';
-};
-</script>
-<script>
-var good = [
-all = good;
-window.draw = function(){
-  document.getElementById('msg').innerText = '✅ ' + good.length + ' قناة خدامة';
-  document.getElementById('grid').innerHTML = good.map(function(c,i){
-    return '<div class="channel" onclick="play('+i+')"><div class="logoBox">'+c.name+'</div><b>'+c.name+'</b></div>';
-  }).join('');
-};
-setTimeout(draw, 500);
-setInterval(function(){ if(all.length !== good.length){ all = good; draw(); } }, 3000);
-</script>
-<style>
-#bigScreen{background:#000}
-#player{
-  width:100% !important;
-  height:100% !important;
-  object-fit:contain !important;
-  background:#000;
-}{name:'DW عربية',url:'https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8'},
-{name:'الجزيرة',url:'https://live-hls-web-aja.getaj.net/AJA/index.m3u8'},
-{name:'الجزيرة مباشر',url:'https://live-hls-web-ajm.getaj.net/AJM/index.m3u8'},
-{name:'الجزيرة English',url:'https://live-hls-web-aje.getaj.net/AJE/index.m3u8'},
-{name:'فرانس 24 عربي',url:'https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_900.m3u8'},
-{name:'France 24 English',url:'https://live.france24.com/hls/live/2037209/F24_EN_HI_HLS/master_900.m3u8'},
-{name:'France 24 Français',url:'https://live.france24.com/hls/live/2037210/F24_FR_HI_HLS/master_900.m3u8'},
-{name:'TRT عربي',url:'https://tv-trtarabi.medya.trt.com.tr/master.m3u8'},
-{name:'TRT World',url:'https://tv-trtworld.medya.trt.com.tr/master.m3u8'},
-{name:'TRT 1',url:'https://tv-trt1.medya.trt.com.tr/master.m3u8'},
-{name:'DW English',url:'https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8'},
-{name:'الكأس 1',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass1mhu/master.m3u8'},
-{name:'الكأس 2',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass2hef/master.m3u8'},
-{name:'الكأس 4',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass4cn/master.m3u8'},
-{name:'الكأس 5',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass5nnha/master.m3u8'},
-{name:'الرياضية',url:'https://cdn.live.easybroadcast.io/abr_corp/73_arryadia_k2tgcj0/playlist_dvr.m3u8'},
-{name:'الأولى',url:'https://cdn.live.easybroadcast.io/abr_corp/73_aloula_w1dqfwm/playlist_dvr.m3u8'},
-{name:'2M Monde',url:'https://cdn-globecast.akamaized.net/live/eds/2m_monde/hls_video_ts_tuhawxpiemz257adfc/2m_monde.m3u8'},
-{name:'المغربية',url:'https://cdn.live.easybroadcast.io/abr_corp/73_almaghribia_83tz85q/playlist_dvr.m3u8'},
-</style>
-<script>
-setInterval(function(){
-  var v = document.getElementById('player');
-  if(v){
-    v.style.setProperty('object-fit','contain','important');
-    v.style.setProperty('width','100%','important');
-    v.style.setProperty('height','100%','important');
-    v.style.setProperty('background','#000','important');
-  }
-}, 500);
-</script><script>
-window.closePlayer = function(){
-  var v = document.getElementById('player');
-  if(v){ v.pause(); v.removeAttribute('src'); v.load(); }
-  if(window._hls){ window._hls.destroy(); window._hls = null; }
-  document.getElementById('bigScreen').style.display = 'none';
-};
-</script>
-<style>
-#bigScreen.rotated{
-  width:100vh !important;
-  height:100vw !important;
-  left:50% !important;
-  top:50% !important;
-  right:auto !important;
-  bottom:auto !important;
-  transform:translate(-50%,-50%) rotate(90deg);
-}
-#rotBtn{
-  display:none;position:fixed;bottom:90px;right:16px;z-index:1002;
-  background:linear-gradient(135deg,#00a2ff,#0047c7);color:#fff;border:0;
-  width:58px;height:58px;border-radius:50%;font-size:26px;
-}
-</style>
-<button id="rotBtn" onclick="document.getElementById('bigScreen').classList.toggle('rotated')">🔄</button>
-<script>
-setInterval(function(){
-  var s=document.getElementById('bigScreen');
-  document.getElementById('rotBtn').style.display =
-    (s && s.style.display=='block') ? 'block' : 'none';
-  if(s && s.style.display!='block') s.classList.remove('rotated');
-},500);
-</script>
-<script>
-(function(){
-var today=new Date().toISOString().slice(0,10);
-document.getElementById('matchMsg').innerText='⏳ كنحمل مباريات اليوم...';
-fetch('https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d='+today+'&s=Soccer')
-.then(function(r){return r.json();})
-.then(function(d){
-  var ev=(d.events||[]).slice(0,40);
-  if(!ev.length){
-    document.getElementById('matchMsg').innerText='ما كاينة حتى مباراة اليوم';
-    return;
-  }
-  document.getElementById('matchMsg').innerText='⚽ مباريات اليوم '+today;
-  var leagues=[...new Set(ev.map(function(e){return e.strLeague;}))];
-  document.getElementById('matchList').innerHTML=leagues.map(function(lg){
-    var first=ev.find(function(e){return e.strLeague==lg;});
-    return '<div class="leagueCard"><div class="leagueHead">'+
-      (first.strLeagueBadge?'<img src="'+first.strLeagueBadge+'">':'')+
-      '<span>'+lg+'</span></div>'+
-      ev.filter(function(e){return e.strLeague==lg;}).map(function(e){
-        var done=e.intHomeScore!=null;
-        var badge=done?'<div class="badge done">انتهت</div>'
-          :'<div class="badge soon">'+((e.strTime||'VS').slice(0,5))+'</div>';
-        return '<div class="match"><div class="vs">'+
-        '<div class="vteam"><div class="vlogo">'+(e.strHomeTeamBadge?'<img src="'+e.strHomeTeamBadge+'">':'⚽')+'</div><b>'+e.strHomeTeam+'</b></div>'+
-        '<div class="vmid"><div class="vscore"><span>'+(e.intHomeScore??'')+'</span>'+badge+'<span>'+(e.intAwayScore??'')+'</span></div></div>'+
-        '<div class="vteam"><div class="vlogo">'+(e.strAwayTeamBadge?'<img src="'+e.strAwayTeamBadge+'">':'⚽')+'</div><b>'+e.strAwayTeam+'</b></div>'+
-        '</div></div>';
-      }).join('')+'</div>';
-  }).join('');
-})
-.catch(function(){
-  document.getElementById('matchMsg').innerText='⚠️ عاود حل التطبيق';
-});
-})();
-</script>
-<style>
-#matchesPage{background:#111;border-radius:20px;padding:8px 0 16px}
-.leagueCard{background:#262626;border:1px solid #3a3a3a;border-radius:18px;margin:12px;overflow:hidden;direction:rtl}
-.leagueHead{background:#2e2e2e;color:#fff;justify-content:center;position:relative;padding:15px;font-size:17px;border-bottom:1px solid #444}
-.leagueHead img{position:absolute;right:8px;top:5px;width:48px;height:48px;border-radius:10px;background:#fff;padding:3px}
-.match{background:transparent;border:0;margin:0;padding:18px 12px 12px}
-.vs{display:flex;justify-content:space-between;align-items:flex-start;text-align:center}
-.vteam{width:30%}
-.vlogo{background:#fff;border-radius:24px;height:104px;display:flex;align-items:center;justify-content:center;padding:10px}
-.vlogo img{max-width:100%;max-height:100%;object-fit:contain}
-.vteam b{display:block;color:#fff;margin-top:10px;font-size:16px;font-weight:normal}
-.vmid{width:40%;padding-top:22px}
-.badge{margin:0 10px;padding:13px 4px;border-radius:10px;color:#fff;font-size:18px;font-weight:bold}
-.badge.done{background:linear-gradient(135deg,#00a2ff,#0047c7)}
-.badge.live{background:#35c759}
-.badge.soon{background:#444}
-.vscore{color:#ddd;font-size:19px;margin-top:10px;direction:ltr}
-.mfoot{display:flex;border-top:1px solid #444;margin-top:14px;color:#eee;font-size:15px}
-.mfoot div{flex:1;text-align:center;padding:13px 4px}
-.mfoot div:first-child{border-left:1px solid #444}
-</style>
-<script>
-(function(){
-var ar={'Chelsea':'تشيلسي','Liverpool':'ليفربول','Arsenal':'أرسنال','Manchester United':'مان يونايتد','Manchester City':'مان سيتي','Newcastle United':'نيوكاسل','Aston Villa':'أستون فيلا','Tottenham Hotspur':'توتنهام','Leeds United':'ليدز يونايتد','Bournemouth':'بورنموث','Brighton':'برايتون','Fulham':'فولهام','Sunderland':'سندرلاند','Everton':'إيفرتون','Real Madrid':'ريال مدريد','Barcelona':'برشلونة','English Premier League':'الدوري الإنجليزي','Spanish La Liga':'الدوري الإسباني','Italian Serie A':'الدوري الإيطالي','German Bundesliga':'الدوري الألماني','French Ligue 1':'الدوري الفرنسي'};
-var nm=function(n){return ar[n]||n;};
-var today=new Date().toISOString().slice(0,10);
-fetch('https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d='+today+'&s=Soccer')
-.then(function(r){return r.json();})
-.then(function(d){
-  var ev=(d.events||[]).slice(0,30);
-  if(!ev.length)return;
-  document.getElementById('matchMsg').innerText='⚽ مباريات اليوم';
-  document.getElementById('matchList').innerHTML=ev.map(function(e,i){
-    var done=e.intHomeScore!=null;
-    var badge=done?'<div class="badge done">إنتهت</div>'
-      :'<div class="badge soon">'+((e.strTime||'VS').slice(0,5))+'</div>';
-    var score=done?e.intAwayScore+'-'+e.intHomeScore:'';
-    return '<div class="leagueCard">'+
-    '<div class="leagueHead">'+(e.strLeagueBadge?'<img src="'+e.strLeagueBadge+'">':'')+'<span>'+nm(e.strLeague)+'</span></div>'+
-    '<div class="match"><div class="vs">'+
-    '<div class="vteam"><div class="vlogo">'+(e.strHomeTeamBadge?'<img src="'+e.strHomeTeamBadge+'">':'⚽')+'</div><b>'+nm(e.strHomeTeam)+'</b></div>'+
-    '<div class="vmid">'+badge+'<div class="vscore">'+score+'</div></div>'+
-    '<div class="vteam"><div class="vlogo">'+(e.strAwayTeamBadge?'<img src="'+e.strAwayTeamBadge+'">':'⚽')+'</div><b>'+nm(e.strAwayTeam)+'</b></div>'+
-    '</div>'+
-    '<div class="mfoot"><div>🎙️ المعلق: غير معروف</div><div>📺 OMAR SPORTS '+(1+i%2)+'</div></div>'+
-    '</div></div>';
-  }).join('');
-});
-})();
-</script>
-<div style="position:fixed;top:0;left:0;right:0;background:red;color:#fff;text-align:center;font-size:24px;z-index:9999;padding:10px">TEST OMAR 123</div>
-<style>
-#matchMsg{display:none !important}
-.leagueHead{padding-right:72px !important;padding-left:12px !important;font-size:15px !important}
-.leagueHead span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-</style>
-<script>
-document.querySelectorAll('div').forEach(function(d){
-  if(d.innerText=='TEST OMAR 123') d.remove();
-});
-</script>
-<style>
-#matchMsg{display:none !important}
-#matchesPage{background:#111 !important;border-radius:20px;padding:8px 0 16px}
-.leagueCard{background:#262626 !important;border:1px solid #3a3a3a;border-radius:18px;margin:12px;overflow:hidden;direction:rtl}
-.leagueHead{background:#2e2e2e !important;color:#fff !important;justify-content:center;position:relative;padding:15px 72px 15px 12px !important;font-size:15px !important;border-bottom:1px solid #444}
-.leagueHead img{position:absolute;right:8px;top:5px;width:48px;height:48px;border-radius:10px;background:#fff;padding:3px}
-.match{background:transparent !important;border:0 !important;margin:0;padding:18px 12px 12px}
-.vs{display:flex;justify-content:space-between;align-items:flex-start;text-align:center}
-.vteam{width:30%}
-.vlogo{background:#fff;border-radius:24px;height:104px;display:flex;align-items:center;justify-content:center;padding:10px}
-.vlogo img{max-width:100%;max-height:100%;object-fit:contain}
-.vteam b{display:block;color:#fff !important;margin-top:10px;font-size:16px;font-weight:normal}
-.vmid{width:40%;padding-top:22px}
-.badge{margin:0 10px;padding:13px 4px;border-radius:10px;color:#fff;font-size:18px;font-weight:bold}
-.badge.done{background:linear-gradient(135deg,#00a2ff,#0047c7) !important}
-.badge.soon{background:#444 !important}
-.vscore{color:#ddd !important;font-size:19px;margin-top:10px;direction:ltr}
-.mfoot{display:flex;border-top:1px solid #444;margin-top:14px;color:#eee;font-size:15px}
-.mfoot div{flex:1;text-align:center;padding:13px 4px}
-.mfoot div:first-child{border-left:1px solid #444}
-</style>
-<script>
-(function(){
-var ar={'Chelsea':'تشيلسي','Liverpool':'ليفربول','Arsenal':'أرسنال','Manchester United':'مان يونايتد','Manchester City':'مان سيتي','Newcastle United':'نيوكاسل','Aston Villa':'أستون فيلا','Tottenham Hotspur':'توتنهام','Leeds United':'ليدز يونايتد','Bournemouth':'بورنموث','Brighton':'برايتون','Fulham':'فولهام','Sunderland':'سندرلاند','Everton':'إيفرتون','Real Madrid':'ريال مدريد','Barcelona':'برشلونة','English Premier League':'الدوري الإنجليزي','Spanish La Liga':'الدوري الإسباني','Italian Serie A':'الدوري الإيطالي','German Bundesliga':'الدوري الألماني','French Ligue 1':'الدوري الفرنسي','Moroccan Botola Pro':'الدوري المغربي'};
-var nm=function(n){return ar[n]||n;};
-var big=['English Premier League','Spanish La Liga','Italian Serie A','German Bundesliga','French Ligue 1','Moroccan Botola Pro','UEFA Champions League'];
-var myHTML='';
-var today=new Date().toISOString().slice(0,10);
-fetch('https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d='+today+'&s=Soccer')
-.then(function(r){return r.json();})
-.then(function(d){
-  var ev=(d.events||[]).filter(function(e){return big.indexOf(e.strLeague)>-1;});
-  if(!ev.length) ev=(d.events||[]).slice(0,10);
-  myHTML=ev.map(function(e,i){
-    var done=e.intHomeScore!=null;
-    var badge=done?'<div class="badge done">إنتهت</div>'
-      :'<div class="badge soon">'+((e.strTime||'VS').slice(0,5))+'</div>';
-    var score=done?e.intAwayScore+'-'+e.intHomeScore:'';
-    return '<div class="leagueCard">'+
-    '<div class="leagueHead">'+(e.strLeagueBadge?'<img src="'+e.strLeagueBadge+'">':'')+'<span>'+nm(e.strLeague)+'</span></div>'+
-    '<div class="match"><div class="vs">'+
-    '<div class="vteam"><div class="vlogo">'+(e.strHomeTeamBadge?'<img src="'+e.strHomeTeamBadge+'">':'⚽')+'</div><b>'+nm(e.strHomeTeam)+'</b></div>'+
-    '<div class="vmid">'+badge+'<div class="vscore">'+score+'</div></div>'+
-    '<div class="vteam"><div class="vlogo">'+(e.strAwayTeamBadge?'<img src="'+e.strAwayTeamBadge+'">':'⚽')+'</div><b>'+nm(e.strAwayTeam)+'</b></div>'+
-    '</div>'+
-    '<div class="mfoot"><div>🎙️ المعلق: غير معروف</div><div>📺 OMAR SPORTS '+(1+i%2)+'</div></div>'+
-    '</div></div>';
-  }).join('');
-});
-setInterval(function(){
-  var list=document.getElementById('matchList');
-  if(list && myHTML && list.innerHTML!=myHTML) list.innerHTML=myHTML;
-  document.querySelectorAll('div').forEach(function(x){
-    if(x.innerText=='TEST OMAR 123') x.remove();
-  });
-},1000);
-})();
-</script>
-<script>
-for(var i=1;i<10000;i++){ clearInterval(i); }
-(function(){
-var ar={'Chelsea':'تشيلسي','Liverpool':'ليفربول','Arsenal':'أرسنال','Manchester United':'مان يونايتد','Manchester City':'مان سيتي','Newcastle United':'نيوكاسل','Aston Villa':'أستون فيلا','Tottenham Hotspur':'توتنهام','Leeds United':'ليدز يونايتد','Bournemouth':'بورنموث','Brighton':'برايتون','Fulham':'فولهام','Sunderland':'سندرلاند','Everton':'إيفرتون','Real Madrid':'ريال مدريد','Barcelona':'برشلونة','Atletico Madrid':'أتلتيكو مدريد','English Premier League':'الدوري الإنجليزي','Spanish La Liga':'الدوري الإسباني','Italian Serie A':'الدوري الإيطالي','German Bundesliga':'الدوري الألماني','French Ligue 1':'الدوري الفرنسي'};
-var nm=function(n){return ar[n]||n;};
-var leagues=[4328,4335,4332,4331,4334];
-var myHTML='<div style="color:#fff;text-align:center;padding:30px">⏳ كنحمل المباريات الكبار...</div>';
-Promise.all(leagues.map(function(id){
-  return fetch('https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id='+id)
-  .then(function(r){return r.json();})
-  .then(function(d){return d.events||[];})
-  .catch(function(){return [];});
-})).then(function(all){
-  var ev=[].concat.apply([],all);
-  ev.sort(function(a,b){return (a.dateEvent+a.strTime).localeCompare(b.dateEvent+b.strTime);});
-  ev=ev.slice(0,20);
-  if(!ev.length){ myHTML='<div style="color:#fff;text-align:center;padding:30px">⚠️ ما تحملوش، عاود حل التطبيق</div>'; return; }
-  myHTML=ev.map(function(e,i){
-    var day=e.dateEvent.slice(8,10)+'/'+e.dateEvent.slice(5,7);
-    return '<div class="leagueCard">'+
-    '<div class="leagueHead">'+(e.strLeagueBadge?'<img src="'+e.strLeagueBadge+'">':'')+'<span>'+nm(e.strLeague)+' • '+day+'</span></div>'+
-    '<div class="match"><div class="vs">'+
-    '<div class="vteam"><div class="vlogo">'+(e.strHomeTeamBadge?'<img src="'+e.strHomeTeamBadge+'">':'⚽')+'</div><b>'+nm(e.strHomeTeam)+'</b></div>'+
-    '<div class="vmid"><div class="badge soon">'+((e.strTime||'VS').slice(0,5))+'</div></div>'+
-    '<div class="vteam"><div class="vlogo">'+(e.strAwayTeamBadge?'<img src="'+e.strAwayTeamBadge+'">':'⚽')+'</div><b>'+nm(e.strAwayTeam)+'</b></div>'+
-    '</div>'+
-    '<div class="mfoot"><div>🎙️ المعلق: غير معروف</div><div>📺 OMAR SPORTS '+(1+i%2)+'</div></div>'+
-    '</div></div>';
-  }).join('');
-});
-setInterval(function(){
-  var list=document.getElementById('matchList');
-  if(list && list.innerHTML!=myHTML) list.innerHTML=myHTML;
-  var v=document.getElementById('player');
-  if(v) v.style.setProperty('object-fit','contain','important');
-  var s=document.getElementById('bigScreen');
-  var b=document.getElementById('rotBtn');
-  if(b) b.style.display=(s && s.style.display=='block')?'block':'none';
-},500);
-})();
-</script><style>
-#matchTabs{display:flex;gap:8px;justify-content:center;margin:12px;direction:rtl}
-#matchTabs button{flex:1;background:#2b2b2b;color:#fff;border:0;border-radius:22px;padding:13px 4px;font-size:16px}
-#matchTabs button.on{background:#c97b4a}
-.badge.done{background:#c97b4a !important}
-.badge.live{background:#35c759 !important}
-.badge.soon{background:#444 !important}
-</style>
-<script>
-for(var i=1;i<10000;i++){ clearInterval(i); }
-(function(){
-var ar={'Chelsea':'تشيلسي','Liverpool':'ليفربول','Arsenal':'أرسنال','Manchester United':'مان يونايتد','Manchester City':'مان سيتي','Newcastle United':'نيوكاسل','Aston Villa':'أستون فيلا','Tottenham Hotspur':'توتنهام','Leeds United':'ليدز يونايتد','Bournemouth':'بورنموث','Brighton':'برايتون','Fulham':'فولهام','Sunderland':'سندرلاند','Everton':'إيفرتون','Real Madrid':'ريال مدريد','Barcelona':'برشلونة','Atletico Madrid':'أتلتيكو مدريد','English Premier League':'الدوري الإنجليزي','Spanish La Liga':'الدوري الإسباني','Italian Serie A':'الدوري الإيطالي','German Bundesliga':'الدوري الألماني','French Ligue 1':'الدوري الفرنسي'};
-var nm=function(n){return ar[n]||n;};
-var leagues=[4328,4335,4332,4331,4334];
-var data={done:[],live:[],soon:[]};
-var tab='soon';
-var myHTML='<div style="color:#fff;text-align:center;padding:30px">⏳ كنحمل المباريات...</div>';
-
-var list=document.getElementById('matchList');
-var tabs=document.createElement('div');
-tabs.id='matchTabs';
-tabs.innerHTML='<button data-t="done">انتهت</button><button data-t="live">جارية الآن</button><button data-t="soon" class="on">لم تبدأ بعد</button>';
-list.parentNode.insertBefore(tabs,list);
-tabs.querySelectorAll('button').forEach(function(b){
-  b.onclick=function(){
-    tab=b.dataset.t;
-    tabs.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});
-    b.classList.add('on');
-    render();
-  };
-});
-
-function card(e,i){
-  var done=e.intHomeScore!=null && tab=='done';
-  var badge=done?'<div class="badge done">إنتهت</div>'
-    : tab=='live'?'<div class="badge live">مباشر 🔴</div>'
-    :'<div class="badge soon">'+((e.strTime||'VS').slice(0,5))+'</div>';
-  var score=done?e.intAwayScore+'-'+e.intHomeScore:'';
-  var day=e.dateEvent.slice(8,10)+'/'+e.dateEvent.slice(5,7);
-  return '<div class="leagueCard">'+
-  '<div class="leagueHead">'+(e.strLeagueBadge?'<img src="'+e.strLeagueBadge+'">':'')+'<span>'+nm(e.strLeague)+' • '+day+'</span></div>'+
-  '<div class="match"><div class="vs">'+
-  '<div class="vteam"><div class="vlogo">'+(e.strHomeTeamBadge?'<img src="'+e.strHomeTeamBadge+'">':'⚽')+'</div><b>'+nm(e.strHomeTeam)+'</b></div>'+
-  '<div class="vmid">'+badge+'<div class="vscore">'+score+'</div></div>'+
-  '<div class="vteam"><div class="vlogo">'+(e.strAwayTeamBadge?'<img src="'+e.strAwayTeamBadge+'">':'⚽')+'</div><b>'+nm(e.strAwayTeam)+'</b></div>'+
-  '</div>'+
-  '<div class="mfoot"><div>🎙️ المعلق: غير معروف</div><div>📺 OMAR SPORTS '+(1+i%2)+'</div></div>'+
-  '</div></div>';
-}
-function render(){
-  var ev=data[tab];
-  myHTML=ev.length?ev.map(card).join('')
-    :'<div style="color:#fff;text-align:center;padding:30px">ما كاينة حتى مباراة هنا</div>';
-}
-function load(kind){
-  return Promise.all(leagues.map(function(id){
-    return fetch('https://www.thesportsdb.com/api/v1/json/123/events'+kind+'league.php?id='+id)
-    .then(function(r){return r.json();})
-    .then(function(d){return d.events||[];})
-    .catch(function(){return [];});
-  })).then(function(all){return [].concat.apply([],all);});
-}
-load('next').then(function(ev){
-  ev.sort(function(a,b){return (a.dateEvent+a.strTime).localeCompare(b.dateEvent+b.strTime);});
-  data.soon=ev.slice(0,20);
-  render();
-});
-load('past').then(function(ev){
-  ev.sort(function(a,b){return (b.dateEvent+b.strTime).localeCompare(a.dateEvent+a.strTime);});
-  data.done=ev.slice(0,20);
-  if(tab=='done')render();
-});
-setInterval(function(){
-  var l=document.getElementById('matchList');
-  if(l && l.innerHTML!=myHTML) l.innerHTML=myHTML;
-  var v=document.getElementById('player');
-  if(v) v.style.setProperty('object-fit','contain','important');
-  var s=document.getElementById('bigScreen');
-  var b=document.getElementById('rotBtn');
-  if(b) b.style.display=(s && s.style.display=='block')?'block':'none';
-},500);
-})();
-</script>
-<style>
-#fbPages{margin:12px;direction:rtl}
-#fbPages h3{color:#fff;text-align:center;margin:8px}
-#fbPages .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#fbPages a{background:#1877f2;color:#fff;text-decoration:none;text-align:center;padding:14px 6px;border-radius:14px;font-size:15px}
-</style>
-<script>
-(function(){
-var pages=[
-['🇲🇦 الرياضية لايف','ArryadiaTVMaroc'],
-['🇲🇦 SNRT News','snrtnews'],
-['🇲🇦 المنتخب المغربي','FRMF'],
-['🌍 CAF إفريقيا','CAF'],
-['🏴󠁧󠁢󠁥󠁮󠁧󠁿 الدوري الإنجليزي','premierleague'],
-['🇪🇸 الدوري الإسباني','laliga'],
-['⭐ عصبة الأبطال','ChampionsLeague'],
-['🇮🇹 الدوري الإيطالي','SerieA'],
-['🇩🇪 الدوري الألماني','BundesligaOfficial'],
-['🇫🇷 الدوري الفرنسي','Ligue1'],
-['🌍 FIFA كأس العالم','fifa'],
-['📺 beIN SPORTS','beinsports']
-];
-function add(){
-  if(document.getElementById('fbPages'))return;
-  var list=document.getElementById('matchList');
-  if(!list)return;
-  var d=document.createElement('div');
-  d.id='fbPages';
-  d.innerHTML='<h3>📱 صفحات فيسبوك - كتخدم بنجمة 6</h3><div class="grid">'+
-    pages.map(function(p){
-      return '<a href="https://www.facebook.com/'+p[1]+'" target="_blank">'+p[0]+'</a>';
-    }).join('')+'</div>';
-  list.parentNode.insertBefore(d,list);
-}
-add();
-setInterval(add,1000);
-})();
-</script>
-<script>
-(function(){
-var cards=[].slice.call(document.querySelectorAll('[onclick]')).filter(function(c){
-  return /https?:\/\//.test(c.getAttribute('onclick')||'');
-});
-if(!cards.length){ alert('ما لقيتش القنوات'); return; }
-
-var toast=document.createElement('div');
-toast.style.cssText='position:fixed;bottom:20px;left:16px;right:16px;background:#0047c7;color:#fff;text-align:center;padding:14px;border-radius:14px;z-index:9999;font-size:16px';
-document.body.appendChild(toast);
-
-var done=0, ok=0, i=0;
-function test(card){
-  return new Promise(function(resolve){
-    var m=(card.getAttribute('onclick')||'').match(/https?:\/\/[^'") ]+/);
-    if(!m) return resolve(false);
-    var url=m[0], finished=false;
-    var hls=null;
-    function end(v){
-      if(finished)return;
-      finished=true;
-      if(hls){try{hls.destroy();}catch(e){}}
-      resolve(v);
-    }
-    setTimeout(function(){end(false);},8000);
-    if(window.Hls && Hls.isSupported() && url.indexOf('.m3u8')>-1){
-      hls=new Hls({maxBufferLength:1});
-      hls.on(Hls.Events.MANIFEST_PARSED,function(){end(true);});
-      hls.on(Hls.Events.ERROR,function(e,d){if(d.fatal)end(false);});
-      hls.loadSource(url);
-    }else{
-      var v=document.createElement('video');
-      v.muted=true; v.preload='metadata';
-      v.onloadedmetadata=function(){end(true);};
-      v.onerror=function(){end(false);};
-      v.src=url;
-    }
-  });
-}
-function next(){
-  if(i>=cards.length){
-    toast.innerText='✅ سالينا: '+ok+' قناة خدامة من '+cards.length;
-    document.querySelectorAll('*').forEach(function(el){
-      if(el.children.length==0 && /قناة خدامة/.test(el.innerText||''))
-        el.innerText='✅ '+ok+' قناة خدامة';
-    });
-    setTimeout(function(){toast.remove();},6000);
-    return;
-  }
-  var batch=cards.slice(i,i+8); i+=8;
-  Promise.all(batch.map(function(card){
-    return test(card).then(function(good){
-      done++;
-      if(good){ok++; card.style.display='';}
-      else card.style.display='none';
-      toast.innerText='⏳ كنقلب القنوات... '+done+'/'+cards.length+' | خدامة: '+ok;
-    });
-  })).then(next);
-}
-next();
-})();
-</script>
