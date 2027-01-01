@@ -148,8 +148,22 @@ var channels=[
 {name:'ON مصر',logo:'<span style="font-size:44px">ON</span>',color:'#111',link:'https://www.ontv-eg.net'},
 {name:'النهار',logo:'النهار',color:'#ff9800',link:'https://www.alnaharegypt.com'},
 {name:'NASA TV',logo:'NASA<div style="font-size:16px">TV 🚀</div>',color:'#0277bd',url:'https://ntv1.akamaized.net/hls/live/2014075/NASA-NTV1-HLS/master.m3u8'},
-{name:'Netflix',logo:'<span style="font-size:30px">NETFLIX</span>',color:'#e50914',link:'https://www.netflix.com'}
-];
+{name:'Netflix',logo:'<span style="font-size:30px">NETFLIX</span>',color:'#e50914',link:'https://www.netflix.com'},
+,{name:'beIN XTRA ES',logo:'beIN<div>XTRA</div>',color:'#5e2590',url:'https://bein-esp-xumo.amagi.tv/playlist.m3u8'},
+  {name:'beIN XTRA EN',logo:'beIN<div>XTRA</div>',color:'#5e2590',url:'https://bein-beinxtrasports-firetv.amagi.tv/playlist.m3u8'},
+{name:'Red Bull TV',logo:'Red Bull<div>TV</div>',color:'#cc1e4a',url:'https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master_3360.m3u8'},
+{name:'Arryadia',logo:'الرياضية',color:'#009444',url:'https://streaming.snrtlive.ma/live/slaarryadia/slaarryadia.m3u8'},
+{name:'Al Aoula',logo:'الأولى',color:'#005baa',url:'https://streaming.snrtlive.ma/live/slaalaoula/slaalaoula.m3u8'},
+{name:'Tamazight',logo:'تمازيغت',color:'#f7941d',url:'https://streaming.snrtlive.ma/live/slataamazight/slataamazight.m3u8'},
+ {name:'2M Monde',logo:'2M',color:'#e30613',url:'https://r.eu.cdn-redge.media/livehls/oeu/mt/live/2m_monde/live.livx/playlist.m3u8'},
+{name:'Medi1 TV',logo:'Medi1<div>TV</div>',color:'#004b8d',url:'https://streaming.medi1tv.com/live/smil:medi1tv.smil/playlist.m3u8'},
+{name:'Al Maghribia',logo:'المغربية',color:'#c1272d',url:'https://streaming.snrtlive.ma/live/slamaghribia/slamaghribia.m3u8'},
+{name:'France 24 AR',logo:'FRANCE<div>24</div>',color:'#00a7e1',url:'https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_2300.m3u8'},
+{name:'Al Jazeera EN',logo:'الجزيرة<div>EN</div>',color:'#f5a800',url:'https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8'},
+{name:'DW English',logo:'DW',color:'#00558c',url:'https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8'},
+{name:'Canal+ Sport 1',logo:'CANAL+<div>SPORT 1</div>',color:'#000',url:'حط الرابط هنا'},
+ {name:'ACI Sport TV',logo:'ACI<div>SPORT TV</div>',color:'#0a2a5e',url:'https://webstream.multistream.it/memfs/e2cb3629-c1a2-495b-b43a-9eb386f04ed8.m3u8'},
+]
 matches.forEach(function(m){document.getElementById('matches').innerHTML+='<div class="match"><div class="league">'+m.league+'</div><div class="teams"><div><div class="badge" style="background:'+m.hc+'">'+m.h+'</div><div class="team">'+m.home+'</div></div><div class="time">'+m.status+'<br>'+m.time+'</div><div><div class="badge" style="background:'+m.ac+'">'+m.a+'</div><div class="team">'+m.away+'</div></div></div><div class="foot"><div>🎙️ '+m.commentator+'</div><div dir="ltr">📺 '+m.channel+'</div></div></div>';});
 var grid=document.getElementById('grid'),hls;
 channels.forEach(function(c){var d=document.createElement('div');d.className='card';var st=(c.url||c.yt||c.link)?'<div class="on">ON</div>':'<div class="off">OFF</div>';d.innerHTML=st+'<div class="clogo" style="color:'+(c.color||'#111')+'">'+c.logo+'</div><b>'+c.name+'</b>';d.onclick=function(){play(c)};grid.appendChild(d);});
