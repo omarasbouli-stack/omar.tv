@@ -25,6 +25,7 @@ header .logo span{color:#00d9b5}
 #player{display:none;position:fixed;inset:0;background:#000;z-index:9}
 #player video{width:100%;height:100%}
 #close{position:absolute;top:14px;right:14px;z-index:10;background:#e91e63;color:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:20px}
+#full{position:absolute;bottom:22px;left:18px;z-index:10;background:#3fe0c5;border:0;border-radius:50%;width:52px;height:52px;font-size:26px}
 nav{position:fixed;bottom:0;left:0;right:0;background:#101322;display:flex;justify-content:space-around;padding:12px;font-weight:bold;text-align:center}
 nav div{cursor:pointer}
 nav .active{color:#00d9b5}
@@ -46,6 +47,11 @@ nav .active{color:#00d9b5}
 .bars i:nth-child(3){animation-delay:.3s}
 .bars i:nth-child(4){animation-delay:.45s}
 @keyframes up{from{transform:scaleY(.4)}to{transform:scaleY(1)}}
+#login{position:fixed;inset:0;background:#101322;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+#login h1 span{color:#00d9b5}
+#code{width:100%;max-width:300px;padding:16px;border-radius:14px;border:0;text-align:center;font-size:24px;letter-spacing:8px}
+#login button{margin-top:16px;background:#3fe0c5;border:0;border-radius:14px;padding:15px 45px;font-size:19px;font-weight:bold}
+#error{color:#ff5252;font-weight:bold;height:24px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -56,6 +62,14 @@ nav .active{color:#00d9b5}
 <div style="font-size:11px">Dev. Team</div>
 <div class="bars"><i></i><i></i><i></i><i></i></div>
 </div>
+</div>
+
+<div id="login">
+<h1 dir="ltr"><span>Omar</span> TV</h1>
+<p>دخل كود الدخول</p>
+<input id="code" type="password" inputmode="numeric" placeholder="••••">
+<div id="error"></div>
+<button onclick="checkCode()">دخول</button>
 </div>
 
 <header>
@@ -80,7 +94,12 @@ nav .active{color:#00d9b5}
 
 <div id="matches"></div>
 <div id="grid"></div>
-<div id="player"><button id="close" onclick="stop()">✕</button><video id="v" controls autoplay></video></div>
+
+<div id="player">
+<button id="close" onclick="stop()">✕</button>
+<button id="full" onclick="goFull()">⛶</button>
+<video id="v" controls autoplay playsinline></video>
+</div>
 
 <nav>
 <div id="navMatches" class="active" onclick="show('matches')">⚽<br>مباريات</div>
@@ -88,24 +107,20 @@ nav .active{color:#00d9b5}
 </nav>
 
 <script>
+var ACCESS_CODE='2222';
 var matches=[
 {league:'الدوري الإنجليزي - الجولة 19',home:'ليدز يونايتد',away:'إيفرتون',h:'LU',a:'EV',hc:'#f7d117',ac:'#003399',status:'لم تبدأ بعد',time:'20:00',channel:'beIN SPORTS 1',commentator:'علي محمد علي'}
 ];
 var channels=[
 {name:'الجزيرة',url:'https://live-hls-web-aja.getaj.net/AJA/index.m3u8'},
 {name:'الجزيرة مباشر',url:'https://live-hls-web-ajm.getaj.net/AJM/index.m3u8'},
+{name:'الجزيرة English',url:'https://live-hls-web-aje.getaj.net/AJE/index.m3u8'},
 {name:'DW عربية',url:'https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8'},
-{name:'فرانس 24 عربي',url:'https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_900.m3u8'},
+{name:'DW English',url:'https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8'},
+{name:'فرانس 24 عربي',url:'https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_500.m3u8'},
 {name:'TRT عربي',url:'https://tv-trtarabi.medya.trt.com.tr/master.m3u8'},
-{name:'TRT 1',url:'https://tv-trt1.medya.trt.com.tr/master.m3u8'},
-{name:'الكأس 1',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass1mhu/master.m3u8'},
-{name:'الكأس 2',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass2hef/master.m3u8'},
-{name:'الكأس 4',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass4cn/master.m3u8'},
-{name:'الكأس 5',url:'https://liveakgr.alkassdigital.net/hls/live/2097037/Alkass5nnha/master.m3u8'},
-{name:'الرياضية',url:'https://cdn.live.easybroadcast.io/abr_corp/73_arryadia_k2tgcj0/playlist_dvr.m3u8'},
-{name:'الأولى',url:'https://cdn.live.easybroadcast.io/abr_corp/73_aloula_w1dqfwm/playlist_dvr.m3u8'},
-{name:'2M Monde',url:'https://cdn-globecast.akamaized.net/live/eds/2m_monde/hls_video_ts_tuhawxpiemz257adfc/2m_monde.m3u8'},
-{name:'المغربية',url:'https://cdn.live.easybroadcast.io/abr_corp/73_almaghribia_83tz85q/playlist_dvr.m3u8'}
+{name:'TRT World',url:'https://tv-trtworld.medya.trt.com.tr/master.m3u8'},
+{name:'2M Monde',url:'https://cdn-globecast.akamaized.net/live/eds/2m_monde/hls_video_ts_tuhawxpiemz257adfc/2m_monde.m3u8'}
 ];
 matches.forEach(function(m){
 document.getElementById('matches').innerHTML+=
@@ -131,9 +146,22 @@ document.getElementById('navChannels').className=p=='channels'?'active':'';
 function play(url){
 document.getElementById('player').style.display='block';
 var v=document.getElementById('v');
-if(window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(url);hls.attachMedia(v);}
-else v.src=url;
+if(hls)hls.destroy();
+if(window.Hls&&Hls.isSupported()){
+hls=new Hls({capLevelToPlayerSize:true,startLevel:1,maxBufferLength:10});
+hls.loadSource(url);hls.attachMedia(v);
+hls.on(Hls.Events.MANIFEST_PARSED,function(){
+if(hls.levels.length>2)hls.autoLevelCapping=2;
+});
+}else v.src=url;
 v.play();
+}
+function goFull(){
+var v=document.getElementById('v');
+if(v.requestFullscreen)v.requestFullscreen();
+else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();
+if(screen.orientation&&screen.orientation.lock)
+screen.orientation.lock('landscape').catch(function(){});
 }
 function stop(){
 var v=document.getElementById('v');v.pause();v.removeAttribute('src');
@@ -146,8 +174,18 @@ function shareApp(){
 if(navigator.share)navigator.share({title:'Omar TV',url:location.href});
 else alert(location.href);
 }
+function checkCode(){
+if(document.getElementById('code').value==ACCESS_CODE){
+localStorage.setItem('omarTV','yes');
+document.getElementById('login').style.display='none';
+}else{
+document.getElementById('error').innerText='الكود غلط، عاود المحاولة';
+}
+}
 setTimeout(function(){
 document.getElementById('splash').style.display='none';
+if(localStorage.getItem('omarTV')!='yes')
+document.getElementById('login').style.display='flex';
 },2500);
 </script>
 </body>
