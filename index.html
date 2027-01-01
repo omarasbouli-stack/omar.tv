@@ -126,8 +126,22 @@ var matches=[
 {league:'الدوري الإنجليزي - الجولة 19',home:'ليدز يونايتد',away:'إيفرتون',h:'LU',a:'EV',hc:'#f7d117',ac:'#003399',status:'لم تبدأ بعد',time:'20:00',channel:'beIN SPORTS 1',commentator:'علي محمد علي'}
 ];
 var channels=[
+{name:'الأولى',logo:'الأولى',color:'#00e676',link:'https://snrtlive.ma'},
+{name:'الرياضية',logo:'الرياضية',color:'#00b0ff',link:'https://snrtlive.ma'},
+{name:'2M Maroc',logo:'2M',color:'#ffffff',url:'https://cdn-globecast.akamaized.net/live/eds/2m_monde/hls_video_ts_tuhawxpiemz257adfc/2m_monde.m3u8'},
+{name:'المغربية',logo:'المغربية',color:'#ff5252',link:'https://snrtlive.ma'},
+{name:'الثقافية',logo:'الثقافية',color:'#b388ff',link:'https://snrtlive.ma'},
+{name:'السادسة',logo:'السادسة',color:'#69f0ae',link:'https://snrtlive.ma'},
+{name:'تمازيغت',logo:'تمازيغت',color:'#ffea00',link:'https://snrtlive.ma'},
+{name:'العيون',logo:'العيون',color:'#40c4ff',link:'https://snrtlive.ma'},
+{name:'Medi1 TV',logo:'MEDI1 TV',color:'#ffffff',url:'https://streaming.medi1tv.com/live/smil:medi1tv.smil/playlist.m3u8'},
+{name:'Medi1 Afrique',logo:'MEDI1 Afrique',color:'#ff9800',url:'https://streaming.medi1tv.com/live/Medi1tvAfrique.sdp/master.m3u8'},
+{name:'Chada TV',logo:'CHADA TV',color:'#e91e63',link:'https://chadatv.com'},
+{name:'M24',logo:'M24',color:'#ffffff',link:'https://www.m24tv.ma'},
+{name:'beIN CONNECT',logo:'beIN CONNECT',color:'#b388ff',link:'https://www.beinsports.com'},
+{name:'Shahid MBC',logo:'شاهد',color:'#00e5ff',link:'https://shahid.mbc.net'},
+{name:'Netflix',logo:'NETFLIX',color:'#e50914',link:'https://www.netflix.com'},
 {name:'beIN SPORTS NEWS',logo:bein('الإخبارية')},
-{name:'beIN SPORTS GLOB',logo:bein('')},
 {name:'beIN SPORTS 1',logo:bein('1')},
 {name:'beIN SPORTS 2',logo:bein('2')},
 {name:'beIN SPORTS 3',logo:bein('3')},
@@ -137,15 +151,11 @@ var channels=[
 {name:'beIN SPORTS 7',logo:bein('7')},
 {name:'beIN SPORTS 8',logo:bein('8')},
 {name:'beIN SPORTS 9',logo:bein('9')},
-{name:'beIN MOVIES 1',logo:'<div><span style="background:#fff;color:#d32f2f;padding:3px 9px">beIN</span><span style="background:#d32f2f;color:#fff;padding:3px 9px">1</span></div><div><span style="background:#d32f2f;color:#fff;padding:3px 9px">MOVIES</span></div>'},
-{name:'MBC 1',logo:'mbc1',color:'#ffffff'},
-{name:'MBC 2',logo:'mbc2',color:'#ffffff'},
-{name:'MBC Action',logo:'mbc ACTION',color:'#ff9800'},
-{name:'Netflix',logo:'NETFLIX',color:'#e50914'},
+{name:'MBC 1',logo:'mbc1',color:'#ffffff',link:'https://shahid.mbc.net'},
+{name:'MBC Action',logo:'mbc ACTION',color:'#ff9800',link:'https://shahid.mbc.net'},
 {name:'القرآن الكريم',logo:'القرآن الكريم',color:'#f7c948',yt:'UCos52azQNBgW63_9uDJoPDA'},
 {name:'Al Jazeera',logo:'الجزيرة',color:'#f7c948',url:'https://live-hls-web-aja.getaj.net/AJA/index.m3u8'},
 {name:'الجزيرة مباشر',logo:'الجزيرة مباشر',color:'#ff9800',url:'https://live-hls-web-ajm.getaj.net/AJM/index.m3u8'},
-{name:'2M Maroc',logo:'2M',color:'#ffffff',url:'https://cdn-globecast.akamaized.net/live/eds/2m_monde/hls_video_ts_tuhawxpiemz257adfc/2m_monde.m3u8'},
 {name:'DW عربية',logo:'DW',color:'#00b0ff',url:'https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8'},
 {name:'فرانس 24',logo:'FRANCE 24',color:'#ffffff',url:'https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_500.m3u8'},
 {name:'TRT عربي',logo:'TRT عربي',color:'#e91e63',url:'https://tv-trtarabi.medya.trt.com.tr/master.m3u8'}
@@ -161,7 +171,7 @@ document.getElementById('matches').innerHTML+=
 var grid=document.getElementById('grid'),hls;
 channels.forEach(function(c){
 var d=document.createElement('div');d.className='card';
-var st=(c.url||c.yt)?'<div class="on">ON ●</div>':'<div class="off">OFF ●</div>';
+var st=(c.url||c.yt||c.link)?'<div class="on">ON ●</div>':'<div class="off">OFF ●</div>';
 d.innerHTML=st+'<div class="clogo" style="color:'+(c.color||'#fff')+'">'+c.logo+'</div><b>'+c.name+'</b>';
 d.onclick=function(){play(c)};
 grid.appendChild(d);
@@ -173,6 +183,7 @@ document.getElementById('navMatches').className=p=='matches'?'active':'';
 document.getElementById('navChannels').className=p=='channels'?'active':'';
 }
 function play(c){
+if(c.link){window.open(c.link,'_blank');return;}
 if(!c.url&&!c.yt){showMsg(c.name+' قناة مدفوعة، خاصها رابط 🔒');return;}
 document.getElementById('player').style.display='block';
 var v=document.getElementById('v'),yt=document.getElementById('yt');
