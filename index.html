@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BeOut</title>
+<title>Omar TV</title>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
 <style>
 body{margin:0;background:#101322;color:#fff;font-family:Arial;padding-bottom:95px}
 header{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;font-size:30px;font-weight:bold}
 header .logo span{color:#00d9b5}
-.menu{color:#00d9b5;font-size:30px}.refresh{font-size:28px;cursor:pointer}
+.menu{color:#00d9b5;font-size:30px;cursor:pointer}
+.refresh{font-size:28px;cursor:pointer}
 .match{background:#fff;color:#111;border-radius:16px;margin:14px;overflow:hidden}
 .league{text-align:center;font-weight:bold;font-size:19px;padding:14px 8px 4px}
 .teams{display:flex;justify-content:space-around;align-items:center;text-align:center;padding:14px 6px}
@@ -25,38 +26,60 @@ header .logo span{color:#00d9b5}
 #player video{width:100%;height:100%}
 #close{position:absolute;top:14px;right:14px;z-index:10;background:#e91e63;color:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:20px}
 nav{position:fixed;bottom:0;left:0;right:0;background:#101322;display:flex;justify-content:space-around;padding:12px;font-weight:bold;text-align:center}
-nav div{cursor:pointer;color:#fff}
+nav div{cursor:pointer}
 nav .active{color:#00d9b5}
-</style>#menuBox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:20;padding:90px 22px}
+#menuBox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:20;padding:90px 22px}
 .menuCard{background:#171b30;border-radius:22px;padding:18px 14px}
 .menuTitle{background:#3fe0c5;color:#111;font-weight:bold;text-align:center;border-radius:30px;padding:9px;width:150px;margin:0 auto 16px}
 .item{background:#232842;border-radius:14px;padding:16px;margin:10px 0;display:flex;justify-content:space-between;font-weight:bold;cursor:pointer}
 .item span{color:#3fe0c5}
 .copy{text-align:center;font-size:13px;margin-top:14px}
 .copy b{color:#3fe0c5}
+#splash{position:fixed;inset:0;background:#101322;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#splash .big{font-size:64px;font-weight:bold}
+#splash .big span{color:#00d9b5}
+#splash .dev{position:absolute;bottom:55px;text-align:center;font-size:26px;font-weight:bold}
+#splash .dev span{color:#3fe0c5}
+.bars{display:flex;gap:5px;justify-content:center;margin-top:12px}
+.bars i{width:6px;height:26px;background:#3fe0c5;animation:up .7s infinite alternate}
+.bars i:nth-child(2){animation-delay:.15s}
+.bars i:nth-child(3){animation-delay:.3s}
+.bars i:nth-child(4){animation-delay:.45s}
+@keyframes up{from{transform:scaleY(.4)}to{transform:scaleY(1)}}
+</style>
 </head>
 <body>
-<header><div id="menuBox" onclick="if(event.target==this)closeMenu()">
+
+<div id="splash">
+<div class="big" dir="ltr"><span>Omar</span> TV</div>
+<div class="dev"><span>عمر</span> اسبولي
+<div style="font-size:11px">Dev. Team</div>
+<div class="bars"><i></i><i></i><i></i><i></i></div>
+</div>
+</div>
+
+<header>
+<div class="menu" onclick="openMenu()">☰</div>
+<div class="logo" dir="ltr"><span>Omar</span> TV</div>
+<div class="refresh" onclick="location.reload()">↻</div>
+</header>
+
+<div id="menuBox" onclick="if(event.target==this)closeMenu()">
 <div class="menuCard">
 <div class="menuTitle">حول التطبيق</div>
-<div class="item" onclick="alert('الموقع الرسمي قريباً')"><span>‹</span>الموقع الرسمي لتطبيق BeOut 🌐</div>
-<div class="item" onclick="alert('novaPro Dev Team')"><span>‹</span>معلومات جميع مطورين التطبيق 👤</div>
+<div class="item" onclick="alert('الموقع الرسمي قريباً')"><span>‹</span>الموقع الرسمي لتطبيق Omar TV 🌐</div>
+<div class="item" onclick="alert('عمر اسبولي')"><span>‹</span>معلومات جميع مطورين التطبيق 👤</div>
 <div class="item" onclick="alert('الحسابات الرسمية قريباً')"><span>‹</span>الحسابات الرسمية للتطبيق 🔗</div>
 <div class="item" onclick="location.reload()"><span>‹</span>إعادة تشغيل التطبيق ↻</div>
 <div class="item" onclick="alert('صيفط لينا المشكل في واتساب')"><span>‹</span>للتواصل أو الإبلاغ عن مشكل 📩</div>
 <div class="item" onclick="shareApp()"><span>‹</span>مشاركة التطبيق مع الآخرين ↗</div>
 <div class="item" onclick="closeMenu()"><span>‹</span>خروج من التطبيق ⏻</div>
-<div class="copy" dir="ltr">All Copyright Saved for "<b>nova</b>Pro Dev Team"</div>
+<div class="copy">جميع الحقوق محفوظة لـ <b>عمر اسبولي</b></div>
 </div>
 </div>
-<div class="menu" onclick="openMenu()">☰</div>
-<div class="logo" dir="ltr"><span>Be</span>Out</div>
-<div class="refresh" onclick="location.reload()">↻</div>
-</header>
 
 <div id="matches"></div>
 <div id="grid"></div>
-
 <div id="player"><button id="close" onclick="stop()">✕</button><video id="v" controls autoplay></video></div>
 
 <nav>
@@ -68,7 +91,6 @@ nav .active{color:#00d9b5}
 var matches=[
 {league:'الدوري الإنجليزي - الجولة 19',home:'ليدز يونايتد',away:'إيفرتون',h:'LU',a:'EV',hc:'#f7d117',ac:'#003399',status:'لم تبدأ بعد',time:'20:00',channel:'beIN SPORTS 1',commentator:'علي محمد علي'}
 ];
-
 var channels=[
 {name:'الجزيرة',url:'https://live-hls-web-aja.getaj.net/AJA/index.m3u8'},
 {name:'الجزيرة مباشر',url:'https://live-hls-web-ajm.getaj.net/AJM/index.m3u8'},
@@ -85,47 +107,48 @@ var channels=[
 {name:'2M Monde',url:'https://cdn-globecast.akamaized.net/live/eds/2m_monde/hls_video_ts_tuhawxpiemz257adfc/2m_monde.m3u8'},
 {name:'المغربية',url:'https://cdn.live.easybroadcast.io/abr_corp/73_almaghribia_83tz85q/playlist_dvr.m3u8'}
 ];
-
 matches.forEach(function(m){
-  document.getElementById('matches').innerHTML+=
-  '<div class="match"><div class="league">'+m.league+'</div>'+
-  '<div class="teams"><div><div class="badge" style="background:'+m.hc+'">'+m.h+'</div><div class="team">'+m.home+'</div></div>'+
-  '<div class="time">'+m.status+'<br>'+m.time+'</div>'+
-  '<div><div class="badge" style="background:'+m.ac+'">'+m.a+'</div><div class="team">'+m.away+'</div></div></div>'+
-  '<div class="foot"><div>🎙️ '+m.commentator+'</div><div dir="ltr">📺 '+m.channel+'</div></div></div>';
+document.getElementById('matches').innerHTML+=
+'<div class="match"><div class="league">'+m.league+'</div>'+
+'<div class="teams"><div><div class="badge" style="background:'+m.hc+'">'+m.h+'</div><div class="team">'+m.home+'</div></div>'+
+'<div class="time">'+m.status+'<br>'+m.time+'</div>'+
+'<div><div class="badge" style="background:'+m.ac+'">'+m.a+'</div><div class="team">'+m.away+'</div></div></div>'+
+'<div class="foot"><div>🎙️ '+m.commentator+'</div><div dir="ltr">📺 '+m.channel+'</div></div></div>';
 });
-
 var grid=document.getElementById('grid'),hls;
 channels.forEach(function(c){
-  var d=document.createElement('div');d.className='card';
-  d.innerHTML='<div class="on">ON ●</div><div class="clogo">'+c.name+'</div><b>'+c.name+'</b>';
-  d.onclick=function(){play(c.url)};
-  grid.appendChild(d);
+var d=document.createElement('div');d.className='card';
+d.innerHTML='<div class="on">ON ●</div><div class="clogo">'+c.name+'</div><b>'+c.name+'</b>';
+d.onclick=function(){play(c.url)};
+grid.appendChild(d);
 });
-
 function show(p){
-  document.getElementById('matches').style.display=p=='matches'?'block':'none';
-  grid.style.display=p=='channels'?'grid':'none';
-  document.getElementById('navMatches').className=p=='matches'?'active':'';
-  document.getElementById('navChannels').className=p=='channels'?'active':'';
+document.getElementById('matches').style.display=p=='matches'?'block':'none';
+grid.style.display=p=='channels'?'grid':'none';
+document.getElementById('navMatches').className=p=='matches'?'active':'';
+document.getElementById('navChannels').className=p=='channels'?'active':'';
 }
 function play(url){
-  document.getElementById('player').style.display='block';
-  var v=document.getElementById('v');
-  if(window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(url);hls.attachMedia(v);}
-  else v.src=url;
-  v.play();
+document.getElementById('player').style.display='block';
+var v=document.getElementById('v');
+if(window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(url);hls.attachMedia(v);}
+else v.src=url;
+v.play();
 }
 function stop(){
-  var v=document.getElementById('v');v.pause();v.removeAttribute('src');
-  if(hls)hls.destroy();
-  document.getElementById('player').style.display='none';
+var v=document.getElementById('v');v.pause();v.removeAttribute('src');
+if(hls)hls.destroy();
+document.getElementById('player').style.display='none';
 }
-</script>function openMenu(){document.getElementById('menuBox').style.display='block';}
+function openMenu(){document.getElementById('menuBox').style.display='block';}
 function closeMenu(){document.getElementById('menuBox').style.display='none';}
 function shareApp(){
-  if(navigator.share)navigator.share({title:'BeOut',url:location.href});
-  else alert(location.href);
+if(navigator.share)navigator.share({title:'Omar TV',url:location.href});
+else alert(location.href);
 }
+setTimeout(function(){
+document.getElementById('splash').style.display='none';
+},2500);
+</script>
 </body>
 </html>
