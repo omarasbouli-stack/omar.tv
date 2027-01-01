@@ -59,39 +59,23 @@ nav .active{color:#00d9b5}
 </style>
 </head>
 <body>
+<div id="splash"><div class="big" dir="ltr"><span>Omar</span> TV</div>
+<div class="dev"><span>عمر</span> اسبولي<div style="font-size:11px">Dev. Team</div>
+<div class="bars"><i></i><i></i><i></i><i></i></div></div></div>
 
-<div id="splash">
-<div class="big" dir="ltr"><span>Omar</span> TV</div>
-<div class="dev"><span>عمر</span> اسبولي
-<div style="font-size:11px">Dev. Team</div>
-<div class="bars"><i></i><i></i><i></i><i></i></div>
-</div>
-</div>
-
-<div id="login">
-<h1 dir="ltr"><span>Omar</span> TV</h1>
-<p>دخل كود الدخول</p>
+<div id="login"><h1 dir="ltr"><span>Omar</span> TV</h1><p>دخل كود الدخول</p>
 <input id="code" type="password" inputmode="numeric" placeholder="••••">
-<div id="error"></div>
-<button onclick="checkCode()">دخول</button>
-</div>
+<div id="error"></div><button onclick="checkCode()">دخول</button></div>
 
-<div id="bye">
-<h1 dir="ltr"><span>Omar</span> TV</h1>
-<p>شكراً لاستعمالك التطبيق 👋</p>
-<button onclick="location.reload()">دخول من جديد</button>
-</div>
-
+<div id="bye"><h1 dir="ltr"><span>Omar</span> TV</h1><p>شكراً لاستعمالك التطبيق 👋</p>
+<button onclick="location.reload()">دخول من جديد</button></div>
 <div id="toast"></div>
 
-<header>
-<div class="menu" onclick="openMenu()">☰</div>
+<header><div class="menu" onclick="openMenu()">☰</div>
 <div class="logo" dir="ltr"><span>Omar</span> TV</div>
-<div class="refresh" onclick="location.reload()">↻</div>
-</header>
+<div class="refresh" onclick="location.reload()">↻</div></header>
 
-<div id="menuBox" onclick="if(event.target==this)closeMenu()">
-<div class="menuCard">
+<div id="menuBox" onclick="if(event.target==this)closeMenu()"><div class="menuCard">
 <div class="menuTitle">حول التطبيق</div>
 <div class="item" onclick="showMsg('الموقع الرسمي قريباً 🌐')"><span>‹</span>الموقع الرسمي لتطبيق Omar TV 🌐</div>
 <div class="item" onclick="showMsg('المطور: عمر اسبولي 👤')"><span>‹</span>معلومات جميع مطورين التطبيق 👤</div>
@@ -101,11 +85,9 @@ nav .active{color:#00d9b5}
 <div class="item" onclick="shareApp()"><span>‹</span>مشاركة التطبيق مع الآخرين ↗</div>
 <div class="item" onclick="exitApp()"><span>‹</span>خروج من التطبيق 🚪</div>
 <div class="copy">جميع الحقوق محفوظة لـ <b>عمر اسبولي</b></div>
-</div>
-</div>
+</div></div>
 
-<div id="matches"></div>
-<div id="grid"></div>
+<div id="matches"></div><div id="grid"></div>
 
 <div id="player">
 <button id="close" onclick="stop()">✕</button>
@@ -123,17 +105,14 @@ nav .active{color:#00d9b5}
 var ACCESS_CODE='2222';
 function bein(n){return '<div><span style="background:#5e2590;color:#fff;padding:3px 9px">beIN</span><span style="background:#eee;color:#5e2590;padding:3px 9px">'+n+'</span></div><div><span style="background:#5e2590;color:#fff;padding:3px 9px">SPORTS</span></div>';}
 function mbc(n){return '<div style="font-size:34px">mbc<span style="color:#ff9800">'+n+'</span></div>';}
-var matches=[
-{league:'الدوري الإنجليزي - الجولة 19',home:'ليدز يونايتد',away:'إيفرتون',h:'LU',a:'EV',hc:'#f7d117',ac:'#003399',status:'لم تبدأ بعد',time:'20:00',channel:'beIN SPORTS 1',commentator:'علي محمد علي'}
-];
+var matches=[{league:'الدوري الإنجليزي - الجولة 19',home:'ليدز يونايتد',away:'إيفرتون',h:'LU',a:'EV',hc:'#f7d117',ac:'#003399',status:'لم تبدأ بعد',time:'20:00',channel:'beIN SPORTS 1',commentator:'علي محمد علي'}];
 var channels=[
 {name:'الأولى',logo:'الأولى',color:'#008a4b',link:'https://snrtlive.ma'},
 {name:'الرياضية',logo:'الرياضية',color:'#0277bd',link:'https://snrtlive.ma'},
-{name:'2M Maroc',logo:'<span style="font-size:52px">2M</span>',color:'#111',url:'https://cdn-globecast.akamaized.net/live/eds/2m_monde/hls_video_ts_tuhawxpiemz257adfc/2m_monde.m3u8'},
-{name:'Medi1 TV',logo:'MEDI1<span style="color:#e91e63">TV</span>',color:'#111',url:'https://streaming.medi1tv.com/live/smil:medi1tv.smil/playlist.m3u8'},
-{name:'Chada TV',logo:'CHADA<span style="color:#e91e63">TV</span>',color:'#111',link:'https://chadatv.com'},
-{name:'M24',logo:'<span style="font-size:44px">M24</span>',color:'#111',link:'https://www.m24tv.ma'},
-{name:'beIN CONNECT',logo:'beIN CONNECT',color:'#5e2590',link:'https://www.beinsports.com'},
+{name:'2M Maroc',logo:'<span style="font-size:52px">2M</span>',url:'https://cdn-globecast.akamaized.net/live/eds/2m_monde/hls_video_ts_tuhawxpiemz257adfc/2m_monde.m3u8'},
+{name:'Medi1 TV',logo:'MEDI1<span style="color:#e91e63">TV</span>',url:'https://streaming.medi1tv.com/live/smil:medi1tv.smil/playlist.m3u8'},
+{name:'Chada TV',logo:'CHADA<span style="color:#e91e63">TV</span>',link:'https://chadatv.com'},
+{name:'M24',logo:'<span style="font-size:44px">M24</span>',link:'https://www.m24tv.ma'},
 {name:'beIN SPORTS 1',logo:bein('1')},
 {name:'beIN SPORTS 2',logo:bein('2')},
 {name:'beIN SPORTS 3',logo:bein('3')},
@@ -143,120 +122,58 @@ var channels=[
 {name:'beIN SPORTS 7',logo:bein('7')},
 {name:'beIN SPORTS 8',logo:bein('8')},
 {name:'beIN SPORTS 9',logo:bein('9')},
-{name:'beIN XTRA',logo:'beIN<div style="color:#5e2590">XTRA</div>',color:'#111'},
-{name:'beIN دراما',logo:'beIN<div>دراما</div>',color:'#5e2590'},
-{name:'beIN GOURMET',logo:'beIN<div style="font-size:16px">GOURMET</div>',color:'#5e2590'},
 {name:'MBC 1',logo:mbc('1'),link:'https://shahid.mbc.net'},
-{name:'MBC 2',logo:mbc('2'),link:'https://shahid.mbc.net'},
 {name:'MBC 3',logo:mbc('3'),link:'https://shahid.mbc.net'},
 {name:'MBC 4',logo:mbc('4'),link:'https://shahid.mbc.net'},
 {name:'MBC 5',logo:mbc('5'),link:'https://shahid.mbc.net'},
-{name:'MBC Action',logo:'mbc<div style="color:#ff5722">ACTION</div>',color:'#111',link:'https://shahid.mbc.net'},
-{name:'MBC Bollywood',logo:'mbc<div style="color:#e91e63;font-size:17px">BOLLYWOOD</div>',color:'#111',link:'https://shahid.mbc.net'},
-{name:'MBC Drama',logo:'mbc<div style="color:#7b1fa2">DRAMA</div>',color:'#111',link:'https://shahid.mbc.net'},
+{name:'MBC Action',logo:'mbc<div style="color:#ff5722">ACTION</div>',link:'https://shahid.mbc.net'},
 {name:'العربية',logo:'العربية',color:'#b71c1c',link:'https://www.alarabiya.net/live'},
-{name:'الجزيرة',logo:'الجزيرة',color:'#111',url:'https://live-hls-web-aja.getaj.net/AJA/index.m3u8'},
-{name:'الجزيرة مباشر',logo:'الجزيرة<div style="color:#ff9800">مباشر</div>',color:'#111',url:'https://live-hls-web-ajm.getaj.net/AJM/index.m3u8'},
-{name:'القرآن الكريم',logo:'القرآن الكريم',color:'#8d6e00',yt:'UCos52azQNBgW63_9uDJoPDA'},
-{name:'Netflix',logo:'<span style="font-size:30px">NETFLIX</span>',color:'#e50914',link:'https://www.netflix.com'},
-{name:'National Geographic',logo:'<span style="background:#ffea00;padding:4px 8px;font-size:15px">NAT GEO</span>',color:'#111'},
-{name:'STAR',logo:'<span style="font-size:38px">STAR</span>',color:'#111'},
+{name:'الجزيرة',logo:'الجزيرة',url:'https://live-hls-web-aja.getaj.net/AJA/index.m3u8'},
+{name:'الجزيرة مباشر',logo:'الجزيرة<div style="color:#ff9800">مباشر</div>',url:'https://live-hls-web-ajm.getaj.net/AJM/index.m3u8'},
+{name:'الجزيرة English',logo:'ALJAZEERA',color:'#8d6e00',url:'https://live-hls-web-aje.getaj.net/AJE/index.m3u8'},
+{name:'سكاي نيوز عربية',logo:'sky<div style="color:#c2185b">news عربية</div>',link:'https://www.skynewsarabia.com/live'},
+{name:'الحدث',logo:'الحدث',color:'#111',link:'https://www.alhadath.net/live'},
+{name:'فرانس 24 عربي',logo:'FRANCE 24',url:'https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_500.m3u8'},
+{name:'فرانس 24 English',logo:'FRANCE 24<div style="font-size:14px">ENGLISH</div>',url:'https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_500.m3u8'},
 {name:'DW عربية',logo:'DW',color:'#0277bd',url:'https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8'},
-{name:'فرانس 24',logo:'FRANCE 24',color:'#111',url:'https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_500.m3u8'},
-{name:'TRT عربي',logo:'TRT عربي',color:'#c2185b',url:'https://tv-trtarabi.medya.trt.com.tr/master.m3u8'}
+{name:'DW English',logo:'DW<div style="font-size:14px">ENGLISH</div>',color:'#0277bd',url:'https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8'},
+{name:'TRT عربي',logo:'TRT عربي',color:'#c2185b',url:'https://tv-trtarabi.medya.trt.com.tr/master.m3u8'},
+{name:'TRT World',logo:'TRT<div>WORLD</div>',color:'#c2185b',url:'https://tv-trtworld.medya.trt.com.tr/master.m3u8'},
+{name:'القرآن الكريم',logo:'القرآن الكريم',color:'#8d6e00',yt:'UCos52azQNBgW63_9uDJoPDA'},
+{name:'سبيستون',logo:'سبيستون',color:'#ff9800',link:'https://www.youtube.com/@spacetoon/streams'},
+{name:'طيور الجنة',logo:'طيور الجنة',color:'#00b0ff',link:'https://www.youtube.com/@toyorchannel/streams'},
+{name:'روتانا سينما',logo:'روتانا<div style="color:#c2185b">سينما</div>',link:'https://rotana.net'},
+{name:'روتانا خليجية',logo:'روتانا<div style="color:#008a4b">خليجية</div>',link:'https://rotana.net'},
+{name:'CBC مصر',logo:'<span style="font-size:44px">CBC</span>',color:'#c2185b',link:'https://www.cbc-eg.com'},
+{name:'ON مصر',logo:'<span style="font-size:44px">ON</span>',color:'#111',link:'https://www.ontv-eg.net'},
+{name:'النهار',logo:'النهار',color:'#ff9800',link:'https://www.alnaharegypt.com'},
+{name:'NASA TV',logo:'NASA<div style="font-size:16px">TV 🚀</div>',color:'#0277bd',url:'https://ntv1.akamaized.net/hls/live/2014075/NASA-NTV1-HLS/master.m3u8'},
+{name:'Netflix',logo:'<span style="font-size:30px">NETFLIX</span>',color:'#e50914',link:'https://www.netflix.com'}
 ];
-matches.forEach(function(m){
-document.getElementById('matches').innerHTML+=
-'<div class="match"><div class="league">'+m.league+'</div>'+
-'<div class="teams"><div><div class="badge" style="background:'+m.hc+'">'+m.h+'</div><div class="team">'+m.home+'</div></div>'+
-'<div class="time">'+m.status+'<br>'+m.time+'</div>'+
-'<div><div class="badge" style="background:'+m.ac+'">'+m.a+'</div><div class="team">'+m.away+'</div></div></div>'+
-'<div class="foot"><div>🎙️ '+m.commentator+'</div><div dir="ltr">📺 '+m.channel+'</div></div></div>';
-});
+matches.forEach(function(m){document.getElementById('matches').innerHTML+='<div class="match"><div class="league">'+m.league+'</div><div class="teams"><div><div class="badge" style="background:'+m.hc+'">'+m.h+'</div><div class="team">'+m.home+'</div></div><div class="time">'+m.status+'<br>'+m.time+'</div><div><div class="badge" style="background:'+m.ac+'">'+m.a+'</div><div class="team">'+m.away+'</div></div></div><div class="foot"><div>🎙️ '+m.commentator+'</div><div dir="ltr">📺 '+m.channel+'</div></div></div>';});
 var grid=document.getElementById('grid'),hls;
-channels.forEach(function(c){
-var d=document.createElement('div');d.className='card';
-var st=(c.url||c.yt||c.link)?'<div class="on">ON</div>':'<div class="off">OFF</div>';
-d.innerHTML=st+'<div class="clogo" style="color:'+(c.color||'#111')+'">'+c.logo+'</div><b>'+c.name+'</b>';
-d.onclick=function(){play(c)};
-grid.appendChild(d);
-});
-function show(p){
-document.getElementById('matches').style.display=p=='matches'?'block':'none';
-grid.style.display=p=='channels'?'grid':'none';
-document.getElementById('navMatches').className=p=='matches'?'active':'';
-document.getElementById('navChannels').className=p=='channels'?'active':'';
-}
+channels.forEach(function(c){var d=document.createElement('div');d.className='card';var st=(c.url||c.yt||c.link)?'<div class="on">ON</div>':'<div class="off">OFF</div>';d.innerHTML=st+'<div class="clogo" style="color:'+(c.color||'#111')+'">'+c.logo+'</div><b>'+c.name+'</b>';d.onclick=function(){play(c)};grid.appendChild(d);});
+function show(p){document.getElementById('matches').style.display=p=='matches'?'block':'none';grid.style.display=p=='channels'?'grid':'none';document.getElementById('navMatches').className=p=='matches'?'active':'';document.getElementById('navChannels').className=p=='channels'?'active':'';}
 function play(c){
 if(c.link){window.open(c.link,'_blank');return;}
 if(!c.url&&!c.yt){showMsg(c.name+' قناة مدفوعة، خاصها رابط 🔒');return;}
 document.getElementById('player').style.display='block';
 var v=document.getElementById('v'),yt=document.getElementById('yt');
 if(hls)hls.destroy();
-if(c.yt){
-v.style.display='none';yt.style.display='block';
-yt.src='https://www.youtube.com/embed/live_stream?channel='+c.yt+'&autoplay=1';
-return;
-}
-yt.style.display='none';yt.src='';
-v.style.display='block';
-if(window.Hls&&Hls.isSupported()){
-hls=new Hls({capLevelToPlayerSize:true,startLevel:1,maxBufferLength:10});
-hls.loadSource(c.url);hls.attachMedia(v);
-hls.on(Hls.Events.MANIFEST_PARSED,function(){
-if(hls.levels.length>2)hls.autoLevelCapping=2;
-});
-}else v.src=c.url;
+if(c.yt){v.style.display='none';yt.style.display='block';yt.src='https://www.youtube.com/embed/live_stream?channel='+c.yt+'&autoplay=1';return;}
+yt.style.display='none';yt.src='';v.style.display='block';
+if(window.Hls&&Hls.isSupported()){hls=new Hls({capLevelToPlayerSize:true,startLevel:1,maxBufferLength:10});hls.loadSource(c.url);hls.attachMedia(v);hls.on(Hls.Events.MANIFEST_PARSED,function(){if(hls.levels.length>2)hls.autoLevelCapping=2;});}else v.src=c.url;
 v.play();
 }
-function goFull(){
-var p=document.getElementById('player');
-if(p.classList.contains('fakeFull')){
-p.classList.remove('fakeFull');
-if(document.exitFullscreen)document.exitFullscreen().catch(function(){});
-return;
-}
-p.classList.add('fakeFull');
-if(p.requestFullscreen)p.requestFullscreen().catch(function(){});
-if(screen.orientation&&screen.orientation.lock)
-screen.orientation.lock('landscape').catch(function(){});
-}
-function stop(){
-var v=document.getElementById('v');v.pause();v.removeAttribute('src');
-document.getElementById('yt').src='';
-if(hls)hls.destroy();
-document.getElementById('player').classList.remove('fakeFull');
-document.getElementById('player').style.display='none';
-}
+function goFull(){var p=document.getElementById('player');if(p.classList.contains('fakeFull')){p.classList.remove('fakeFull');if(document.exitFullscreen)document.exitFullscreen().catch(function(){});return;}p.classList.add('fakeFull');if(p.requestFullscreen)p.requestFullscreen().catch(function(){});if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){});}
+function stop(){var v=document.getElementById('v');v.pause();v.removeAttribute('src');document.getElementById('yt').src='';if(hls)hls.destroy();document.getElementById('player').classList.remove('fakeFull');document.getElementById('player').style.display='none';}
 function openMenu(){document.getElementById('menuBox').style.display='block';}
 function closeMenu(){document.getElementById('menuBox').style.display='none';}
-function exitApp(){
-closeMenu();
-localStorage.removeItem('omarTV');
-document.getElementById('bye').style.display='flex';
-}
-function showMsg(txt){
-var t=document.getElementById('toast');
-t.innerText=txt;t.style.display='block';
-setTimeout(function(){t.style.display='none';},2500);
-}
-function shareApp(){
-if(navigator.share)navigator.share({title:'Omar TV',url:location.href});
-else showMsg('رابط التطبيق: '+location.href);
-}
-function checkCode(){
-if(document.getElementById('code').value==ACCESS_CODE){
-localStorage.setItem('omarTV','yes');
-document.getElementById('login').style.display='none';
-}else{
-document.getElementById('error').innerText='الكود غلط، عاود المحاولة';
-}
-}
-setTimeout(function(){
-document.getElementById('splash').style.display='none';
-if(localStorage.getItem('omarTV')!='yes')
-document.getElementById('login').style.display='flex';
-},2500);
+function exitApp(){closeMenu();localStorage.removeItem('omarTV');document.getElementById('bye').style.display='flex';}
+function showMsg(txt){var t=document.getElementById('toast');t.innerText=txt;t.style.display='block';setTimeout(function(){t.style.display='none';},2500);}
+function shareApp(){if(navigator.share)navigator.share({title:'Omar TV',url:location.href});else showMsg('رابط التطبيق: '+location.href);}
+function checkCode(){if(document.getElementById('code').value==ACCESS_CODE){localStorage.setItem('omarTV','yes');document.getElementById('login').style.display='none';}else{document.getElementById('error').innerText='الكود غلط، عاود المحاولة';}}
+setTimeout(function(){document.getElementById('splash').style.display='none';if(localStorage.getItem('omarTV')!='yes')document.getElementById('login').style.display='flex';},2500);
 </script>
 </body>
 </html>
